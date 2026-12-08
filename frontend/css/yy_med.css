@@ -1,0 +1,1198 @@
+@charset "UTF-8";
+/*
+  姓名：杨阳 | 学号：24002120323
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
+  文件：潮汐「冥想」标签页样式（含轻量星空）
+*/
+
+:root {
+  --yy_med-bg: #fbfbf9;
+  --yy_med-text: #171717;
+  --yy_med-sub: #9b9b97;
+  --yy_med-line: #efefec;
+  --yy_med-yellow: #e8b13f;
+  --yy_med-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.yy_med-page {
+  background: #e9e9e6;
+  color: var(--yy_med-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+img {
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.yy_med-app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--yy_med-bg);
+  overflow-x: hidden;
+}
+
+/* ===== 头图：深蓝灰渐变 ===== */
+.yy_med-hero {
+  position: relative;
+  height: clamp(360px, 46vh, 500px);
+  overflow: hidden;
+  background: #2b3545;
+  touch-action: pan-y;
+  animation: yy_medHeroIn 0.9s ease both;
+}
+
+@keyframes yy_medHeroIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.yy_med-hero-bg {
+  position: absolute;
+  inset: -4% 0;
+  transform: scale(1.02);
+  filter: saturate(0.85) brightness(0.95);
+  will-change: transform;
+  animation: yy_medKen 16s ease-in-out infinite alternate;
+}
+
+.yy_med-hero-bg--q1 {
+  background:
+    radial-gradient(120% 80% at 78% 12%, rgba(120, 146, 176, 0.5) 0%, rgba(120, 146, 176, 0) 55%),
+    linear-gradient(180deg, #232c3b 0%, #2f3d50 38%, #4e6278 72%, #8fa2b4 90%, #e6ebef 100%);
+}
+
+.yy_med-hero-bg--q2 {
+  background:
+    radial-gradient(120% 80% at 70% 16%, rgba(140, 150, 170, 0.42) 0%, rgba(140, 150, 170, 0) 55%),
+    linear-gradient(180deg, #2a303c 0%, #3a4350 38%, #5c6877 72%, #97a4b1 90%, #e7ebee 100%);
+}
+
+.yy_med-hero-bg--q3 {
+  background:
+    radial-gradient(120% 80% at 82% 10%, rgba(126, 138, 160, 0.46) 0%, rgba(126, 138, 160, 0) 55%),
+    linear-gradient(180deg, #262e3c 0%, #354152 38%, #586b7d 72%, #94a6b6 90%, #e8ecef 100%);
+}
+
+@keyframes yy_medKen {
+  from { scale: 1.02; }
+  to { scale: 1.07; }
+}
+
+.yy_med-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(12, 18, 28, 0.32) 0%,
+      rgba(12, 18, 28, 0.04) 38%,
+      rgba(12, 18, 28, 0.1) 72%,
+      rgba(12, 18, 28, 0) 100%);
+}
+
+/* ===== 星空 ===== */
+.yy_med-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+  animation: yy_medDrift 72s ease-in-out infinite alternate;
+}
+
+@keyframes yy_medDrift {
+  from { translate: 0 0; }
+  to { translate: 12px -10px; }
+}
+
+.yy_med-paused,
+.yy_med-paused * {
+  animation-play-state: paused !important;
+}
+
+.yy_med-star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(235, 244, 255, 0.9);
+  opacity: 0.45;
+}
+
+.yy_med-star--far {
+  width: 1px;
+  height: 1px;
+  opacity: 0.3;
+}
+
+.yy_med-star--mid {
+  width: 2px;
+  height: 2px;
+  animation: yy_medTwinkle var(--yy_med-dur, 4s) ease-in-out var(--yy_med-delay, 0s) infinite;
+}
+
+.yy_med-star--near {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 6px 1px rgba(200, 224, 255, 0.55);
+  animation: yy_medTwinkle var(--yy_med-dur, 5s) ease-in-out var(--yy_med-delay, 0s) infinite;
+}
+
+@keyframes yy_medTwinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+
+/* 流星 */
+.yy_med-meteor {
+  position: absolute;
+  top: var(--yy_med-top, 12%);
+  left: var(--yy_med-left, 10%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(220, 236, 255, 0.85));
+  transform: rotate(28deg);
+  transform-origin: left center;
+  opacity: 0;
+  animation: yy_medMeteor 1.2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes yy_medMeteor {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(28deg) scaleX(0.2);
+  }
+  15% { opacity: 0.9; }
+  100% {
+    opacity: 0;
+    transform: translate3d(180px, 95px, 0) rotate(28deg) scaleX(1);
+  }
+}
+
+/* ===== 头图文字 ===== */
+.yy_med-topbar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 16px);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  animation: yy_medTopIn 0.7s ease 0.05s both;
+}
+
+@keyframes yy_medTopIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.yy_med-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.22);
+}
+
+.yy_med-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.yy_med-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.yy_med-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.yy_med-avatar-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #96968f;
+  background: #dcdcd7;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.yy_med-avatar-btn svg {
+  width: 26px;
+  height: 26px;
+  margin-top: 4px;
+}
+
+.yy_med-icon-btn:active,
+.yy_med-avatar-btn:active {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+
+.yy_med-quote {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 58px;
+  z-index: 6;
+  color: #fff;
+  animation: yy_medQuoteIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+}
+
+@keyframes yy_medQuoteIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.yy_med-quote-text {
+  margin: 0;
+  max-width: 320px;
+  font-size: 17px;
+  line-height: 1.75;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.yy_med-quote-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.yy_med-quote.is-out .yy_med-quote-text,
+.yy_med-quote.is-out .yy_med-quote-foot {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.yy_med-quote-author {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.yy_med-quote-avatar {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  background: #2a3446;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* 星空小头像：用多层径向渐变绘制星点，不依赖外部图片 */
+.yy_med-quote-avatar--a1 {
+  background:
+    radial-gradient(1.2px 1.2px at 30% 26%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 66% 20%, rgba(255, 255, 255, 0.9) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 54% 60%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 22% 70%, rgba(255, 255, 255, 0.8) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 76% 76%, rgba(244, 250, 255, 0.86) 99%, transparent 100%),
+    linear-gradient(160deg, #1e2a3d 0%, #3f5169 58%, #6d8299 100%);
+}
+
+.yy_med-quote-avatar--a2 {
+  background:
+    radial-gradient(1px 1px at 24% 30%, rgba(255, 255, 255, 0.9) 99%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 58% 24%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 72% 52%, rgba(255, 255, 255, 0.9) 99%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 38% 72%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 62% 82%, rgba(255, 255, 255, 0.78) 99%, transparent 100%),
+    linear-gradient(150deg, #232b37 0%, #3c4757 56%, #66707f 100%);
+}
+
+.yy_med-quote-avatar--a3 {
+  background:
+    radial-gradient(1.2px 1.2px at 34% 22%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 70% 32%, rgba(255, 255, 255, 0.86) 99%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 46% 54%, #fff 99%, transparent 100%),
+    radial-gradient(1px 1px at 26% 66%, rgba(255, 255, 255, 0.82) 99%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 68% 74%, rgba(240, 248, 255, 0.9) 99%, transparent 100%),
+    linear-gradient(170deg, #253040 0%, #414d5e 60%, #6b7889 100%);
+}
+
+.yy_med-quote.is-out .yy_med-quote-avatar {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.yy_med-dots {
+  position: absolute;
+  left: 24px;
+  bottom: 32px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+
+.yy_med-dot {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border-radius: 3px;
+  background: rgba(35, 44, 59, 0.28);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.yy_med-dot.is-active {
+  width: 16px;
+  background: rgba(35, 44, 59, 0.78);
+}
+
+/* ===== 内容区 ===== */
+.yy_med-main {
+  position: relative;
+  z-index: 4;
+  margin-top: -26px;
+  padding-top: 12px;
+  background: var(--yy_med-bg);
+  border-radius: 26px 26px 0 0;
+}
+
+.yy_med-sec {
+  margin-top: 26px;
+}
+
+.yy_med-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.yy_med-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.yy_med-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  margin-bottom: 14px;
+}
+
+.yy_med-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.yy_med-more {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #b3b3af;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-more svg {
+  width: 18px;
+  height: 18px;
+}
+
+.yy_med-more:active {
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+/* ===== 为什么而出发 ===== */
+.yy_med-why {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.yy_med-why-card {
+  height: 104px;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-end;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #2c2c2b;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-why-card:active {
+  transform: scale(0.975);
+  opacity: 0.92;
+}
+
+.yy_med-why-card--beige { background: #f4efe4; }
+.yy_med-why-card--green { background: #e7efe4; }
+.yy_med-why-card--blue { background: #e6edf3; }
+.yy_med-why-card--pink { background: #f6e9e4; }
+.yy_med-why-card--violet { background: #eae6f1; }
+.yy_med-why-card--mint { background: #e8f0eb; }
+
+/* ===== 横向滚动 ===== */
+.yy_med-scroller {
+  overflow: hidden;
+  padding: 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.yy_med-scroller--gap {
+  margin-top: 10px;
+}
+
+.yy_med-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 0 24px 4px;
+  will-change: transform;
+}
+
+/* 推荐大卡 */
+.yy_med-big {
+  position: relative;
+  flex: 0 0 auto;
+  width: 78vw;
+  max-width: 360px;
+  height: 214px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #dedede;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-big img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yy_med-big-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.yy_med-big-text {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  color: #fff;
+}
+
+.yy_med-big-text p {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.yy_med-big-text h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.yy_med-big:active {
+  transform: scale(0.985);
+  opacity: 0.94;
+}
+
+/* 练习工具 */
+.yy_med-tools {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px;
+}
+
+.yy_med-tool {
+  flex: 1 1 0;
+  height: 118px;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 1px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-tool--green {
+  background: linear-gradient(145deg, #9dc7ae 0%, #7fb396 60%, #6aa184 100%);
+}
+
+.yy_med-tool--blue {
+  background: linear-gradient(145deg, #a9c6e0 0%, #8fb0d0 60%, #7fa2c4 100%);
+}
+
+.yy_med-tool svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.95;
+}
+
+.yy_med-tool:active {
+  transform: scale(0.975);
+  opacity: 0.93;
+}
+
+/* 竖向媒体卡 */
+.yy_med-card {
+  flex: 0 0 auto;
+  width: 150px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-cover {
+  position: relative;
+  height: 132px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e6e6e3;
+}
+
+.yy_med-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yy_med-free {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #3d3d3a;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.yy_med-card h3 {
+  margin: 9px 0 3px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.yy_med-card p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--yy_med-sub);
+}
+
+.yy_med-card:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+/* 横排小卡（两排模块） */
+.yy_med-rowcard {
+  flex: 0 0 auto;
+  width: 236px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f6f6f3;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-rowcard-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e3e3e0;
+}
+
+.yy_med-rowcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yy_med-rowcard-body {
+  min-width: 0;
+}
+
+.yy_med-rowcard h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yy_med-rowcard p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--yy_med-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yy_med-rowcard .yy_med-free {
+  top: 4px;
+  right: 4px;
+  padding: 2px 5px;
+  font-size: 9px;
+}
+
+.yy_med-rowcard:active {
+  transform: scale(0.98);
+  opacity: 0.92;
+}
+
+/* 情绪 / 活力类彩色卡 */
+.yy_med-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 146px;
+  height: 124px;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yy_med-tile-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 18%, rgba(0, 0, 0, 0.16) 52%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+.yy_med-tile svg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  opacity: 0.95;
+}
+
+.yy_med-tile-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+}
+
+.yy_med-tile-title {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.yy_med-tile-meta {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.yy_med-tile--teal {
+  background: linear-gradient(150deg, #7fc6c0 0%, #5aa8a4 60%, #468f8d 100%);
+}
+
+.yy_med-tile--sun {
+  background: linear-gradient(150deg, #f3c17a 0%, #e79f54 60%, #d98b3e 100%);
+}
+
+.yy_med-tile:active {
+  transform: scale(0.98);
+  opacity: 0.93;
+}
+
+.yy_med-tile .yy_med-free {
+  z-index: 2;
+}
+
+/* 专辑大卡 */
+.yy_med-album {
+  flex: 0 0 auto;
+  width: 236px;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-album img {
+  width: 100%;
+  height: 142px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #e6e6e3;
+}
+
+.yy_med-album h3 {
+  margin: 10px 0 3px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.yy_med-album p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--yy_med-sub);
+}
+
+.yy_med-album:active {
+  transform: scale(0.985);
+  opacity: 0.93;
+}
+
+/* 关于冥想的科学 */
+.yy_med-science {
+  margin: 0 24px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #e8f0f6;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.yy_med-science h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+.yy_med-science-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  font-size: 12px;
+  color: #7f929e;
+}
+
+.yy_med-science-foot svg {
+  width: 16px;
+  height: 16px;
+}
+
+.yy_med-science:active {
+  transform: scale(0.985);
+  opacity: 0.92;
+}
+
+/* Plus */
+.yy_med-plus {
+  margin: 0 24px;
+  padding: 26px 24px 24px;
+  border-radius: 22px;
+  text-align: center;
+  background: linear-gradient(135deg, #cfdfe9 0%, #e6e6de 55%, #f3e5d4 100%);
+}
+
+.yy_med-plus h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #26313d;
+}
+
+.yy_med-plus-main {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #3c4a58;
+}
+
+.yy_med-plus-desc {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #64727f;
+}
+
+.yy_med-plus-btn {
+  margin-top: 16px;
+  height: 40px;
+  padding: 0 26px;
+  border-radius: 20px;
+  background: #fff;
+  color: #2b3542;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 16px rgba(70, 90, 110, 0.12);
+  transition: transform 0.18s ease;
+}
+
+.yy_med-plus-btn:active {
+  transform: scale(0.96);
+}
+
+/* 探索更多 */
+.yy_med-links {
+  margin: 0 24px;
+}
+
+.yy_med-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: #2a2a28;
+  border-bottom: 1px solid var(--yy_med-line);
+  transition: opacity 0.18s ease;
+}
+
+.yy_med-link:last-child {
+  border-bottom: 0;
+}
+
+.yy_med-link svg {
+  width: 16px;
+  height: 16px;
+  color: #c2c2be;
+}
+
+.yy_med-link:active {
+  opacity: 0.55;
+}
+
+/* ===== 按压水波纹与滑动回落 ===== */
+.yy_med-why-card,
+.yy_med-big,
+.yy_med-tool,
+.yy_med-card,
+.yy_med-rowcard,
+.yy_med-tile,
+.yy_med-album,
+.yy_med-science,
+.yy_med-plus-btn,
+.yy_med-link,
+.yy_med-icon-btn,
+.yy_med-more,
+.yy_med-nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.yy_med-ripple {
+  position: absolute;
+  z-index: 8;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.14;
+  transform: scale(0);
+  pointer-events: none;
+  animation: yy_medRipple 0.5s ease-out forwards;
+}
+
+@keyframes yy_medRipple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+.yy_med-track--settle {
+  animation: yy_medSettle 0.3s ease-out;
+}
+
+@keyframes yy_medSettle {
+  from { scale: 0.992; }
+  to { scale: 1; }
+}
+
+.yy_med-space {
+  height: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* ===== 底部导航 ===== */
+.yy_med-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  height: calc(clamp(56px, 8.2vh, 76px) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(239, 239, 236, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.yy_med-nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.yy_med-nav-inner {
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.yy_med-nav-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #b9b9b5;
+  text-decoration: none;
+  background: none;
+  transition: color 0.3s ease, transform 0.18s ease;
+}
+
+.yy_med-nav-icon {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.24s ease;
+}
+
+.yy_med-nav-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.yy_med-nav-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: font-weight 0.24s ease;
+}
+
+.yy_med-nav-item.is-active {
+  color: var(--yy_med-yellow);
+}
+
+.yy_med-nav-item.is-active .yy_med-nav-label {
+  font-weight: 600;
+}
+
+.yy_med-nav-item.is-active .yy_med-nav-icon {
+  transform: translateY(-1px);
+}
+
+.yy_med-nav-item:active {
+  transform: scale(0.94);
+}
+
+/* ===== 轻提示 ===== */
+.yy_med-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.yy_med-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== 宽屏自适应 ===== */
+@media (min-width: 700px) {
+  .yy_med-topbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .yy_med-title {
+    font-size: 36px;
+  }
+
+  .yy_med-quote-text {
+    max-width: 440px;
+    font-size: 19px;
+  }
+
+  .yy_med-why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .yy_med-big {
+    width: 380px;
+    height: 230px;
+  }
+
+  .yy_med-card {
+    width: 170px;
+  }
+
+  .yy_med-cover {
+    height: 150px;
+  }
+
+  .yy_med-rowcard {
+    width: 268px;
+  }
+
+  .yy_med-science,
+  .yy_med-plus {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .yy_med-topbar {
+    padding-left: max(24px, calc((100% - 1080px) / 2 + 24px));
+    padding-right: max(24px, calc((100% - 1080px) / 2 + 24px));
+  }
+
+  .yy_med-quote {
+    left: max(24px, calc((100% - 1080px) / 2 + 24px));
+    right: max(24px, calc((100% - 1080px) / 2 + 24px));
+  }
+
+  .yy_med-dots {
+    left: max(24px, calc((100% - 1080px) / 2 + 24px));
+  }
+
+  .yy_med-sec {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .yy_med-track {
+    padding-left: max(24px, calc((100% - 1080px) / 2 + 24px));
+    padding-right: max(24px, calc((100% - 1080px) / 2 + 24px));
+  }
+
+  .yy_med-why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .yy_med-head h2 {
+    font-size: 24px;
+  }
+}
+
+/* ===== 减少动态 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .yy_med-hero,
+  .yy_med-hero-bg,
+  .yy_med-quote {
+    animation: none;
+  }
+  .yy_med-star {
+    animation: none !important;
+  }
+  .yy_med-meteor {
+    display: none;
+  }
+  .yy_med-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .yy_med-scroller {
+    overflow-x: auto;
+    touch-action: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .yy_med-scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .yy_med-track {
+    will-change: auto;
+  }
+  .yy_med-ripple {
+    display: none;
+  }
+}

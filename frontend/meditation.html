@@ -1,0 +1,291 @@
+<!--
+  姓名：杨阳 | 学号：24002120323
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App「冥想」标签页（移动端单页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" href="data:,">
+  <title>冥想 · 潮汐</title>
+  <link rel="stylesheet" href="css/yy_med.css">
+</head>
+<body class="yy_med-page">
+  <div class="yy_med-app" id="yy_med-app">
+
+    <!-- ===== 头图：渐变 + 星空 + 引言 ===== -->
+    <header class="yy_med-hero" id="yy_med-hero">
+      <div class="yy_med-hero-bg" id="yy_med-hero-bg"></div>
+      <div class="yy_med-stars" id="yy_med-stars" aria-hidden="true"></div>
+      <div class="yy_med-hero-shade"></div>
+
+      <div class="yy_med-topbar">
+        <h1 class="yy_med-title">冥想</h1>
+        <div class="yy_med-topbar-right">
+          <button class="yy_med-icon-btn" id="yy_med-search" type="button" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.4"/>
+              <path d="M16 16l4 4"/>
+            </svg>
+          </button>
+          <button class="yy_med-avatar-btn" id="yy_med-avatar" type="button" aria-label="个人中心占位">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="8.6" r="3.8"/>
+              <path d="M4.6 21c0-4.1 3.3-6.8 7.4-6.8s7.4 2.7 7.4 6.8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="yy_med-quote" id="yy_med-quote">
+        <p class="yy_med-quote-text" id="yy_med-quote-text">找一颗属于你自己的星星吧，它会给你指引方向，一直到天明。</p>
+        <div class="yy_med-quote-foot">
+          <span class="yy_med-quote-author" id="yy_med-quote-author">凯蒂·克劳泽</span>
+          <div class="yy_med-quote-avatar yy_med-quote-avatar--a1" id="yy_med-quote-avatar" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="yy_med-dots" id="yy_med-dots" role="tablist" aria-label="引言轮播"></div>
+    </header>
+
+    <!-- ===== 内容区 ===== -->
+    <main class="yy_med-main">
+
+      <!-- 为什么而出发 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>为什么而出发</h2>
+        </div>
+        <div class="yy_med-why" id="yy_med-why"></div>
+      </section>
+
+      <!-- 推荐大卡 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track yy_med-track--big" id="yy_med-featured"></div>
+        </div>
+      </section>
+
+      <!-- 练习工具 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>练习工具</h2>
+        </div>
+        <div class="yy_med-tools" id="yy_med-tools"></div>
+      </section>
+
+      <!-- 最近 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>最近</h2>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-recent"></div>
+        </div>
+      </section>
+
+      <!-- 快速释放压力 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>快速释放压力</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-release1"></div>
+        </div>
+        <div class="yy_med-scroller yy_med-scroller--gap" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-release2"></div>
+        </div>
+      </section>
+
+      <!-- 情绪 SOS -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>情绪 SOS</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-emotion"></div>
+        </div>
+      </section>
+
+      <!-- 高效休息 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>高效休息</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-rest1"></div>
+        </div>
+        <div class="yy_med-scroller yy_med-scroller--gap" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-rest2"></div>
+        </div>
+      </section>
+
+      <!-- 活力唤醒 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>活力唤醒</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-energy"></div>
+        </div>
+      </section>
+
+      <!-- 精选专辑 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>精选专辑</h2>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-albums"></div>
+        </div>
+      </section>
+
+      <!-- 给上班族 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>给上班族</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-office"></div>
+        </div>
+      </section>
+
+      <!-- 高效学习 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>高效学习</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-study"></div>
+        </div>
+      </section>
+
+      <!-- 系列冥想 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>系列冥想</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-series"></div>
+        </div>
+      </section>
+
+      <!-- 粤语冥想 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>粤语冥想</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_med-scroller" data-yy-med-scroll>
+          <div class="yy_med-track" id="yy_med-cantonese"></div>
+        </div>
+      </section>
+
+      <!-- 关于冥想的科学 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>关于冥想的科学</h2>
+          <button class="yy_med-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <article class="yy_med-science">
+          <h2>我们为什么要冥想？</h2>
+          <div class="yy_med-science-foot">
+            <span>与你聊聊正念冥想的价值。</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- 加入潮汐 Plus -->
+      <section class="yy_med-sec yy_med-reveal">
+        <article class="yy_med-plus">
+          <h2>加入潮汐 Plus</h2>
+          <p class="yy_med-plus-main">开启身心探索之旅</p>
+          <p class="yy_med-plus-desc">成为潮汐 Plus，全平台畅享独家精品内容与解锁全部高级功能</p>
+          <button class="yy_med-plus-btn" type="button">了解详情</button>
+        </article>
+      </section>
+
+      <!-- 探索更多 -->
+      <section class="yy_med-sec yy_med-reveal">
+        <div class="yy_med-head">
+          <h2>探索更多</h2>
+        </div>
+        <div class="yy_med-links">
+          <button class="yy_med-link" type="button"><span>全部冥想</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="yy_med-link" type="button"><span>睡眠故事</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="yy_med-link" type="button"><span>全部声音</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="yy_med-link" type="button"><span>全部图文</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="yy_med-link" type="button"><span>加入冥想社群</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+
+      <div class="yy_med-space"></div>
+    </main>
+
+    <!-- ===== 底部导航 ===== -->
+    <nav class="yy_med-nav" id="yy_med-nav" aria-label="主导航">
+      <div class="yy_med-nav-inner">
+        <a class="yy_med-nav-item" href="index.html" data-nav="此刻">
+          <span class="yy_med-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.6"/></svg>
+          </span>
+          <span class="yy_med-nav-label">此刻</span>
+        </a>
+        <a class="yy_med-nav-item" href="sleep.html" data-nav="睡眠">
+          <span class="yy_med-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
+            </svg>
+          </span>
+          <span class="yy_med-nav-label">睡眠</span>
+        </a>
+        <button class="yy_med-nav-item is-active" type="button" data-nav="冥想">
+          <span class="yy_med-nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.2l6.8 12.4H5.2L12 5.2z"/></svg>
+          </span>
+          <span class="yy_med-nav-label">冥想</span>
+        </button>
+        <button class="yy_med-nav-item" type="button" data-nav="声音">
+          <span class="yy_med-nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6.6"/></svg>
+          </span>
+          <span class="yy_med-nav-label">声音</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="yy_med-toast" id="yy_med-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/yy_med.js"></script>
+</body>
+</html>

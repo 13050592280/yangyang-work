@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  姓名：杨阳 | 学号：24002120323
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  用途：头像占位图（本地 SVG，不使用截图中的个人头像）
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="yy_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb7c9"/>
+      <stop offset="0.55" stop-color="#5f7fa3"/>
+      <stop offset="1" stop-color="#3d4f6b"/>
+    </linearGradient>
+    <linearGradient id="yy_body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e7cf"/>
+      <stop offset="1" stop-color="#dfc39f"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#yy_bg)"/>
+  <circle cx="48" cy="36" r="15" fill="url(#yy_body)"/>
+  <path d="M18 96c0-17 13.4-29 30-29s30 12 30 29z" fill="url(#yy_body)"/>
+  <path d="M33 36c0-10 6.7-16 15-16s15 6 15 16c0 2.4-.6 4.6-1.6 6.4-1.4-8-6.6-11.6-13.4-11.6S36 34.4 34.6 42.4c-1-1.8-1.6-4-1.6-6.4z" fill="#2f3c4d" opacity="0.85"/>
+</svg>

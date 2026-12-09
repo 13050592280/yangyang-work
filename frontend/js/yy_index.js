@@ -620,8 +620,7 @@
   });
 
   yy_$('yy_avatar').addEventListener('click', function () {
-    console.log('[此刻] 点击头像占位');
-    yy_toast('个人中心暂未开放');
+    window.location.href = 'user.html';
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.yy_card'), function (yy_card) {
@@ -663,9 +662,8 @@
     yy_item.addEventListener('click', function () {
       var yy_label = yy_item.getAttribute('data-nav');
       console.log('[此刻] 点击导航：' + yy_label);
-      if (yy_label === '声音') {
-        yy_toast('「' + yy_label + '」页面暂未开放');
-      }
+      // 「声音」由 yy_route.js 统一做转场跳转
+      if (yy_label === '声音') { return; }
     });
   });
 

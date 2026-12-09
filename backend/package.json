@@ -1,0 +1,16 @@
+{
+  "name": "yy-sound-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "仿潮汐 App 后端接口（声音内容模块 + 睡眠轮播）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "mysql2": "^3.26.3"
+  }
+}

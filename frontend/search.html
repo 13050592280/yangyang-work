@@ -1,0 +1,64 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App 公共搜索页（冥想 / 睡眠 / 声音）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbf9">
+  <title>搜索 · 潮汐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/yy_search.css">
+</head>
+<body class="yy_search-page">
+  <div class="yy_search-app" id="yy_search-app">
+
+    <!-- ===== 顶部搜索栏 ===== -->
+    <header class="yy_search-header">
+      <button class="yy_search-back" id="yy_search-back" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+      </button>
+
+      <form class="yy_search-form" id="yy_search-form" role="search">
+        <input
+          class="yy_search-input"
+          id="yy_search-input"
+          type="search"
+          name="keyword"
+          placeholder="搜索冥想、睡眠与声音"
+          autocomplete="off"
+          maxlength="50"
+          enterkeyhint="search"
+          aria-label="搜索关键词"
+        >
+        <button class="yy_search-submit" type="submit">搜索</button>
+      </form>
+    </header>
+
+    <!-- ===== 搜索结果 ===== -->
+    <main class="yy_search-main">
+      <p class="yy_search-meta" id="yy_search-meta">输入关键词，探索冥想、睡眠与声音</p>
+
+      <div class="yy_search-results" id="yy_search-results" aria-live="polite"></div>
+
+      <div class="yy_search-empty" id="yy_search-empty" hidden>
+        <span class="yy_search-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6.4"/>
+            <path d="M15.8 15.8L20.5 20.5"/>
+          </svg>
+        </span>
+        <p>没有找到相关内容</p>
+        <span>试试“睡眠”“冥想”或“雨声”</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/yy_search.js"></script>
+</body>
+</html>

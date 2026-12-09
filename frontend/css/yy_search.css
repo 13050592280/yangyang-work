@@ -1,0 +1,348 @@
+/*
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App 公共搜索页样式
+  说明：手机竖屏优先，电脑端居中显示最大 520px 宽度；低饱和、安静、通透。
+*/
+
+:root {
+  --yy_search-bg: #fbfbf9;
+  --yy_search-ink: #1c1f21;
+  --yy_search-ink-2: #555a5e;
+  --yy_search-ink-3: #9aa0a4;
+  --yy_search-line: #efefec;
+  --yy_search-field: #f2f3f0;
+  --yy_search-card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #e6e8ea;
+  color: var(--yy_search-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1, h2, p { margin: 0; }
+
+/* ==================== 页面容器 ==================== */
+.yy_search-app {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--yy_search-bg);
+  box-shadow: 0 0 48px rgba(20, 30, 38, 0.07);
+}
+
+/* ==================== 顶部搜索栏 ==================== */
+.yy_search-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(14px, env(safe-area-inset-top)) 18px 14px;
+  background: rgba(251, 251, 249, 0.94);
+  backdrop-filter: blur(14px) saturate(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.yy_search-back {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--yy_search-ink-2);
+  background: var(--yy_search-field);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+}
+
+.yy_search-back svg { width: 20px; height: 20px; }
+
+.yy_search-back:active {
+  transform: scale(0.94);
+  background: #e9eae6;
+}
+
+.yy_search-form {
+  flex: 1 1 0%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.yy_search-input {
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yy_search-field);
+  color: var(--yy_search-ink);
+  font-size: 14px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.yy_search-input::placeholder { color: #a8adb1; }
+
+.yy_search-input:focus {
+  background: #eef0ec;
+  box-shadow: 0 0 0 3px rgba(80, 120, 100, 0.08);
+}
+
+/* 去掉浏览器自带的搜索清除按钮样式差异 */
+.yy_search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.yy_search-submit {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 17px;
+  border-radius: 999px;
+  background: #1b1e20;
+  color: #fff;
+  font-size: 13.5px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.yy_search-submit:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+/* ==================== 结果区 ==================== */
+.yy_search-main {
+  padding: 18px 18px 64px;
+}
+
+.yy_search-meta {
+  min-height: 18px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+  color: var(--yy_search-ink-3);
+}
+
+.yy_search-meta.is-error { color: #b06a5a; }
+
+.yy_search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==================== 结果卡片 ==================== */
+.yy_search-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid var(--yy_search-line);
+  border-radius: 18px;
+  background: var(--yy_search-card);
+  box-shadow: 0 4px 14px rgba(24, 36, 44, 0.03);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.yy_search-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 2px 8px rgba(24, 36, 44, 0.03);
+}
+
+.yy_search-cover {
+  position: relative;
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(140deg, #e8ebed, #dfe5e6);
+}
+
+.yy_search-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yy_search-cover-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 24px;
+  font-weight: 600;
+  color: #9aa6a8;
+}
+
+.yy_search-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.yy_search-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yy_search-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yy_search-type {
+  flex: 0 0 auto;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  letter-spacing: 0.4px;
+  background: #f1f2ef;
+  color: #7b8184;
+}
+
+.yy_search-type--meditation {
+  background: #e8f3ec;
+  color: #4f8a68;
+}
+
+.yy_search-type--sleep {
+  background: #e9f0f7;
+  color: #5b7f9e;
+}
+
+.yy_search-type--sound {
+  background: #f6f0e4;
+  color: #9a7c45;
+}
+
+.yy_search-card-desc {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--yy_search-ink-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== 空状态 ==================== */
+.yy_search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+  text-align: center;
+  color: var(--yy_search-ink-3);
+}
+
+.yy_search-empty[hidden] { display: none; }
+
+.yy_search-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--yy_search-field);
+  color: #a9b0b2;
+}
+
+.yy_search-empty-icon svg { width: 24px; height: 24px; }
+
+.yy_search-empty p {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--yy_search-ink-2);
+}
+
+.yy_search-empty span {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b0b5b8;
+}
+
+/* ==================== 加载骨架 ==================== */
+.yy_search-skeleton {
+  height: 100px;
+  border-radius: 18px;
+  background: linear-gradient(100deg, #f1f2ef 30%, #f7f8f5 50%, #f1f2ef 70%);
+  background-size: 220% 100%;
+  animation: yy_searchShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes yy_searchShimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* ==================== 响应式 ==================== */
+@media (min-width: 560px) {
+  body { padding: 24px 0; }
+  .yy_search-app {
+    min-height: calc(100vh - 48px);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .yy_search-header { padding-left: 22px; padding-right: 22px; }
+  .yy_search-main { padding-left: 22px; padding-right: 22px; }
+}
+
+/* ==================== 减弱动态 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .yy_search-back,
+  .yy_search-submit,
+  .yy_search-card {
+    transition: none;
+  }
+  .yy_search-skeleton { animation: none; }
+}

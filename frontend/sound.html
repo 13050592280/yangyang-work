@@ -1,0 +1,225 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
+  仿潮汐 App「声音」标签页：HTML 结构（头图轮播 / 白色面板 / 内容模块 / 迷你播放条 / 底部导航）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2229">
+  <link rel="icon" href="data:,">
+  <title>声音 · 潮汐</title>
+  <link rel="stylesheet" href="css/yy_sound.css">
+</head>
+<body>
+  <!-- ===== 路由根节点：转场时整体淡出 / 淡入 ===== -->
+  <div class="yy_snd-app" id="yy_snd-app">
+
+    <!-- ============ 1. 顶部头图轮播区 ============ -->
+    <header class="yy_snd-hero" id="yy_snd-hero">
+      <!-- 背景层：交叉淡入 + 极慢 Ken Burns（由 JS 渲染） -->
+      <div class="yy_snd-bgs" id="yy_snd-bgs" aria-hidden="true"></div>
+
+      <!-- 氛围层一：淡经纬度网格 + 城市标注 + 鲸尾（跨轮播保留） -->
+      <div class="yy_snd-geo" aria-hidden="true">
+        <svg class="yy_snd-geo-lines" viewBox="0 0 400 600" preserveAspectRatio="none">
+          <path d="M-20 118 C 80 88, 210 148, 420 108"/>
+          <path d="M-20 246 C 100 214, 224 272, 420 232"/>
+          <path d="M-20 388 C 92 356, 214 414, 420 374"/>
+          <path d="M62 -20 C 42 162, 92 342, 62 620"/>
+          <path d="M186 -20 C 166 162, 214 342, 186 620"/>
+          <path d="M306 -20 C 286 162, 334 342, 306 620"/>
+        </svg>
+        <span class="yy_snd-geo-tag" style="left:12%;top:24%">31.23°N · 121.47°E</span>
+        <span class="yy_snd-geo-tag" style="left:56%;top:38%">22.32°N · 114.17°E</span>
+        <span class="yy_snd-geo-tag" style="left:20%;top:66%">39.90°N · 116.41°E</span>
+        <svg class="yy_snd-whale" viewBox="0 0 100 100">
+          <path d="M50 88 C 44 70, 34 58, 16 47 C 30 45, 43 50, 50 58 C 57 50, 70 45, 84 47 C 66 58, 56 70, 50 88 Z"/>
+        </svg>
+      </div>
+
+      <!-- 氛围层二：点状粒子人像 + 漂浮微粒（固定层，不随轮播重建） -->
+      <div class="yy_snd-particles" id="yy_snd-particles" aria-hidden="true"></div>
+
+      <!-- 顶部栏：左标题 / 右搜索 + 头像占位 -->
+      <div class="yy_snd-topbar">
+        <h1 class="yy_snd-title">声音</h1>
+        <div class="yy_snd-top-actions">
+          <button class="yy_snd-icon-btn" id="yy_snd-search" type="button" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/>
+            </svg>
+          </button>
+          <button class="yy_snd-avatar-btn" id="yy_snd-avatar" type="button" aria-label="个人中心占位">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="8.6" r="3.8"/>
+              <path d="M4.6 21c0-4.1 3.3-6.8 7.4-6.8s7.4 2.7 7.4 6.8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 轮播文案层：主标题 + 副标题（分层切换） -->
+      <div class="yy_snd-copy" id="yy_snd-copy">
+        <h2 class="yy_snd-copy-title" id="yy_snd-copy-title"></h2>
+        <p class="yy_snd-copy-sub" id="yy_snd-copy-sub"></p>
+      </div>
+
+      <!-- 分页指示器：当前短条 6px → 24px -->
+      <div class="yy_snd-dots" id="yy_snd-dots" role="tablist" aria-label="轮播分页"></div>
+    </header>
+
+    <!-- ============ 2. 白色大圆角内容面板 ============ -->
+    <main class="yy_snd-panel">
+
+      <!-- ============ 3. 横向分类胶囊栏 ============ -->
+      <div class="yy_snd-cats yy_snd-reveal" id="yy_snd-cats">
+        <div class="yy_snd-cats-track">
+          <span class="yy_snd-pill is-active" data-cat="推荐">推荐</span>
+          <span class="yy_snd-pill" data-cat="全部">全部</span>
+          <span class="yy_snd-pill" data-cat="混音">混音</span>
+          <span class="yy_snd-pill" data-cat="自然">自然</span>
+          <span class="yy_snd-pill" data-cat="旋律">旋律</span>
+        </div>
+      </div>
+
+      <!-- ============ 4. 限免声音 ============ -->
+      <section class="yy_snd-sec yy_snd-limit yy_snd-reveal">
+        <p class="yy_snd-eyebrow">限免声音</p>
+        <h2 class="yy_snd-limit-title">浮空</h2>
+        <div class="yy_snd-scroller" data-yy-scroll>
+          <div class="yy_snd-track" id="yy_snd-limit"></div>
+        </div>
+      </section>
+
+      <!-- ============ 5. 声音探索 ============ -->
+      <section class="yy_snd-sec yy_snd-reveal">
+        <div class="yy_snd-head">
+          <h2>声音探索</h2>
+          <button class="yy_snd-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_snd-scroller" data-yy-scroll>
+          <div class="yy_snd-track" id="yy_snd-explore"></div>
+        </div>
+      </section>
+
+      <!-- ============ 6. 最近 / 收藏切换 ============ -->
+      <section class="yy_snd-sec yy_snd-reveal">
+        <div class="yy_snd-tabs" id="yy_snd-tabs">
+          <button class="yy_snd-tab is-active" type="button" data-tab="最近">最近</button>
+          <button class="yy_snd-tab" type="button" data-tab="收藏">收藏</button>
+          <span class="yy_snd-tab-line" id="yy_snd-tab-line" aria-hidden="true"></span>
+        </div>
+        <div class="yy_snd-scroller" data-yy-scroll>
+          <div class="yy_snd-track" id="yy_snd-tabcards"></div>
+        </div>
+      </section>
+
+      <!-- ============ 8. 内容模块（JS 数据渲染） ============ -->
+      <div id="yy_snd-modules"></div>
+
+      <!-- 关于声音的科学 -->
+      <section class="yy_snd-sec yy_snd-reveal">
+        <div class="yy_snd-head">
+          <h2>关于声音的科学</h2>
+          <button class="yy_snd-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <article class="yy_snd-science">
+          <div class="yy_snd-science-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M4 12h2.2l1.6-4.6 2.4 9.4 2.2-13 2.2 16.2 1.8-8H20"/>
+            </svg>
+          </div>
+          <div class="yy_snd-science-body">
+            <h3>声音为什么能让人安定？</h3>
+            <p>与你聊聊白噪音与专注力。</p>
+          </div>
+          <span class="yy_snd-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </article>
+      </section>
+
+      <!-- 加入潮汐 Plus -->
+      <section class="yy_snd-sec yy_snd-reveal">
+        <div class="yy_snd-plus">
+          <h3>加入潮汐 Plus</h3>
+          <p class="yy_snd-plus-lead">开启声音探索之旅</p>
+          <p class="yy_snd-plus-desc">成为潮汐 Plus，全平台畅享独家精品内容与解锁全部高级功能</p>
+          <button class="yy_snd-plus-btn" type="button">了解详情</button>
+        </div>
+      </section>
+
+      <!-- ============ 探索更多 ============ -->
+      <section class="yy_snd-sec yy_snd-reveal">
+        <div class="yy_snd-head"><h2>探索更多</h2></div>
+        <div class="yy_snd-links">
+          <a class="yy_snd-link" href="#" data-yy-demo>全部声音<span class="yy_snd-arrow" aria-hidden="true">›</span></a>
+          <a class="yy_snd-link" href="meditation.html" data-yy-route>全部冥想<span class="yy_snd-arrow" aria-hidden="true">›</span></a>
+          <a class="yy_snd-link" href="#" data-yy-demo>全部图文<span class="yy_snd-arrow" aria-hidden="true">›</span></a>
+          <a class="yy_snd-link" href="sleep.html" data-yy-route>睡眠故事<span class="yy_snd-arrow" aria-hidden="true">›</span></a>
+        </div>
+      </section>
+
+      <div class="yy_snd-space" aria-hidden="true"></div>
+    </main>
+
+    <!-- ============ 7. 迷你播放条（UI 占位） ============ -->
+    <div class="yy_snd-mini" id="yy_snd-mini" aria-label="迷你播放条">
+      <span class="yy_snd-mini-cover" aria-hidden="true"></span>
+      <div class="yy_snd-mini-text">
+        <p class="yy_snd-mini-title">浮空</p>
+        <p class="yy_snd-mini-sub">声音场景 · 演示占位</p>
+      </div>
+      <button class="yy_snd-mini-btn" id="yy_snd-mini-btn" type="button" aria-label="暂停">
+        <svg class="yy_snd-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2"/></svg>
+        <svg class="yy_snd-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6l10 6.4-10 6.4z"/></svg>
+      </button>
+    </div>
+
+    <!-- ============ 9. 底部固定导航 ============ -->
+    <nav class="yy_snd-nav" id="yy_snd-nav" aria-label="主导航">
+      <a class="yy_snd-nav-item" href="index.html" data-nav="此刻">
+        <span class="yy_snd-nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.6"/></svg>
+        </span>
+        <span class="yy_snd-nav-label">此刻</span>
+      </a>
+      <a class="yy_snd-nav-item" href="sleep.html" data-nav="睡眠">
+        <span class="yy_snd-nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+        </span>
+        <span class="yy_snd-nav-label">睡眠</span>
+      </a>
+      <a class="yy_snd-nav-item" href="meditation.html" data-nav="冥想">
+        <span class="yy_snd-nav-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.2l6.8 12.4H5.2L12 5.2z"/></svg>
+        </span>
+        <span class="yy_snd-nav-label">冥想</span>
+      </a>
+      <button class="yy_snd-nav-item is-active" type="button" data-nav="声音">
+        <span class="yy_snd-nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="8.4" cy="12" r="3.1" fill="currentColor"/>
+            <path d="M14.4 8.6a5 5 0 0 1 0 6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M17.6 6.2a8.6 8.6 0 0 1 0 11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="yy_snd-nav-label">声音</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="yy_snd-toast" id="yy_snd-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/yy_route.js"></script>
+  <script src="js/yy_sound.js"></script>
+  <script src="js/sound-modules-api.js"></script>
+</body>
+</html>

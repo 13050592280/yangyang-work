@@ -1,0 +1,186 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App 个人中心（TIDE Plus / 收藏 / 最近 / 打卡）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef5f1">
+  <title>我的 · 潮汐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/yy_user.css">
+</head>
+<body class="yy_user-page">
+  <div class="yy_user-app" id="yy_user-app">
+
+    <!-- ===== 顶部：返回 / 消息 / 设置 ===== -->
+    <header class="yy_user-topbar">
+      <button class="yy_user-icon-btn" id="yy_user-back" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="yy_user-top-actions">
+        <button class="yy_user-icon-btn" id="yy_user-message" type="button" aria-label="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11.6c0 4.1-3.6 7.4-8 7.4-1 0-2-.2-2.9-.5L5 20l1.2-3.2A7 7 0 0 1 4 11.6C4 7.5 7.6 4.2 12 4.2s8 3.3 8 7.4z"/>
+          </svg>
+        </button>
+        <button class="yy_user-icon-btn" id="yy_user-settings" type="button" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.1"/>
+            <path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.5-1.2-1.8-3.1-1.8.7a7.8 7.8 0 0 0-2.6-1.5L14.4 3h-3.6l-.3 2.4a7.8 7.8 0 0 0-2.6 1.5l-1.8-.7-1.8 3.1 1.5 1.2a7.8 7.8 0 0 0 0 3L4.3 14.7l1.8 3.1 1.8-.7a7.8 7.8 0 0 0 2.6 1.5l.3 2.4h3.6l.3-2.4a7.8 7.8 0 0 0 2.6-1.5l1.8.7 1.8-3.1-1.5-1.2z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="yy_user-main">
+
+      <!-- ===== 用户信息 ===== -->
+      <section class="yy_user-profile">
+        <div class="yy_user-avatar-ring">
+          <img class="yy_user-avatar" id="yy_user-avatar" src="images/yy_avatar.svg" alt="用户头像">
+        </div>
+        <h1 class="yy_user-name" id="yy_user-name">杨阳</h1>
+        <p class="yy_user-days" id="yy_user-days">与潮汐相遇第 1 天</p>
+      </section>
+
+      <!-- ===== TIDE Plus ===== -->
+      <section class="yy_user-plus">
+        <div class="yy_user-plus-top">
+          <p class="yy_user-plus-brand"><span>TIDE</span><strong>Plus</strong></p>
+          <span class="yy_user-plus-status" id="yy_user-plus-status">加载中…</span>
+        </div>
+        <p class="yy_user-plus-desc">解锁全部高级声音、冥想与睡眠内容</p>
+        <button class="yy_user-plus-btn" id="yy_user-plus-btn" type="button">了解详情</button>
+      </section>
+
+      <!-- ===== 功能卡片：收藏 / 最近 ===== -->
+      <section class="yy_user-features" aria-label="收藏与最近">
+        <button class="yy_user-feature" type="button" data-target="yy_user-collect-sec">
+          <span class="yy_user-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7.2-4.4-7.2-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.2 2.8C19.2 15.6 12 20 12 20z"/>
+            </svg>
+          </span>
+          <span class="yy_user-feature-label">收藏</span>
+          <strong class="yy_user-feature-count" id="yy_user-collect-count">0</strong>
+        </button>
+
+        <button class="yy_user-feature" type="button" data-target="yy_user-recent-sec">
+          <span class="yy_user-feature-icon yy_user-feature-icon--blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 7.6V12l3 1.8"/>
+            </svg>
+          </span>
+          <span class="yy_user-feature-label">最近</span>
+          <strong class="yy_user-feature-count" id="yy_user-recent-count">0</strong>
+        </button>
+      </section>
+
+      <!-- ===== 我的收藏 ===== -->
+      <section class="yy_user-section" id="yy_user-collect-sec">
+        <div class="yy_user-section-head">
+          <h2>我的收藏</h2>
+          <span class="yy_user-section-meta" id="yy_user-collect-meta">加载中…</span>
+        </div>
+        <div class="yy_user-collect-scroller" id="yy_user-collect"></div>
+      </section>
+
+      <!-- ===== 最近播放 ===== -->
+      <section class="yy_user-section" id="yy_user-recent-sec">
+        <div class="yy_user-section-head">
+          <h2>最近播放</h2>
+          <span class="yy_user-section-meta" id="yy_user-recent-meta">加载中…</span>
+        </div>
+        <div class="yy_user-recent-list" id="yy_user-recent"></div>
+      </section>
+
+      <!-- ===== 我的潮汐：打卡 ===== -->
+      <section class="yy_user-section">
+        <div class="yy_user-section-head">
+          <h2>我的潮汐</h2>
+          <span class="yy_user-section-meta" id="yy_user-checkin-meta">加载中…</span>
+        </div>
+        <div class="yy_user-tide-card">
+          <div class="yy_user-checkin-stats">
+            <div class="yy_user-checkin-stat">
+              <strong id="yy_user-continuous">0</strong>
+              <span>连续打卡</span>
+            </div>
+            <div class="yy_user-checkin-stat">
+              <strong id="yy_user-total">0</strong>
+              <span>本月打卡</span>
+            </div>
+          </div>
+          <p class="yy_user-calendar-title" id="yy_user-calendar-title"></p>
+          <div class="yy_user-calendar" id="yy_user-calendar"></div>
+        </div>
+      </section>
+
+      <!-- ===== 列表选项 ===== -->
+      <section class="yy_user-options" aria-label="更多设置">
+        <div class="yy_user-option" data-option="offline" data-toggle="true">
+          <span class="yy_user-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v10"/>
+              <path d="M8.4 10.4L12 14l3.6-3.6"/>
+              <path d="M5 17.5v1.2A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3v-1.2"/>
+            </svg>
+          </span>
+          <span class="yy_user-option-label">离线模式</span>
+          <button class="yy_user-switch" type="button" aria-label="离线模式" aria-checked="false"></button>
+        </div>
+
+        <button class="yy_user-option" type="button" data-option="widget">
+          <span class="yy_user-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <rect x="4" y="4" width="6.4" height="6.4" rx="1.6"/>
+              <rect x="13.6" y="4" width="6.4" height="6.4" rx="1.6"/>
+              <rect x="4" y="13.6" width="6.4" height="6.4" rx="1.6"/>
+              <rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.6"/>
+            </svg>
+          </span>
+          <span class="yy_user-option-label">桌面小组件</span>
+          <span class="yy_user-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <div class="yy_user-option" data-option="reminder" data-toggle="true">
+          <span class="yy_user-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 10.2a5.5 5.5 0 0 1 11 0c0 4 1.3 5.3 1.3 5.3H5.2s1.3-1.3 1.3-5.3z"/>
+              <path d="M10 18.2a2.2 2.2 0 0 0 4 0"/>
+            </svg>
+          </span>
+          <span class="yy_user-option-label">每日提醒</span>
+          <button class="yy_user-switch" type="button" aria-label="每日提醒" aria-checked="false"></button>
+        </div>
+
+        <button class="yy_user-option" type="button" data-option="scan">
+          <span class="yy_user-option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9V6.4A2.4 2.4 0 0 1 6.4 4H9"/>
+              <path d="M15 4h2.6A2.4 2.4 0 0 1 20 6.4V9"/>
+              <path d="M20 15v2.6a2.4 2.4 0 0 1-2.4 2.4H15"/>
+              <path d="M9 20H6.4A2.4 2.4 0 0 1 4 17.6V15"/>
+              <path d="M4 12h16"/>
+            </svg>
+          </span>
+          <span class="yy_user-option-label">扫一扫</span>
+          <span class="yy_user-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
+
+      <div class="yy_user-space" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <div class="yy_user-toast" id="yy_user-toast" role="status" aria-live="polite"></div>
+  <script src="js/yy_user.js"></script>
+</body>
+</html>

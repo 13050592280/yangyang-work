@@ -1,6 +1,6 @@
 /*
-  姓名：杨阳 | 学号：24002120323
-  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
   文件：潮汐「睡眠」标签页交互脚本
   说明：头图轮播、横向跟手拖动、标签胶囊、滚动入场、轻视差
 */
@@ -25,11 +25,22 @@
   );
 
   /* ==================== 1. 头图轮播 ==================== */
+  var yy_carouselApi = 'http://localhost:8323/api/sleep-carousel';
+
+  // 接口 title 与原有副标题的对应关系；新标题使用默认副标题
+  var yy_slideSubMap = {
+    '听声音的人': '跟随声音，用声音打开世界',
+    '在海浪中放松': '让缓慢的潮声陪你安静下来',
+    '走进雨夜': '听见雨落，慢慢进入睡眠',
+    '森林里的呼吸': '在自然声中放下一天的疲惫'
+  };
+
+  // 静态兜底数据：接口失败时继续使用页面原有的 4 张轮播
   var yy_slidesData = [
-    { title: '听声音的人', sub: '跟随声音，用声音打开世界' },
-    { title: '在海浪中放松', sub: '让缓慢的潮声陪你安静下来' },
-    { title: '走进雨夜', sub: '听见雨落，慢慢进入睡眠' },
-    { title: '森林里的呼吸', sub: '在自然声中放下一天的疲惫' }
+    { title: '听声音的人', sub: '跟随声音，用声音打开世界', img: 'images/scene-night.jpg' },
+    { title: '在海浪中放松', sub: '让缓慢的潮声陪你安静下来', img: 'images/scene-ocean.jpg' },
+    { title: '走进雨夜', sub: '听见雨落，慢慢进入睡眠', img: 'images/scene-rain.jpg' },
+    { title: '森林里的呼吸', sub: '在自然声中放下一天的疲惫', img: 'images/scene-forest.jpg' }
   ];
 
   var yy_hero = yy_$('yy_sleep-hero');
@@ -198,6 +209,86 @@
       yy_el.style.zIndex = '';
     });
     yy_carouselDrag = null;
+  }
+
+  /* ---------- 轮播图接口：请求、渲染与兜底 ---------- */
+
+  function yy_renderSlides(yy_slides) {
+    if (!yy_slides || !yy_slides.length) return;
+
+    if (yy_carouselDrag) yy_carouselCancel();
+    window.clearInterval(yy_autoTimer);
+    window.clearTimeout(yy_textTimer);
+    yy_heroText.classList.remove('is-out');
+
+    yy_slidesData = yy_slides;
+
+    var yy_frag = document.createDocumentFragment();
+    yy_slides.forEach(function (yy_item, yy_i) {
+      var yy_slide = document.createElement('div');
+      yy_slide.className = 'yy_sleep-slide' + (yy_i === 0 ? ' is-active' : '');
+      yy_slide.setAttribute('data-index', String(yy_i));
+
+      var yy_bg = document.createElement('div');
+      yy_bg.className = 'yy_sleep-slide-bg';
+      yy_bg.style.backgroundImage = 'url("' + (yy_item.img || 'images/scene-night.jpg') + '")';
+
+      yy_slide.appendChild(yy_bg);
+      yy_frag.appendChild(yy_slide);
+    });
+
+    yy_heroMedia.innerHTML = '';
+    yy_heroMedia.appendChild(yy_frag);
+    yy_slideEls = Array.prototype.slice.call(yy_heroMedia.querySelectorAll('.yy_sleep-slide'));
+    yy_slideIndex = 0;
+
+    yy_slideTitle.textContent = yy_slides[0].title;
+    yy_slideSub.textContent = yy_slides[0].sub || '让声音陪你慢慢入睡';
+
+    yy_dotsWrap.innerHTML = '';
+    yy_buildDots();
+    yy_updateDots();
+    yy_restartAuto();
+  }
+
+  async function yy_loadCarousel() {
+    var yy_ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var yy_timer = window.setTimeout(function () {
+      if (yy_ctrl) yy_ctrl.abort();
+    }, 5000);
+
+    try {
+      var yy_res = await fetch(yy_carouselApi, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' },
+        signal: yy_ctrl ? yy_ctrl.signal : undefined
+      });
+
+      if (!yy_res.ok) throw new Error('HTTP ' + yy_res.status);
+
+      var yy_json = await yy_res.json();
+      if (!yy_json || yy_json.code !== 0 || !Array.isArray(yy_json.data) || !yy_json.data.length) {
+        throw new Error('接口返回格式异常');
+      }
+
+      var yy_slides = yy_json.data.map(function (yy_item) {
+        return {
+          id: yy_item.id,
+          title: yy_item.title || '睡眠时刻',
+          sub: yy_slideSubMap[yy_item.title] || '让声音陪你慢慢入睡',
+          img: yy_item.img_url || 'images/scene-night.jpg',
+          link: yy_item.link || ''
+        };
+      });
+
+      yy_renderSlides(yy_slides);
+      console.log('[睡眠] 轮播接口渲染完成：' + yy_slides.length + ' 张');
+    } catch (yy_err) {
+      // 接口失败时保留页面原有静态轮播，不影响切换与自动播放
+      console.error('[睡眠] 轮播接口请求失败，保留本地轮播：', yy_err);
+    } finally {
+      window.clearTimeout(yy_timer);
+    }
   }
 
   /* ==================== 2. 横向跟手拖动 ==================== */
@@ -438,8 +529,8 @@
     yy_navItems.forEach(function (yy_item) {
       yy_item.addEventListener('click', function () {
         var yy_label = yy_item.getAttribute('data-nav');
-        // 高亮始终对应当前页面：此刻、睡眠、冥想为链接
-        if (yy_label === '此刻' || yy_label === '睡眠' || yy_label === '冥想') return;
+        // 高亮始终对应当前页面：此刻、睡眠、冥想、声音均由 yy_route.js 统一转场跳转
+        if (yy_label === '此刻' || yy_label === '睡眠' || yy_label === '冥想' || yy_label === '声音') return;
         yy_toast('「' + yy_label + '」页面暂未开放');
       });
     });
@@ -451,6 +542,9 @@
     yy_restartAuto();
 
     yy_hero.addEventListener('pointerdown', yy_carouselDown);
+
+    // 请求轮播接口；失败时保留上面的静态轮播
+    yy_loadCarousel();
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-yy-scroll]'), function (yy_el) {
       yy_enableScroller(yy_el);
@@ -464,10 +558,10 @@
 
     // 交互按钮
     yy_$('yy_sleep-search').addEventListener('click', function () {
-      yy_toast('搜索暂未开放');
+      window.location.href = 'search.html';
     });
     yy_$('yy_sleep-avatar').addEventListener('click', function () {
-      yy_toast('个人中心暂未开放');
+      window.location.href = 'user.html';
     });
     Array.prototype.forEach.call(document.querySelectorAll('.yy_sleep-tool'), function (yy_btn) {
       yy_btn.addEventListener('click', function () {

@@ -628,7 +628,7 @@
       yy_item.addEventListener('click', function () {
         var yy_label = yy_item.getAttribute('data-nav');
         if (yy_label === '此刻' || yy_label === '睡眠') return;
-        if (yy_label === '冥想') return;
+        if (yy_label === '冥想' || yy_label === '声音') return;
         yy_toast('「' + yy_label + '」页面暂未开放');
       });
     });
@@ -713,10 +713,10 @@
     yy_initRipple();
 
     yy_$('yy_med-search').addEventListener('click', function () {
-      yy_toast('搜索暂未开放');
+      window.location.href = 'search.html';
     });
     yy_$('yy_med-avatar').addEventListener('click', function () {
-      yy_toast('个人中心暂未开放');
+      window.location.href = 'user.html';
     });
     document.querySelector('.yy_med-plus-btn').addEventListener('click', function () {
       yy_toast('潮汐 Plus 暂未开放');

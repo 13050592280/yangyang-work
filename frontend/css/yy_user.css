@@ -487,6 +487,29 @@ img { -webkit-user-drag: none; user-select: none; }
   color: var(--yy_user-ink-3);
 }
 
+.yy_user-checkin-btn {
+  width: 100%;
+  height: 38px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: #eef5f1;
+  color: var(--yy_user-green-deep);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease, color 0.22s ease;
+}
+
+.yy_user-checkin-btn:active { transform: scale(0.98); }
+
+.yy_user-checkin-btn.is-done {
+  background: #f4f6f3;
+  color: #a6aca8;
+}
+
+.yy_user-checkin-btn:disabled { cursor: default; }
+
 .yy_user-calendar-title {
   margin: 14px 0 8px;
   font-size: 11.5px;
@@ -656,6 +679,7 @@ img { -webkit-user-drag: none; user-select: none; }
   .yy_user-feature,
   .yy_user-switch,
   .yy_user-switch::after,
+  .yy_user-checkin-btn,
   .yy_user-toast {
     transition: none;
   }

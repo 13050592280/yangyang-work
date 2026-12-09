@@ -4,13 +4,28 @@
 
   潮汐 App 个人中心脚本：
   - 请求 /api/user/info、/api/user/checkin、/api/user/collect、/api/user/recent
-  - 动态渲染用户信息、收藏、最近播放、打卡日历
+  - localStorage 缓存打卡、最近播放、用户信息、收藏
+  - 优先读取缓存渲染，再请求后端更新
+  - 本地打卡、新增最近播放、每日提醒状态同步写入 localStorage
+  - 缓存 6 小时过期；接口失败时使用本地缓存兜底
   - 原生 JavaScript，无第三方库
 */
 (function () {
   'use strict';
 
   var yy_apiBase = 'http://localhost:8323/api/user';
+  var yy_cacheTtl = 6 * 60 * 60 * 1000;
+  var yy_cacheKeys = {
+    info: 'yy_user_cache_info',
+    checkin: 'yy_user_cache_checkin',
+    collect: 'yy_user_cache_collect',
+    recent: 'yy_user_cache_recent'
+  };
+  var yy_localKeys = {
+    checkin: 'yy_user_local_checkin',
+    recent: 'yy_user_local_recent',
+    reminder: 'yy_user_reminder'
+  };
   var yy_reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -30,8 +45,13 @@
   var yy_checkinMetaEl = document.getElementById('yy_user-checkin-meta');
   var yy_calendarTitleEl = document.getElementById('yy_user-calendar-title');
   var yy_calendarEl = document.getElementById('yy_user-calendar');
+  var yy_checkinBtnEl = document.getElementById('yy_user-checkin-btn');
   var yy_toastEl = document.getElementById('yy_user-toast');
   var yy_toastTimer = 0;
+
+  var yy_checkinData = null;
+  var yy_collectData = [];
+  var yy_recentData = [];
 
   function yy_escapeHtml(yy_value) {
     return String(yy_value == null ? '' : yy_value)
@@ -65,6 +85,182 @@
     }
     return yy_json.data;
   }
+
+  /* ==================== localStorage 读写 ==================== */
+
+  function yy_storageGet(yy_key) {
+    try {
+      return window.localStorage.getItem(yy_key);
+    } catch (yy_err) {
+      return null;
+    }
+  }
+
+  function yy_storageSet(yy_key, yy_value) {
+    try {
+      window.localStorage.setItem(yy_key, yy_value);
+      return true;
+    } catch (yy_err) {
+      return false;
+    }
+  }
+
+  function yy_cacheSet(yy_key, yy_data) {
+    yy_storageSet(yy_key, JSON.stringify({
+      savedAt: Date.now(),
+      data: yy_data
+    }));
+  }
+
+  /* 返回 { data, savedAt, expired }；数据格式异常时返回 null */
+  function yy_cacheGet(yy_key, yy_ttl) {
+    var yy_raw = yy_storageGet(yy_key);
+    if (!yy_raw) return null;
+
+    try {
+      var yy_obj = JSON.parse(yy_raw);
+      if (!yy_obj || typeof yy_obj.savedAt !== 'number' || !('data' in yy_obj)) {
+        return null;
+      }
+      return {
+        data: yy_obj.data,
+        savedAt: yy_obj.savedAt,
+        expired: (Date.now() - yy_obj.savedAt) > yy_ttl
+      };
+    } catch (yy_err) {
+      return null;
+    }
+  }
+
+  /* 离线兜底：忽略过期时间，直接取缓存数据 */
+  function yy_cacheGetRaw(yy_key) {
+    var yy_cache = yy_cacheGet(yy_key, Infinity);
+    return yy_cache ? yy_cache.data : null;
+  }
+
+  function yy_localDatesGet() {
+    var yy_raw = yy_storageGet(yy_localKeys.checkin);
+    if (!yy_raw) return [];
+    try {
+      var yy_arr = JSON.parse(yy_raw);
+      return Array.isArray(yy_arr) ? yy_arr : [];
+    } catch (yy_err) {
+      return [];
+    }
+  }
+
+  function yy_localDatesSet(yy_arr) {
+    yy_storageSet(yy_localKeys.checkin, JSON.stringify(yy_arr));
+  }
+
+  function yy_localRecentGet() {
+    var yy_raw = yy_storageGet(yy_localKeys.recent);
+    if (!yy_raw) return [];
+    try {
+      var yy_arr = JSON.parse(yy_raw);
+      return Array.isArray(yy_arr) ? yy_arr : [];
+    } catch (yy_err) {
+      return [];
+    }
+  }
+
+  function yy_localRecentSet(yy_arr) {
+    yy_storageSet(yy_localKeys.recent, JSON.stringify(yy_arr.slice(0, 20)));
+  }
+
+  /* ==================== 日期与合并 ==================== */
+
+  function yy_pad2(yy_number) {
+    return yy_number < 10 ? '0' + yy_number : String(yy_number);
+  }
+
+  function yy_dateStr(yy_date) {
+    return yy_date.getFullYear() + '-' +
+      yy_pad2(yy_date.getMonth() + 1) + '-' +
+      yy_pad2(yy_date.getDate());
+  }
+
+  function yy_nowStr() {
+    var yy_date = new Date();
+    return yy_dateStr(yy_date) + ' ' +
+      yy_pad2(yy_date.getHours()) + ':' +
+      yy_pad2(yy_date.getMinutes());
+  }
+
+  function yy_calcContinuous(yy_dates) {
+    if (!yy_dates || !yy_dates.length) return 0;
+
+    var yy_sorted = yy_dates.slice().sort();
+    var yy_count = 1;
+    for (var yy_i = yy_sorted.length - 1; yy_i > 0; yy_i--) {
+      var yy_curr = new Date(yy_sorted[yy_i] + 'T00:00:00');
+      var yy_prev = new Date(yy_sorted[yy_i - 1] + 'T00:00:00');
+      if (Math.round((yy_curr - yy_prev) / 86400000) === 1) {
+        yy_count++;
+      } else {
+        break;
+      }
+    }
+    return yy_count;
+  }
+
+  /* 后端/缓存打卡数据 + 本地打卡日期 */
+  function yy_mergeLocalCheckin(yy_data) {
+    var yy_info = yy_data || {};
+    var yy_month = yy_info.month;
+    if (!yy_month) {
+      var yy_now = new Date();
+      yy_month = yy_now.getFullYear() + '-' + yy_pad2(yy_now.getMonth() + 1);
+    }
+
+    var yy_dates = Array.isArray(yy_info.checkin_dates)
+      ? yy_info.checkin_dates.slice()
+      : [];
+
+    yy_localDatesGet().forEach(function (yy_date) {
+      if (yy_date.slice(0, 7) === yy_month && yy_dates.indexOf(yy_date) < 0) {
+        yy_dates.push(yy_date);
+      }
+    });
+
+    yy_dates.sort();
+
+    return {
+      month: yy_month,
+      checkin_dates: yy_dates,
+      continuous_days: yy_calcContinuous(yy_dates),
+      total_days: yy_dates.length
+    };
+  }
+
+  /* 后端/缓存最近播放 + 本地新增的最近播放 */
+  function yy_mergeLocalRecent(yy_list) {
+    var yy_map = {};
+
+    function yy_put(yy_item) {
+      if (!yy_item || yy_item.sound_id == null) return;
+      var yy_key = String(yy_item.sound_id);
+      if (!yy_map[yy_key] ||
+          String(yy_item.played_at || '') > String(yy_map[yy_key].played_at || '')) {
+        yy_map[yy_key] = yy_item;
+      }
+    }
+
+    (Array.isArray(yy_list) ? yy_list : []).forEach(yy_put);
+    yy_localRecentGet().forEach(yy_put);
+
+    var yy_rows = Object.keys(yy_map).map(function (yy_key) {
+      return yy_map[yy_key];
+    });
+
+    yy_rows.sort(function (yy_a, yy_b) {
+      return String(yy_b.played_at || '').localeCompare(String(yy_a.played_at || ''));
+    });
+
+    return yy_rows.slice(0, 20);
+  }
+
+  /* ==================== 渲染 ==================== */
 
   function yy_typeClass(yy_type) {
     if (yy_type === '冥想') return 'meditation';
@@ -109,6 +305,7 @@
 
   function yy_renderCollect(yy_list) {
     var yy_rows = Array.isArray(yy_list) ? yy_list : [];
+    yy_collectData = yy_rows;
     yy_collectCountEl.textContent = yy_rows.length;
     yy_collectMetaEl.textContent = yy_rows.length ? '共 ' + yy_rows.length + ' 个' : '';
 
@@ -118,7 +315,8 @@
     }
 
     yy_collectEl.innerHTML = yy_rows.map(function (yy_item) {
-      return '<article class="yy_user-collect-card">' +
+      return '<article class="yy_user-collect-card" data-sound-id="' +
+        yy_escapeHtml(yy_item.sound_id) + '">' +
         '<div class="yy_user-cover">' +
         yy_coverHtml(yy_item) +
         '<span class="yy_user-cover-badge yy_user-cover-badge--' + yy_typeClass(yy_item.type) + '">' +
@@ -133,6 +331,7 @@
 
   function yy_renderRecent(yy_list) {
     var yy_rows = Array.isArray(yy_list) ? yy_list : [];
+    yy_recentData = yy_rows;
     yy_recentCountEl.textContent = yy_rows.length;
     yy_recentMetaEl.textContent = yy_rows.length ? '共 ' + yy_rows.length + ' 条' : '';
 
@@ -142,7 +341,8 @@
     }
 
     yy_recentEl.innerHTML = yy_rows.map(function (yy_item) {
-      return '<article class="yy_user-recent-item">' +
+      return '<article class="yy_user-recent-item" data-sound-id="' +
+        yy_escapeHtml(yy_item.sound_id) + '">' +
         '<div class="yy_user-recent-cover">' + yy_coverHtml(yy_item) + '</div>' +
         '<div class="yy_user-recent-body">' +
         '<p class="yy_user-recent-title">' + yy_escapeHtml(yy_item.title) + '</p>' +
@@ -156,23 +356,31 @@
     }).join('');
   }
 
-  function yy_pad2(yy_number) {
-    return yy_number < 10 ? '0' + yy_number : String(yy_number);
-  }
-
   function yy_buildCalendar(yy_data) {
-    var yy_info = yy_data || {};
-    var yy_continuous = parseInt(yy_info.continuous_days, 10) || 0;
-    var yy_total = parseInt(yy_info.total_days, 10) || 0;
+    var yy_merged = yy_mergeLocalCheckin(yy_data);
+    yy_checkinData = yy_merged;
+
+    var yy_continuous = parseInt(yy_merged.continuous_days, 10) || 0;
+    var yy_total = parseInt(yy_merged.total_days, 10) || 0;
 
     yy_continuousEl.textContent = yy_continuous;
     yy_totalEl.textContent = yy_total;
     yy_checkinMetaEl.textContent = '连续打卡 ' + yy_continuous + ' 天';
 
-    var yy_month = yy_info.month || '';
+    var yy_month = yy_merged.month || '';
     var yy_parts = yy_month.split('-');
     var yy_year = parseInt(yy_parts[0], 10);
     var yy_mon = parseInt(yy_parts[1], 10);
+
+    var yy_today = new Date();
+    var yy_todayStr = yy_dateStr(yy_today);
+
+    if (yy_checkinBtnEl) {
+      var yy_hasToday = (yy_merged.checkin_dates || []).indexOf(yy_todayStr) >= 0;
+      yy_checkinBtnEl.textContent = yy_hasToday ? '今日已打卡' : '今日打卡';
+      yy_checkinBtnEl.classList.toggle('is-done', yy_hasToday);
+      yy_checkinBtnEl.disabled = yy_hasToday;
+    }
 
     if (!yy_year || !yy_mon) {
       yy_calendarTitleEl.textContent = '';
@@ -183,16 +391,12 @@
     yy_calendarTitleEl.textContent = yy_year + ' 年 ' + yy_mon + ' 月';
 
     var yy_checked = {};
-    (yy_info.checkin_dates || []).forEach(function (yy_date) {
+    (yy_merged.checkin_dates || []).forEach(function (yy_date) {
       yy_checked[yy_date] = true;
     });
 
     var yy_firstDay = new Date(yy_year, yy_mon - 1, 1).getDay();
     var yy_daysInMonth = new Date(yy_year, yy_mon, 0).getDate();
-    var yy_today = new Date();
-    var yy_todayStr = yy_today.getFullYear() + '-' +
-      yy_pad2(yy_today.getMonth() + 1) + '-' +
-      yy_pad2(yy_today.getDate());
 
     var yy_week = ['日', '一', '二', '三', '四', '五', '六'];
     var yy_html = '<div class="yy_user-calendar-week">' +
@@ -206,16 +410,73 @@
     }
 
     for (var yy_d = 1; yy_d <= yy_daysInMonth; yy_d++) {
-      var yy_dateStr = yy_year + '-' + yy_pad2(yy_mon) + '-' + yy_pad2(yy_d);
+      var yy_dateStrValue = yy_year + '-' + yy_pad2(yy_mon) + '-' + yy_pad2(yy_d);
       var yy_cls = 'yy_user-calendar-cell';
-      if (yy_checked[yy_dateStr]) yy_cls += ' is-checked';
-      if (yy_dateStr === yy_todayStr) yy_cls += ' is-today';
+      if (yy_checked[yy_dateStrValue]) yy_cls += ' is-checked';
+      if (yy_dateStrValue === yy_todayStr) yy_cls += ' is-today';
       yy_html += '<span class="' + yy_cls + '">' + yy_d + '</span>';
     }
 
     yy_html += '</div>';
     yy_calendarEl.innerHTML = yy_html;
   }
+
+  function yy_applyRecent(yy_list) {
+    yy_renderRecent(yy_mergeLocalRecent(yy_list));
+  }
+
+  /* ==================== 本地打卡 / 最近播放 ==================== */
+
+  function yy_checkinToday() {
+    if (!yy_checkinData) {
+      yy_toast('打卡数据加载中');
+      return;
+    }
+
+    var yy_today = yy_dateStr(new Date());
+    var yy_local = yy_localDatesGet();
+
+    if (yy_local.indexOf(yy_today) >= 0 ||
+        (yy_checkinData.checkin_dates || []).indexOf(yy_today) >= 0) {
+      yy_toast('今天已经打卡了');
+      return;
+    }
+
+    yy_local.push(yy_today);
+    yy_localDatesSet(yy_local);
+
+    yy_buildCalendar(yy_checkinData);
+    yy_cacheSet(yy_cacheKeys.checkin, yy_checkinData);
+    yy_toast('打卡成功，连续 ' + yy_checkinData.continuous_days + ' 天');
+  }
+
+  function yy_addRecentLocal(yy_item, yy_message) {
+    if (!yy_item || yy_item.sound_id == null) return;
+
+    var yy_row = {
+      id: 'local-' + yy_item.sound_id,
+      sound_id: yy_item.sound_id,
+      title: yy_item.title || '声音',
+      type: yy_item.type || '声音',
+      cover_img: yy_item.cover_img || '',
+      desc: yy_item.desc || '',
+      played_at: yy_nowStr()
+    };
+
+    var yy_local = yy_localRecentGet().filter(function (yy_record) {
+      return String(yy_record.sound_id) !== String(yy_row.sound_id);
+    });
+    yy_local.unshift(yy_row);
+    yy_localRecentSet(yy_local);
+
+    var yy_merged = yy_mergeLocalRecent(yy_recentData);
+    yy_renderRecent(yy_merged);
+    yy_cacheSet(yy_cacheKeys.recent, yy_merged);
+
+    yy_toast(yy_message || ('已加入最近播放：' + yy_row.title));
+  }
+
+  /* ==================== 顶部与列表交互 ==================== */
 
   function yy_initTop() {
     document.getElementById('yy_user-back').addEventListener('click', function () {
@@ -238,6 +499,10 @@
       yy_toast('TIDE Plus 详情暂未开放');
     });
 
+    if (yy_checkinBtnEl) {
+      yy_checkinBtnEl.addEventListener('click', yy_checkinToday);
+    }
+
     Array.prototype.forEach.call(document.querySelectorAll('.yy_user-feature'), function (yy_btn) {
       yy_btn.addEventListener('click', function () {
         var yy_target = document.getElementById(yy_btn.getAttribute('data-target'));
@@ -252,19 +517,45 @@
     yy_collectEl.addEventListener('click', function (yy_event) {
       var yy_card = yy_event.target.closest ? yy_event.target.closest('.yy_user-collect-card') : null;
       if (!yy_card) return;
-      var yy_title = yy_card.querySelector('.yy_user-collect-title');
-      yy_toast('「' + (yy_title ? yy_title.textContent : '收藏内容') + '」详情暂未开放');
+
+      var yy_id = yy_card.getAttribute('data-sound-id');
+      var yy_item = null;
+      for (var yy_i = 0; yy_i < yy_collectData.length; yy_i++) {
+        if (String(yy_collectData[yy_i].sound_id) === String(yy_id)) {
+          yy_item = yy_collectData[yy_i];
+          break;
+        }
+      }
+
+      if (yy_item) yy_addRecentLocal(yy_item);
     });
 
     yy_recentEl.addEventListener('click', function (yy_event) {
-      var yy_item = yy_event.target.closest ? yy_event.target.closest('.yy_user-recent-item') : null;
-      if (!yy_item) return;
-      var yy_title = yy_item.querySelector('.yy_user-recent-title');
-      yy_toast('继续播放：' + (yy_title ? yy_title.textContent : '最近内容'));
+      var yy_itemEl = yy_event.target.closest ? yy_event.target.closest('.yy_user-recent-item') : null;
+      if (!yy_itemEl) return;
+
+      var yy_id = yy_itemEl.getAttribute('data-sound-id');
+      var yy_item = null;
+      for (var yy_i = 0; yy_i < yy_recentData.length; yy_i++) {
+        if (String(yy_recentData[yy_i].sound_id) === String(yy_id)) {
+          yy_item = yy_recentData[yy_i];
+          break;
+        }
+      }
+
+      if (yy_item) yy_addRecentLocal(yy_item, '继续播放：' + yy_item.title);
     });
   }
 
   function yy_initOptions() {
+    var yy_reminderSwitch = document.querySelector(
+      '.yy_user-option[data-option="reminder"] .yy_user-switch'
+    );
+    if (yy_reminderSwitch && yy_storageGet(yy_localKeys.reminder) === '1') {
+      yy_reminderSwitch.classList.add('is-on');
+      yy_reminderSwitch.setAttribute('aria-checked', 'true');
+    }
+
     Array.prototype.forEach.call(document.querySelectorAll('.yy_user-option'), function (yy_option) {
       yy_option.addEventListener('click', function () {
         var yy_labelEl = yy_option.querySelector('.yy_user-option-label');
@@ -273,9 +564,15 @@
         if (yy_option.getAttribute('data-toggle') === 'true') {
           var yy_switch = yy_option.querySelector('.yy_user-switch');
           if (!yy_switch) return;
+
           var yy_on = !yy_switch.classList.contains('is-on');
           yy_switch.classList.toggle('is-on', yy_on);
           yy_switch.setAttribute('aria-checked', yy_on ? 'true' : 'false');
+
+          if (yy_option.getAttribute('data-option') === 'reminder') {
+            yy_storageSet(yy_localKeys.reminder, yy_on ? '1' : '0');
+          }
+
           yy_toast(yy_label + (yy_on ? '已开启' : '已关闭'));
         } else {
           yy_toast(yy_label + '暂未开放');
@@ -284,7 +581,27 @@
     });
   }
 
+  /* ==================== 缓存优先渲染 ==================== */
+
+  function yy_renderFromCache() {
+    var yy_info = yy_cacheGet(yy_cacheKeys.info, yy_cacheTtl);
+    if (yy_info && !yy_info.expired) yy_renderInfo(yy_info.data);
+
+    var yy_checkin = yy_cacheGet(yy_cacheKeys.checkin, yy_cacheTtl);
+    if (yy_checkin && !yy_checkin.expired) yy_buildCalendar(yy_checkin.data);
+
+    var yy_collect = yy_cacheGet(yy_cacheKeys.collect, yy_cacheTtl);
+    if (yy_collect && !yy_collect.expired) yy_renderCollect(yy_collect.data);
+
+    var yy_recent = yy_cacheGet(yy_cacheKeys.recent, yy_cacheTtl);
+    if (yy_recent && !yy_recent.expired) yy_applyRecent(yy_recent.data);
+  }
+
+  /* ==================== 请求接口 ==================== */
+
   async function yy_loadAll() {
+    var yy_usedCache = false;
+
     try {
       var yy_results = await Promise.allSettled([
         yy_fetchJson(yy_apiBase + '/info'),
@@ -293,32 +610,69 @@
         yy_fetchJson(yy_apiBase + '/recent')
       ]);
 
+      /* 用户信息 */
       if (yy_results[0].status === 'fulfilled') {
         yy_renderInfo(yy_results[0].value);
+        yy_cacheSet(yy_cacheKeys.info, yy_results[0].value);
       } else {
         console.error('[个人中心] 用户信息加载失败：', yy_results[0].reason);
-        yy_toast('用户信息加载失败');
+        var yy_infoCache = yy_cacheGetRaw(yy_cacheKeys.info);
+        if (yy_infoCache) {
+          yy_renderInfo(yy_infoCache);
+          yy_usedCache = true;
+        } else {
+          yy_toast('用户信息加载失败');
+        }
       }
 
+      /* 打卡日历 */
       if (yy_results[1].status === 'fulfilled') {
         yy_buildCalendar(yy_results[1].value);
+        yy_cacheSet(yy_cacheKeys.checkin, yy_checkinData);
       } else {
         console.error('[个人中心] 打卡数据加载失败：', yy_results[1].reason);
-        yy_checkinMetaEl.textContent = '打卡数据加载失败';
+        var yy_checkinCache = yy_cacheGetRaw(yy_cacheKeys.checkin);
+        if (yy_checkinCache) {
+          yy_buildCalendar(yy_checkinCache);
+          yy_usedCache = true;
+        } else {
+          yy_checkinMetaEl.textContent = '打卡数据加载失败';
+        }
       }
 
+      /* 收藏列表 */
       if (yy_results[2].status === 'fulfilled') {
         yy_renderCollect(yy_results[2].value);
+        yy_cacheSet(yy_cacheKeys.collect, yy_results[2].value);
       } else {
         console.error('[个人中心] 收藏列表加载失败：', yy_results[2].reason);
-        yy_collectMetaEl.textContent = '加载失败';
+        var yy_collectCache = yy_cacheGetRaw(yy_cacheKeys.collect);
+        if (yy_collectCache) {
+          yy_renderCollect(yy_collectCache);
+          yy_usedCache = true;
+        } else {
+          yy_collectMetaEl.textContent = '加载失败';
+        }
       }
 
+      /* 最近播放 */
       if (yy_results[3].status === 'fulfilled') {
-        yy_renderRecent(yy_results[3].value);
+        var yy_recentMerged = yy_mergeLocalRecent(yy_results[3].value);
+        yy_renderRecent(yy_recentMerged);
+        yy_cacheSet(yy_cacheKeys.recent, yy_recentMerged);
       } else {
         console.error('[个人中心] 最近播放加载失败：', yy_results[3].reason);
-        yy_recentMetaEl.textContent = '加载失败';
+        var yy_recentCache = yy_cacheGetRaw(yy_cacheKeys.recent);
+        if (yy_recentCache) {
+          yy_renderRecent(yy_mergeLocalRecent(yy_recentCache));
+          yy_usedCache = true;
+        } else {
+          yy_recentMetaEl.textContent = '加载失败';
+        }
+      }
+
+      if (yy_usedCache) {
+        yy_toast('网络异常，部分数据来自本地缓存');
       }
     } catch (yy_err) {
       console.error('[个人中心] 页面数据加载失败：', yy_err);
@@ -329,6 +683,7 @@
   function yy_init() {
     yy_initTop();
     yy_initOptions();
+    yy_renderFromCache();
     yy_loadAll();
   }
 

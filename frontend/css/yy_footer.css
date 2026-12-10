@@ -1,0 +1,30 @@
+@charset "UTF-8";
+/*
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  文件：前台页面通用语义化页脚
+*/
+
+.yy_site-footer {
+  padding: 22px 16px calc(20px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: #9a9a97;
+}
+
+.yy_site-footer span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b5b5af;
+}
+
+.yy_site-footer--dark {
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.yy_site-footer--dark span {
+  color: rgba(255, 255, 255, 0.32);
+}

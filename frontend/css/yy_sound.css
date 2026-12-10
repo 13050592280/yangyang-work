@@ -268,6 +268,16 @@ img { -webkit-user-drag: none; user-select: none; }
   margin-top: 4px;
 }
 
+.yy_snd-avatar-btn.has-photo svg { display: none; }
+
+.yy_snd-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 /* ---- 轮播文案层：分层切换 ---- */
 .yy_snd-copy {
   position: absolute;
@@ -1034,4 +1044,35 @@ img { -webkit-user-drag: none; user-select: none; }
   .yy_snd-ripple { display: none; }
 
   .yy_snd-mini { transform: none; }
+}
+
+/* ===== 列表接口：加载提示 ===== */
+.yy_snd-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: #7d8a8c;
+}
+
+.yy_snd-loading-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(31, 138, 120, 0.25);
+  border-top-color: #1f8a78;
+  animation: yy_snd-spin 0.8s linear infinite;
+}
+
+@keyframes yy_snd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yy_snd-loading-dot {
+    animation: none;
+  }
 }

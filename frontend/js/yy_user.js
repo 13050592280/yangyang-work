@@ -3,9 +3,9 @@
   时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
 
   潮汐 App 个人中心脚本：
+  - 读取登录状态，未登录自动跳转 login.html
   - 请求 /api/user/info、/api/user/checkin、/api/user/collect、/api/user/recent
-  - localStorage 缓存打卡、最近播放、用户信息、收藏
-  - 优先读取缓存渲染，再请求后端更新
+  - localStorage 缓存按用户 id 隔离，优先读取缓存渲染，再请求后端更新
   - 本地打卡、新增最近播放、每日提醒状态同步写入 localStorage
   - 缓存 6 小时过期；接口失败时使用本地缓存兜底
   - 原生 JavaScript，无第三方库
@@ -13,18 +13,68 @@
 (function () {
   'use strict';
 
+  var yy_loginKey = 'yy_user_login';
+
+  function yy_readLogin() {
+    try {
+      var yy_raw = window.localStorage.getItem(yy_loginKey);
+      if (!yy_raw) return null;
+      var yy_obj = JSON.parse(yy_raw);
+      if (!yy_obj || !yy_obj.token || !yy_obj.user || !yy_obj.user.id) return null;
+      return yy_obj;
+    } catch (yy_err) {
+      return null;
+    }
+  }
+
+  /* 记录进入个人中心之前的页面，登录后返回时直接回到来源页 */
+  function yy_storeReturn() {
+    try {
+      var yy_ref = document.referrer || '';
+      if (!yy_ref) return;
+
+      var yy_url = new URL(yy_ref);
+      if (yy_url.origin !== location.origin) return;
+
+      var yy_file = yy_url.pathname.split('/').pop();
+      if (yy_file === 'login.html' || yy_file === 'register.html' || yy_file === 'user.html') {
+        return;
+      }
+
+      sessionStorage.setItem('yy_user_return', yy_url.pathname + yy_url.search);
+    } catch (yy_err) {
+      /* 忽略无法解析的 referrer */
+    }
+  }
+
+  var yy_login = yy_readLogin();
+  if (!yy_login) {
+    yy_storeReturn();
+    window.location.replace('login.html');
+    return;
+  }
+
+  yy_storeReturn();
+
+  var yy_userId = parseInt(yy_login.user.id, 10) || 0;
+  if (!yy_userId) {
+    window.location.replace('login.html');
+    return;
+  }
+
   var yy_apiBase = 'http://localhost:8323/api/user';
+  var yy_userQuery = '?user_id=' + encodeURIComponent(yy_userId);
   var yy_cacheTtl = 6 * 60 * 60 * 1000;
   var yy_cacheKeys = {
-    info: 'yy_user_cache_info',
-    checkin: 'yy_user_cache_checkin',
-    collect: 'yy_user_cache_collect',
-    recent: 'yy_user_cache_recent'
+    info: 'yy_user_cache_info_' + yy_userId,
+    checkin: 'yy_user_cache_checkin_' + yy_userId,
+    collect: 'yy_user_cache_collect_' + yy_userId,
+    recent: 'yy_user_cache_recent_' + yy_userId
   };
   var yy_localKeys = {
-    checkin: 'yy_user_local_checkin',
-    recent: 'yy_user_local_recent',
-    reminder: 'yy_user_reminder'
+    checkin: 'yy_user_local_checkin_' + yy_userId,
+    recent: 'yy_user_local_recent_' + yy_userId,
+    reminder: 'yy_user_reminder_' + yy_userId
   };
   var yy_reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -280,10 +330,12 @@
   function yy_renderInfo(yy_info) {
     if (!yy_info) return;
 
-    if (yy_info.avatar) {
-      yy_avatarEl.src = yy_info.avatar;
-      yy_avatarEl.alt = (yy_info.username || '用户') + '的头像';
+    var yy_avatarSrc = yy_info.avatar || 'images/yy_user_avatar.jpg';
+    if (yy_avatarSrc.indexOf('yy_avatar.svg') >= 0) {
+      yy_avatarSrc = 'images/yy_user_avatar.jpg';
     }
+    yy_avatarEl.src = yy_avatarSrc;
+    yy_avatarEl.alt = (yy_info.username || '用户') + '的头像';
 
     yy_nameEl.textContent = yy_info.username || '潮汐用户';
 
@@ -478,8 +530,48 @@
 
   /* ==================== 顶部与列表交互 ==================== */
 
+  function yy_logout() {
+    try {
+      var yy_keys = [];
+      for (var yy_i = 0; yy_i < window.localStorage.length; yy_i++) {
+        var yy_key = window.localStorage.key(yy_i);
+        if (yy_key && yy_key.indexOf('yy_user_') === 0) {
+          yy_keys.push(yy_key);
+        }
+      }
+      yy_keys.forEach(function (yy_key) {
+        window.localStorage.removeItem(yy_key);
+      });
+      window.sessionStorage.removeItem('yy_user_return');
+    } catch (yy_err) {
+      /* 存储不可用时仍然跳转登录页 */
+    }
+    window.location.replace('login.html?logout=1');
+  }
+
   function yy_initTop() {
-    document.getElementById('yy_user-back').addEventListener('click', function () {
+    var yyLogoutBtn = document.getElementById('yy_user-logout');
+    if (yyLogoutBtn) {
+      yyLogoutBtn.addEventListener('click', yy_logout);
+    }
+
+    document.getElementById('yy_user-back').addEventListener('click', function () {      var yy_return = '';
+      try {
+        yy_return = sessionStorage.getItem('yy_user_return') || '';
+      } catch (yy_err) {
+        yy_return = '';
+      }
+
+      if (yy_return) {
+        try {
+          sessionStorage.removeItem('yy_user_return');
+        } catch (yy_err) {
+          /* 忽略 */
+        }
+        window.location.href = yy_return;
+        return;
+      }
+
       if (window.history.length > 1) {
         window.history.back();
       } else {
@@ -604,10 +696,10 @@
 
     try {
       var yy_results = await Promise.allSettled([
-        yy_fetchJson(yy_apiBase + '/info'),
-        yy_fetchJson(yy_apiBase + '/checkin'),
-        yy_fetchJson(yy_apiBase + '/collect'),
-        yy_fetchJson(yy_apiBase + '/recent')
+        yy_fetchJson(yy_apiBase + '/info' + yy_userQuery),
+        yy_fetchJson(yy_apiBase + '/checkin' + yy_userQuery),
+        yy_fetchJson(yy_apiBase + '/collect' + yy_userQuery),
+        yy_fetchJson(yy_apiBase + '/recent' + yy_userQuery)
       ]);
 
       /* 用户信息 */

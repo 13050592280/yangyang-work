@@ -747,3 +747,70 @@ button {
     flex-basis: 160px;
   }
 }
+
+/* ===== 后台管理入口 ===== */
+.yy_admin-entry {
+  margin: 18px 0 8px;
+  text-align: center;
+}
+
+.yy_admin-entry a {
+  font-size: 12px;
+  color: #8a8f8c;
+  text-decoration: none;
+  border-bottom: 1px dashed #c9d3d0;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.yy_admin-entry a:hover {
+  color: #1f8a78;
+  border-color: #1f8a78;
+}
+
+/* ===== 列表接口：加载提示与淡入 ===== */
+.yy_home-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 2px;
+  font-size: 12px;
+  color: #8a8f8c;
+}
+
+.yy_home-loading-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(31, 138, 120, 0.25);
+  border-top-color: #1f8a78;
+  animation: yy_home-spin 0.8s linear infinite;
+}
+
+@keyframes yy_home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yy_home-fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.yy_home-fade.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yy_home-loading-dot {
+    animation: none;
+  }
+  .yy_home-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

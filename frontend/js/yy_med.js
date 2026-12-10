@@ -204,6 +204,66 @@
     yy_$(yy_id).innerHTML = yy_items.map(yy_builder).join('');
   }
 
+  /* ==================== 2.1 接口板块数据映射与渲染 ==================== */
+  function yy_mapMedItem(yy_item) {
+    return {
+      img: yy_item.cover_img || '',
+      title: yy_item.title || '',
+      meta: yy_item.sub_title || '',
+      free: !!yy_item.is_free,
+      cls: yy_item.extra_class || '',
+      icon: yy_item.icon || '',
+      sub: yy_item.sub_title || ''
+    };
+  }
+
+  function yy_renderSections(yy_sections) {
+    if (!yy_sections) return;
+
+    if (Array.isArray(yy_sections.featured) && yy_sections.featured.length) {
+      yy_featured = yy_sections.featured.map(function (yy_item) {
+        return {
+          img: yy_item.cover_img || '',
+          meta: yy_item.sub_title || '',
+          title: yy_item.title || ''
+        };
+      });
+      yy_renderFeatured();
+    }
+
+    var yy_cardMap = { recent: 'yy_med-recent', series: 'yy_med-series', cantonese: 'yy_med-cantonese' };
+    Object.keys(yy_cardMap).forEach(function (yy_key) {
+      if (Array.isArray(yy_sections[yy_key]) && yy_sections[yy_key].length) {
+        yy_fill(yy_cardMap[yy_key], yy_sections[yy_key].map(yy_mapMedItem), yy_cardHTML);
+      }
+    });
+
+    var yy_rowMap = {
+      release1: 'yy_med-release1',
+      release2: 'yy_med-release2',
+      rest1: 'yy_med-rest1',
+      rest2: 'yy_med-rest2',
+      office: 'yy_med-office',
+      study: 'yy_med-study'
+    };
+    Object.keys(yy_rowMap).forEach(function (yy_key) {
+      if (Array.isArray(yy_sections[yy_key]) && yy_sections[yy_key].length) {
+        yy_fill(yy_rowMap[yy_key], yy_sections[yy_key].map(yy_mapMedItem), yy_rowHTML);
+      }
+    });
+
+    var yy_tileMap = { emotion: 'yy_med-emotion', energy: 'yy_med-energy' };
+    Object.keys(yy_tileMap).forEach(function (yy_key) {
+      if (Array.isArray(yy_sections[yy_key]) && yy_sections[yy_key].length) {
+        yy_fill(yy_tileMap[yy_key], yy_sections[yy_key].map(yy_mapMedItem), yy_tileHTML);
+      }
+    });
+
+    if (Array.isArray(yy_sections.albums) && yy_sections.albums.length) {
+      yy_fill('yy_med-albums', yy_sections.albums.map(yy_mapMedItem), yy_albumHTML);
+    }
+  }
+
   /* ==================== 3. 头图引言轮播 ==================== */
   var yy_hero = yy_$('yy_med-hero');
   var yy_heroBg = yy_$('yy_med-hero-bg');
@@ -336,12 +396,22 @@
   var yy_meteorTimer = 0;
   var yy_meteorEl = null;
 
+  // 星空配置：默认值，接口返回后覆盖
+  var yy_starConfig = { total: 92, far: 56, mid: 28, near: 8 };
+
   function yy_buildStars() {
+    // 先清理旧星星，避免接口重渲染时重复叠加
+    Array.prototype.slice.call(yy_starsWrap.querySelectorAll('.yy_med-star')).forEach(function (yy_old) {
+      if (yy_old.parentNode) yy_old.parentNode.removeChild(yy_old);
+    });
+
     var yy_frag = document.createDocumentFragment();
-    var yy_total = 92;
+    var yy_total = yy_starConfig.total || 92;
+    var yy_far = yy_starConfig.far || 56;
+    var yy_mid = yy_starConfig.mid || 28;
     for (var yy_i = 0; yy_i < yy_total; yy_i++) {
       var yy_star = document.createElement('span');
-      var yy_layer = yy_i < 56 ? 'far' : yy_i < 84 ? 'mid' : 'near';
+      var yy_layer = yy_i < yy_far ? 'far' : yy_i < yy_far + yy_mid ? 'mid' : 'near';
       yy_star.className = 'yy_med-star yy_med-star--' + yy_layer;
       // 上部略密，往下逐渐变稀
       var yy_top = Math.pow(Math.random(), 1.7) * 96;
@@ -674,7 +744,65 @@
     }, { passive: true });
   }
 
-  /* ==================== 8. 初始化 ==================== */
+  /* ==================== 8. 列表接口数据应用 ==================== */
+  function yy_applyQuotes() {
+    window.clearTimeout(yy_textTimer);
+    window.clearInterval(yy_quoteTimer);
+    yy_quoteWrap.classList.remove('is-out');
+    yy_quoteIndex = 0;
+
+    var yy_q = yy_quotes[0];
+    if (!yy_q) return;
+    yy_quoteText.textContent = yy_q.text;
+    yy_quoteAuthor.textContent = yy_q.author;
+    yy_quoteAvatar.className = 'yy_med-quote-avatar yy_med-quote-avatar--' + yy_q.avatarCls;
+    yy_heroBg.className = 'yy_med-hero-bg yy_med-hero-bg--' + yy_q.bg;
+
+    yy_dotsWrap.innerHTML = '';
+    yy_buildDots();
+    yy_updateDots();
+    yy_restartQuoteTimer();
+  }
+
+  // 供 yy_med_api.js 在接口返回后调用：分类入口、引言、星空配置
+  window.yy_med_applyApiData = function (yy_data) {
+    if (!yy_data) return;
+
+    if (Array.isArray(yy_data.categories) && yy_data.categories.length) {
+      yy_why = yy_data.categories.map(function (yy_item) {
+        return { label: yy_item.title, cls: yy_item.color || 'beige' };
+      });
+      yy_renderWhy();
+    }
+
+    if (Array.isArray(yy_data.quotes) && yy_data.quotes.length) {
+      yy_quotes = yy_data.quotes.map(function (yy_item) {
+        return {
+          text: yy_item.text,
+          author: yy_item.author,
+          avatarCls: yy_item.avatar_class || 'a1',
+          bg: yy_item.color || 'q1'
+        };
+      });
+      yy_applyQuotes();
+    }
+
+    if (yy_data.stars && typeof yy_data.stars === 'object') {
+      yy_starConfig = {
+        total: yy_data.stars.total || 92,
+        far: yy_data.stars.far || 56,
+        mid: yy_data.stars.mid || 28,
+        near: yy_data.stars.near || 8
+      };
+      yy_buildStars();
+    }
+
+    if (yy_data.sections && typeof yy_data.sections === 'object') {
+      yy_renderSections(yy_data.sections);
+    }
+  };
+
+  /* ==================== 9. 初始化 ==================== */
   function yy_init() {
     yy_renderWhy();
     yy_renderFeatured();

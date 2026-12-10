@@ -12,6 +12,7 @@
   <title>此刻 · 潮汐</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/yy_index.css">
+  <link rel="stylesheet" href="css/yy_footer.css">
 </head>
 <body>
   <div class="yy_app" id="yy_app">
@@ -152,13 +153,19 @@
           </button>
         </section>
 
+        <!-- 列表加载提示（数据渲染完成后自动移除） -->
+        <div class="yy_home-loading" id="yy_home-loading" role="status" aria-live="polite">
+          <span class="yy_home-loading-dot"></span>
+          <span>正在加载内容…</span>
+        </div>
+
         <!-- 高效休息术 -->
         <section class="yy_section">
           <div class="yy_section-head">
             <h2>高效休息术</h2>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </div>
-          <div class="yy_row">
+          <div class="yy_row" id="yy_home-rest" data-home-type="rest">
             <article class="yy_media">
               <img src="images/yy_card_clock.jpg" alt="番茄专注" loading="lazy">
               <h3>番茄专注</h3>
@@ -183,7 +190,7 @@
             <h2>深度修复身心</h2>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </div>
-          <div class="yy_row">
+          <div class="yy_row" id="yy_home-repair" data-home-type="repair">
             <article class="yy_media">
               <img src="images/yy_card_pinksea.jpg" alt="消融疲惫" loading="lazy">
               <h3>消融疲惫</h3>
@@ -208,7 +215,7 @@
             <h2>更专注，更高效</h2>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </div>
-          <div class="yy_row">
+          <div class="yy_row" id="yy_home-focus" data-home-type="focus">
             <article class="yy_media">
               <img src="images/yy_card_cloudring.jpg" alt="5 分钟轻冥想" loading="lazy">
               <h3>5 分钟轻冥想</h3>
@@ -254,6 +261,18 @@
             </a>
           </div>
         </section>
+
+        <!-- AI 推荐与后台管理入口 -->
+        <p class="yy_admin-entry">
+          <a href="yy_ai_recommend.html">AI 睡前推荐</a>
+          <span aria-hidden="true"> · </span>
+          <a href="admin.html">后台管理入口</a>
+        </p>
+
+        <footer class="yy_site-footer">
+          潮汐 · 让身心慢下来
+          <span>此刻 · 睡眠 · 冥想 · 声音</span>
+        </footer>
 
       </div>
     </section>
@@ -302,5 +321,7 @@
 
   <script src="js/yy_route.js"></script>
   <script src="js/yy_index.js"></script>
+  <script src="js/yy_home_api.js"></script>
+  <script src="js/yy_avatar.js"></script>
 </body>
 </html>

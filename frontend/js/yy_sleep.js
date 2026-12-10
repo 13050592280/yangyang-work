@@ -25,7 +25,7 @@
   );
 
   /* ==================== 1. 头图轮播 ==================== */
-  var yy_carouselApi = 'http://localhost:8323/api/sleep-carousel';
+  var yy_carouselApi = '/api/sleep/list';
 
   // 接口 title 与原有副标题的对应关系；新标题使用默认副标题
   var yy_slideSubMap = {
@@ -35,12 +35,12 @@
     '森林里的呼吸': '在自然声中放下一天的疲惫'
   };
 
-  // 静态兜底数据：接口失败时继续使用页面原有的 4 张轮播
+  // 静态兜底数据：接口失败时继续使用 4 张故事轮播
   var yy_slidesData = [
-    { title: '听声音的人', sub: '跟随声音，用声音打开世界', img: 'images/scene-night.jpg' },
-    { title: '在海浪中放松', sub: '让缓慢的潮声陪你安静下来', img: 'images/scene-ocean.jpg' },
-    { title: '走进雨夜', sub: '听见雨落，慢慢进入睡眠', img: 'images/scene-rain.jpg' },
-    { title: '森林里的呼吸', sub: '在自然声中放下一天的疲惫', img: 'images/scene-forest.jpg' }
+    { id: 1, title: '一棵杉树', sub: '在山谷里，一棵杉树站了很多年。', img: 'images/scene-forest.jpg', link: 'detail.html?id=1' },
+    { id: 2, title: '月光落在海面上', sub: '让潮声把夜晚放慢。', img: 'images/scene-ocean.jpg', link: 'detail.html?id=2' },
+    { id: 3, title: '雨夜来信', sub: '雨声里，有一封写给自己的信。', img: 'images/scene-rain.jpg', link: 'detail.html?id=3' },
+    { id: 4, title: '深夜电台', sub: '城市安静下来以后，听一段低语。', img: 'images/scene-night.jpg', link: 'detail.html?id=4' }
   ];
 
   var yy_hero = yy_$('yy_sleep-hero');
@@ -54,6 +54,7 @@
   var yy_autoTimer = 0;
   var yy_textTimer = 0;
   var yy_carouselDrag = null;
+  var yy_carouselMoved = false;
 
   function yy_buildDots() {
     yy_slidesData.forEach(function (yy_item, yy_i) {
@@ -106,6 +107,7 @@
 
   function yy_carouselDown(yy_event) {
     if (yy_event.target.closest('button')) return;
+    yy_carouselMoved = false;
     window.clearInterval(yy_autoTimer);
     yy_carouselDrag = {
       id: yy_event.pointerId,
@@ -131,6 +133,7 @@
     if (!yy_carouselDrag.lock) {
       if (Math.abs(yy_dx) < 8 && Math.abs(yy_dy) < 8) return;
       yy_carouselDrag.lock = Math.abs(yy_dx) > Math.abs(yy_dy) ? 'x' : 'y';
+      yy_carouselMoved = true;
       if (yy_carouselDrag.lock === 'y') {
         yy_carouselCancel();
         return;
@@ -267,17 +270,21 @@
       if (!yy_res.ok) throw new Error('HTTP ' + yy_res.status);
 
       var yy_json = await yy_res.json();
-      if (!yy_json || yy_json.code !== 0 || !Array.isArray(yy_json.data) || !yy_json.data.length) {
+      var yy_carousel = yy_json && yy_json.data && yy_json.data.carousel;
+      if (!yy_json || yy_json.code !== 0 || !Array.isArray(yy_carousel) || !yy_carousel.length) {
         throw new Error('接口返回格式异常');
       }
 
-      var yy_slides = yy_json.data.map(function (yy_item) {
+      var yy_slides = yy_carousel.map(function (yy_item) {
         return {
           id: yy_item.id,
-          title: yy_item.title || '睡眠时刻',
-          sub: yy_slideSubMap[yy_item.title] || '让声音陪你慢慢入睡',
-          img: yy_item.img_url || 'images/scene-night.jpg',
-          link: yy_item.link || ''
+          title: yy_item.title || '睡眠故事',
+          sub: yy_item.intro || yy_slideSubMap[yy_item.title] || '让声音陪你慢慢入睡',
+          img: yy_item.cover_img || 'images/scene-night.jpg',
+          link: 'detail.html?id=' + encodeURIComponent(yy_item.id),
+          duration: yy_item.duration || '',
+          tag: yy_item.tag || '',
+          is_lock: !!yy_item.is_lock
         };
       });
 
@@ -536,12 +543,49 @@
     });
   }
 
-  /* ==================== 7. 初始化 ==================== */
+  /* ==================== 7. 卡片点击绑定（接口渲染后可重复调用） ==================== */
+  function yy_bindCardActions() {
+    Array.prototype.forEach.call(document.querySelectorAll('.yy_sleep-tool'), function (yy_btn) {
+      if (yy_btn.getAttribute('data-yy-card-bound') === '1') return;
+      yy_btn.setAttribute('data-yy-card-bound', '1');
+      yy_btn.addEventListener('click', function () {
+        yy_toast(yy_btn.textContent.trim() + ' · 演示');
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.yy_sleep-sound, .yy_sleep-media, .yy_sleep-grid-card'), function (yy_card) {
+      if (yy_card.getAttribute('data-yy-card-bound') === '1') return;
+      yy_card.setAttribute('data-yy-card-bound', '1');
+      yy_card.addEventListener('click', function () {
+        var yy_name = yy_card.querySelector('h3');
+        if (!yy_name) return;
+        yy_toast('「' + yy_name.textContent + '」演示中');
+      });
+    });
+  }
+
+  /* 供睡眠页列表接口渲染完成后重新绑定卡片点击 */
+  window.yy_sleep_rebindCards = yy_bindCardActions;
+
+  /* ==================== 8. 初始化 ==================== */
   function yy_init() {
     yy_buildDots();
     yy_restartAuto();
 
     yy_hero.addEventListener('pointerdown', yy_carouselDown);
+
+    yy_hero.addEventListener('click', function (yy_event) {
+      if (yy_event.target.closest && yy_event.target.closest('button, a')) return;
+
+      if (yy_carouselMoved) {
+        yy_carouselMoved = false;
+        return;
+      }
+
+      var yy_slide = yy_slidesData[yy_slideIndex];
+      if (yy_slide && yy_slide.id) {
+        window.location.href = 'detail.html?id=' + encodeURIComponent(yy_slide.id);
+      }
+    });
 
     // 请求轮播接口；失败时保留上面的静态轮播
     yy_loadCarousel();
@@ -563,18 +607,7 @@
     yy_$('yy_sleep-avatar').addEventListener('click', function () {
       window.location.href = 'user.html';
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.yy_sleep-tool'), function (yy_btn) {
-      yy_btn.addEventListener('click', function () {
-        yy_toast(yy_btn.textContent.trim() + ' · 演示');
-      });
-    });
-    document.querySelectorAll('.yy_sleep-sound, .yy_sleep-media, .yy_sleep-grid-card').forEach(function (yy_card) {
-      yy_card.addEventListener('click', function () {
-        var yy_name = yy_card.querySelector('h3');
-        if (!yy_name) return;
-        yy_toast('「' + yy_name.textContent + '」演示中');
-      });
-    });
+    yy_bindCardActions();
     document.querySelector('.yy_sleep-plus-btn').addEventListener('click', function () {
       yy_toast('潮汐 Plus 暂未开放');
     });

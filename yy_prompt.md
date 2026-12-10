@@ -493,3 +493,153 @@ GET /api/user/recent 获取最近播放列表
 5. 缓存设置过期校验，避免旧数据一直展示；
 6. 离线无法请求接口时，直接读取本地缓存展示页面。
 
+
+---
+
+## 2026-12-09 15:42 | 大模型：DeepSeek-V4.1-Flash
+
+需求：
+1. 新增 login.html 登录页面、register.html 注册页面；
+2. 表单包含基础控件，增加前端表单校验（账号非空、密码长度、手机号格式校验）；
+3. 后端实现注册接口 POST /api/user/register、登录接口 POST /api/user/login；
+4. 高阶功能选择：**密码加密存储**，使用 bcrypt 对用户密码加密后存入数据库，不存明文密码；
+5. 登录成功后，将登录凭证、用户信息存入 localStorage，保持登录状态；未登录时访问 user.html 个人中心自动跳转登录页；
+6. yy_user 表密码字段存储加密后的密码；
+7. 登录成功后可跳转到个人中心 user.html；
+8. 后端开启 cors，dotenv 读取 backend/.env；
+9. 增加交互动效，满足评分要求：
+   JS交互效果覆盖：表单校验、本地存储、输入框焦点监听；
+   CSS动画同时包含 transition、animation 两类，不少于3处动画：页面载入淡入、输入框聚焦过渡、按钮hover过渡、校验错误抖动提示、成功提示弹出动画；
+10. 分开输出：建表SQL（含加密密码字段）、后端路由代码（包含bcrypt加密）、login.html、register.html完整代码、登录状态判断JS片段、接口返回示例；
+11. 不引入额外前端第三方库。
+
+
+---
+
+## 2026-12-09 15:48 | 大模型：DeepSeek-V4.1-Flash
+
+登录进入个人中心后返回别的页面不流畅
+
+
+---
+
+## 2026-12-09 15:57 | 大模型：DeepSeek-V4.1-Flash
+
+给登录注册后的每个页面头像页换成图片，不使用默认头像，仅登录之前采用现在的头像
+
+
+---
+
+## 2026-12-09 16:04 | 大模型：DeepSeek-V4.1-Flash
+
+登陆注册页实现图形验证码功能
+
+
+---
+
+## 2026-12-09 16:14 | 大模型：DeepSeek-V4.1-Flash
+
+在个人中心添加退出登录选项，点击可以跳转登录注册页
+
+
+---
+
+## 2026-12-09 16:42 | 大模型：DeepSeek-V4.1-Flash
+
+项目规范：
+目录：backend（Node+Express，端口8323）、frontend；MySQL账号root，密码0000；backend/.env存放数据库配置，.gitignore写 backend/.env；
+前端：原生 HTML、CSS、JS，禁止框架，类名、变量全部 yy_ 开头；接口统一 /api/ 前缀，RESTful，全部接口统一返回格式；
+代码头部注释：姓名【杨阳】| 学号【24002120323】| 时间 | 模型名称。
+
+需求新增（基于原有登录注册整套项目）：
+1. 睡眠首页 sleep.html：包含轮播图组件，轮播项点击跳转故事详情 detail.html；
+2. 后端新增接口 GET /api/story/list，返回 JSON 格式轮播故事列表，由 JSON 驱动渲染轮播；
+3. 后端新增接口 GET /api/story/:id，根据 id 返回单条故事详情 JSON，用于 detail.html 渲染；
+4. 每条故事 JSON 字段包含：id、title、cover_img、duration、tag、intro、content、reader、is_lock；
+5. detail.html 故事页面风格参考示例“一棵杉树”：背景图、标题、时长、标签、在线人数、正文、朗读者、解锁按钮；
+6. 前端逻辑：
+   - sleep.html 请求 /api/story/list 拿到数据渲染轮播，轮播点击携带 id 跳转 detail.html?id=xxx；
+   - detail.html 通过 URL 参数拿到 id，请求 /api/story/:id，拿到 JSON 动态渲染全部内容；
+   - 增加判断：is_lock 为 true 时展示【解锁内容】按钮；
+7. JS交互效果：轮播自动播放+手动切换、点击跳转、URL取参、JSON数据渲染；搭配 transition、animation 动画；
+8. 原有保留：login、register、bcrypt加密、localStorage登录状态、未登录拦截个人中心；
+9. 输出内容：故事相关建表SQL、新增后端故事接口代码、sleep.html（轮播页）、detail.html（故事详情页）、接口返回示例；
+10. 不引入额外前端第三方库。
+
+
+## 2026-12-09 17:09:04 | 大模型：DeepSeek-V4.1-Flash
+
+项目规范：
+目录：backend（Node+Express，端口8323）、frontend；MySQL账号root，密码0000；backend/.env存放数据库配置，.gitignore写 backend/.env；
+前端：原生 HTML、CSS、JS，禁止框架，类名、变量全部 yy_ 开头；接口统一 /api/ 前缀，RESTful，全部接口统一返回格式；
+代码头部注释：姓名【杨阳】| 学号【24002120323】| 时间 | 模型名称。
+
+需求：
+现有4个移动端页面：index.html（此刻）的上拉内容列表部分、sleep.html（睡眠）、med.html（冥想）、sound.html（声音）。
+给四个页面的内容列表全部增加后端 JSON 接口驱动，不再写死静态数据：
+1. 后端新增接口：
+GET /api/home/list  【此刻页】返回首页卡片列表（番茄专注、呼吸字母、深度修复、专注练习等模块），字段：id、title、sub_title、cover_img、tag、duration、type
+GET /api/sleep/list 【睡眠页】返回睡眠页全部数据：轮播故事列表、睡眠工具、最近/收藏卡片、小憩列表、快速入睡列表；轮播项点击跳转 detail.html?id=xxx；
+GET /api/med/list   【冥想页】返回冥想分类入口列表（新手入门、睡个好觉、减压放松、情绪调节、专注高效、内心探索）、引言数据、背景星星配置；
+GET /api/sound/list 【声音页】返回声音模块：最近、收藏、最受欢迎声音场景列表，字段：id、title、cover_img、label、is_free、is_vip；
+2. 前端逻辑：
+每个页面加载时请求对应接口，拿到 JSON 动态渲染列表；
+sleep.html 轮播数据来自接口返回，点击轮播携带 id 跳转 detail 详情页；
+所有列表渲染完成后再展示，增加加载提示；
+3. 交互与动画：
+列表渲染使用 transition 淡入；列表项 hover/点击过渡动画；加载动画；
+保留原有页面布局、底部tab导航、原有样式不变，只替换数据来源为接口；
+4. 保留原有全部功能：login、register、bcrypt密码加密、localStorage登录状态、未登录拦截、故事详情接口；
+5. 输出：
+对应数据表建表SQL、新增后端4个列表接口代码、每个页面中请求接口+渲染列表的 JS 片段、接口返回示例；
+6. 不引入额外前端第三方库。
+
+## 2026-12-09 17:26:39 | 大模型：DeepSeek-V4.1-Flash
+
+项目：Node+Express后端 + MySQL，原生HTML/CSS/JS前端，类名变量yy_开头，端口8323。
+要求：开发后台管理模块，满足下面全部要求：
+1. 选定3个实体：睡眠故事、冥想内容、声音场景，每个实体都完整实现【增、删、改、查列表】。
+2. 列表接口自带搜索功能 + 分页；后台数据要覆盖前台 index、sleep、med、sound 页面展示的列表、详情内容。
+3. 权限拦截：访问所有后台管理接口前，校验管理员登录状态；未登录直接拦截，返回提示，不允许操作。
+4. 新增后台仪表盘页面：使用图表展示真实统计数据，图表数据由后端接口实时返回，不能写死模拟静态数据。统计维度：故事总数、冥想分类数量、声音场景数量、用户访问量。
+5. 统一返回格式，新增对应的管理表、后台管理接口、后台管理页面（列表页、新增弹窗、编辑弹窗、删除确认、搜索框、分页控件、仪表盘页面）。
+6. 保留原有登录注册、前台四个页面、之前所有列表接口功能不变。
+7. 输出：建表SQL、后台管理全部接口代码、后台管理页面、仪表盘页面代码、图表数据接口。
+
+## 2026-12-10 09:25:40 | 大模型：DeepSeek-V4.1-Flash
+
+需求：接入 LLM 大模型能力，功能为【AI 睡眠冥想智能推荐】。
+逻辑：用户输入当前状态（焦虑、失眠、疲惫、压力大等），传给后端，后端转发调用硅基流动大模型，返回适合的冥想、睡眠故事、白噪音推荐，语言温柔简短，适合睡前。
+
+1. 新建后端文件 llmRoute.js，路由：POST /api/llm/recommend
+   - 接收参数：user_input
+   - 读取 .env 里的 LLM 配置
+   - 模拟开关 LLM_SWITCH_MOCK：true 直接返回模拟文案，不请求接口，用于额度不足演示截图
+   - 使用 axios 调用硅基流动 chat/completions，适配 OpenAI 兼容格式
+   - 增加错误捕获：空输入、401 密钥错误、429 额度超限、网络超时、返回格式异常，分别返回友好提示
+   - 返回统一 JSON 格式 {code, msg, data:{content}}
+2. 在 app.js 挂载路由：const llmRoute = require('./llmRoute'); app.use('/api/llm', llmRoute);
+3. 新建前端页面 yy_ai_recommend.html，移动端适配，包含输入框、发送按钮、聊天展示区、loading 提示，发送后调用接口渲染回答，支持回车发送。
+4. 保留原有全部页面、登录、后台管理、其他接口不变。
+5. 输出：
+   - llmRoute.js 完整代码
+   - yy_ai_recommend.html 完整页面代码
+   - 接口返回示例
+6. 依赖：axios、dotenv，提醒安装命令 npm i axios dotenv
+
+## 2026-12-10 09:28:48 | 大模型：DeepSeek-V4.1-Flash
+
+风格改成和我网页整体风格适配的治愈风
+
+## 2026-12-10 13:44:18 | 大模型：DeepSeek-V4.1-Flash
+
+在睡眠、冥想、声音以及个人中心、搜索页面添加llm调用网页入口
+
+## 2026-12-10 14:24:36 | 大模型：DeepSeek-V4.1-Flash
+
+好的，执行吧
+（补强上一条验收检查中的 3 项：补充语义化 footer；统一 LLM 返回字段 message/msg；冥想页其余列表接口化）
+
+## 2026-12-10 14:28:43 | 大模型：DeepSeek-V4.1-Flash
+
+给我在管理员页面添加一个接口测试页面

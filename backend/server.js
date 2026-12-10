@@ -16,6 +16,12 @@ const path = require('path');
 const yy_sleepCarouselRouter = require('./routes/yy_sleep_carousel');
 const yy_soundsRouter = require('./routes/yy_sounds');
 const yy_userRouter = require('./routes/yy_user');
+const yy_authRouter = require('./routes/yy_auth');
+const yy_storyRouter = require('./routes/yy_story');
+const yy_listsRouter = require('./routes/yy_lists');
+const yy_adminRouter = require('./routes/yy_admin');
+const yy_llmRouter = require('./llmRoute');
+const yy_pool = require('./yy_db');
 
 const yy_app = express();
 const yy_PORT = 8323;
@@ -23,6 +29,26 @@ const yy_PORT = 8323;
 /* ==================== 中间件 ==================== */
 yy_app.use(cors());
 yy_app.use(express.json());
+
+/* 前台页面访问量记录：仅统计 .html 页面，排除后台页面与接口请求 */
+yy_app.use(function (yy_req, yy_res, yy_next) {
+  if (yy_req.method === 'GET') {
+    const yy_path = yy_req.path;
+    const yy_isPage = (yy_path === '/' || yy_path === '/index.html' || /\.html$/i.test(yy_path));
+    if (yy_isPage && !/^\/admin/i.test(yy_path) && !yy_path.startsWith('/api/')) {
+      const yy_ip = String(yy_req.ip || '').replace(/^::ffff:/, '').slice(0, 64);
+      const yy_ua = String(yy_req.headers['user-agent'] || '').slice(0, 255);
+      yy_pool.query(
+        'INSERT INTO yy_visit_log (path, ip, user_agent) VALUES (?, ?, ?)',
+        [yy_path === '/' ? '/index.html' : yy_path, yy_ip, yy_ua]
+      ).catch(function (yy_logErr) {
+        console.error('[访问日志] 写入失败：', yy_logErr.message);
+      });
+    }
+  }
+  yy_next();
+});
+
 yy_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 /* ==================== mock 数据构造 ==================== */
@@ -185,6 +211,21 @@ yy_app.use('/api', yy_soundsRouter);
 
 /* 个人中心接口：/api/user/info、/api/user/checkin、/api/user/collect、/api/user/recent */
 yy_app.use('/api', yy_userRouter);
+
+/* 登录 / 注册接口：/api/user/register、/api/user/login */
+yy_app.use('/api', yy_authRouter);
+
+/* 睡眠故事接口：/api/story/list、/api/story/:id */
+yy_app.use('/api', yy_storyRouter);
+
+/* 四页内容列表接口：/api/home/list、/api/sleep/list、/api/med/list、/api/sound/list */
+yy_app.use('/api', yy_listsRouter);
+
+/* 后台管理接口：/api/admin/login、/api/admin/dashboard、/api/admin/story 等 */
+yy_app.use('/api', yy_adminRouter);
+
+/* AI 睡眠冥想智能推荐：POST /api/llm/recommend */
+yy_app.use('/api/llm', yy_llmRouter);
 
 /* 基础 404 */
 yy_app.use(function (yy_req, yy_res) {

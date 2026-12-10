@@ -12,6 +12,7 @@
   <link rel="icon" href="data:,">
   <title>声音 · 潮汐</title>
   <link rel="stylesheet" href="css/yy_sound.css">
+  <link rel="stylesheet" href="css/yy_footer.css">
 </head>
 <body>
   <!-- ===== 路由根节点：转场时整体淡出 / 淡入 ===== -->
@@ -47,6 +48,12 @@
       <div class="yy_snd-topbar">
         <h1 class="yy_snd-title">声音</h1>
         <div class="yy_snd-top-actions">
+          <a class="yy_snd-icon-btn" href="yy_ai_recommend.html" data-yy-route aria-label="AI 睡前推荐" title="AI 睡前推荐">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.2l1.5 4.1 4.1 1.5-4.1 1.5L12 14.4l-1.5-4.1L6.4 8.8l4.1-1.5L12 3.2z"/>
+              <path d="M18.2 14.4l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/>
+            </svg>
+          </a>
           <button class="yy_snd-icon-btn" id="yy_snd-search" type="button" aria-label="搜索">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/>
@@ -114,6 +121,10 @@
           <button class="yy_snd-tab" type="button" data-tab="收藏">收藏</button>
           <span class="yy_snd-tab-line" id="yy_snd-tab-line" aria-hidden="true"></span>
         </div>
+        <div class="yy_snd-loading" id="yy_snd-loading" role="status" aria-live="polite">
+          <span class="yy_snd-loading-dot"></span>
+          <span>正在加载声音内容…</span>
+        </div>
         <div class="yy_snd-scroller" data-yy-scroll>
           <div class="yy_snd-track" id="yy_snd-tabcards"></div>
         </div>
@@ -166,6 +177,11 @@
           <a class="yy_snd-link" href="sleep.html" data-yy-route>睡眠故事<span class="yy_snd-arrow" aria-hidden="true">›</span></a>
         </div>
       </section>
+
+      <footer class="yy_site-footer">
+        潮汐 · 让身心慢下来
+        <span>声音场景 · 白噪音 · 沉浸声景</span>
+      </footer>
 
       <div class="yy_snd-space" aria-hidden="true"></div>
     </main>
@@ -220,6 +236,8 @@
 
   <script src="js/yy_route.js"></script>
   <script src="js/yy_sound.js"></script>
+  <script src="js/yy_sound_api.js"></script>
   <script src="js/sound-modules-api.js"></script>
+  <script src="js/yy_avatar.js"></script>
 </body>
 </html>

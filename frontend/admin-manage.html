@@ -1,0 +1,109 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台内容管理（睡眠故事 / 冥想内容 / 声音场景 增删改查）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>内容管理 · 潮汐后台</title>
+  <link rel="stylesheet" href="css/yy_admin.css">
+</head>
+<body class="yy_admin-page">
+  <div class="yy_admin-shell">
+    <header class="yy_admin-header">
+      <div class="yy_admin-brand">
+        <span class="yy_admin-brand-mark"></span>
+        <span>潮汐后台</span>
+      </div>
+      <nav class="yy_admin-nav">
+        <a href="admin-dashboard.html">数据仪表盘</a>
+        <a class="is-active" href="admin-manage.html">内容管理</a>
+        <a href="admin-api-test.html">接口测试</a>
+      </nav>
+      <div class="yy_admin-user">
+        <span>管理员：<span class="yy_admin-user-name" id="yy_admin-user-name">加载中</span></span>
+        <button class="yy_admin-btn yy_admin-btn--sm" id="yy_admin-logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main class="yy_admin-main">
+      <div class="yy_admin-titlebar">
+        <div>
+          <h1>内容管理</h1>
+          <p class="yy_admin-subtitle">管理睡眠故事、冥想内容与声音场景，修改后前台对应接口同步生效</p>
+        </div>
+        <button class="yy_admin-btn yy_admin-btn--primary" id="yy_admin-add" type="button">新增内容</button>
+      </div>
+
+      <div class="yy_admin-tabs" id="yy_admin-tabs" role="tablist">
+        <button class="yy_admin-tab is-active" type="button" data-entity="home" role="tab">此刻页卡片</button>
+        <button class="yy_admin-tab" type="button" data-entity="story" role="tab">睡眠故事</button>
+        <button class="yy_admin-tab" type="button" data-entity="med" role="tab">冥想内容</button>
+        <button class="yy_admin-tab" type="button" data-entity="sound" role="tab">声音场景</button>
+      </div>
+
+      <form class="yy_admin-toolbar" id="yy_admin-search-form">
+        <input class="yy_admin-input" id="yy_admin-keyword" type="search" placeholder="输入关键词搜索标题、标签、作者等">
+        <button class="yy_admin-btn yy_admin-btn--primary" type="submit">搜索</button>
+        <button class="yy_admin-btn" type="button" id="yy_admin-reset">重置</button>
+        <span class="yy_admin-toolbar-spacer"></span>
+        <span class="yy_admin-badge" id="yy_admin-total-badge">共 0 条</span>
+      </form>
+
+      <div class="yy_admin-table-wrap">
+        <table class="yy_admin-table">
+          <thead id="yy_admin-thead"></thead>
+          <tbody id="yy_admin-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="yy_admin-pager" id="yy_admin-pager"></div>
+    </main>
+
+    <footer class="yy_admin-footer">
+      潮汐后台 · 内容管理系统
+      <span>数据仪表盘 · 内容管理 · 权限校验</span>
+    </footer>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="yy_admin-modal" id="yy_admin-form-modal" hidden>
+    <div class="yy_admin-modal-card">
+      <div class="yy_admin-modal-head">
+        <h2 id="yy_admin-form-title">新增内容</h2>
+        <button class="yy_admin-modal-close" id="yy_admin-form-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <form class="yy_admin-form" id="yy_admin-form" novalidate></form>
+      <div class="yy_admin-modal-foot">
+        <button class="yy_admin-btn" id="yy_admin-form-cancel" type="button">取消</button>
+        <button class="yy_admin-btn yy_admin-btn--primary" id="yy_admin-form-save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div class="yy_admin-modal" id="yy_admin-confirm-modal" hidden>
+    <div class="yy_admin-modal-card yy_admin-modal-card--sm">
+      <div class="yy_admin-modal-head">
+        <h2>删除确认</h2>
+        <button class="yy_admin-modal-close" id="yy_admin-confirm-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="yy_admin-confirm-text" id="yy_admin-confirm-text">确定删除这条内容吗？</p>
+      <p class="yy_admin-confirm-text">删除后前台对应内容将不再展示，且不可恢复。</p>
+      <div class="yy_admin-modal-foot">
+        <button class="yy_admin-btn" id="yy_admin-confirm-cancel" type="button">取消</button>
+        <button class="yy_admin-btn yy_admin-btn--danger" id="yy_admin-confirm-ok" type="button">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="yy_admin-toast" id="yy_admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/yy_admin_common.js"></script>
+  <script src="js/yy_admin_manage.js"></script>
+</body>
+</html>

@@ -15,7 +15,12 @@ const yy_express = require('express');
 const yy_pool = require('../yy_db');
 
 const yy_router = yy_express.Router();
-const yy_userId = 1;
+
+/* 从 query 读取用户 id；未传时默认演示用户 1 */
+function yy_getUserId(yy_req) {
+  var yy_id = parseInt(yy_req.query.user_id, 10);
+  return (yy_id && yy_id > 0) ? yy_id : 1;
+}
 
 function yy_ok(yy_res, yy_data) {
   yy_res.json({
@@ -53,6 +58,7 @@ function yy_continuousDays(yy_dates) {
 
 /* 用户基础信息 */
 yy_router.get('/user/info', async function (yy_req, yy_res) {
+  const yy_userId = yy_getUserId(yy_req);
   try {
     const [yy_rows] = await yy_pool.query(
       'SELECT id, username, avatar, ' +
@@ -82,6 +88,7 @@ yy_router.get('/user/info', async function (yy_req, yy_res) {
 
 /* 打卡日历 */
 yy_router.get('/user/checkin', async function (yy_req, yy_res) {
+  const yy_userId = yy_getUserId(yy_req);
   try {
     const [yy_rows] = await yy_pool.query(
       "SELECT DATE_FORMAT(checkin_date, '%Y-%m-%d') AS checkin_date " +
@@ -118,6 +125,7 @@ yy_router.get('/user/checkin', async function (yy_req, yy_res) {
 
 /* 收藏列表 */
 yy_router.get('/user/collect', async function (yy_req, yy_res) {
+  const yy_userId = yy_getUserId(yy_req);
   try {
     const [yy_rows] = await yy_pool.query(
       'SELECT c.id, c.sound_id, ' +
@@ -138,6 +146,7 @@ yy_router.get('/user/collect', async function (yy_req, yy_res) {
 
 /* 最近播放列表 */
 yy_router.get('/user/recent', async function (yy_req, yy_res) {
+  const yy_userId = yy_getUserId(yy_req);
   try {
     const [yy_rows] = await yy_pool.query(
       'SELECT r.id, r.sound_id, ' +

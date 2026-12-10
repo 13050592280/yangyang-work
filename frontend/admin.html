@@ -1,0 +1,45 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台管理登录页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>后台登录 · 潮汐</title>
+  <link rel="stylesheet" href="css/yy_admin.css">
+</head>
+<body class="yy_admin-page">
+  <main class="yy_admin-login-wrap">
+    <form class="yy_admin-login" id="yy_admin-login-form" autocomplete="off">
+      <header class="yy_admin-login-head">
+        <h1>潮汐后台管理</h1>
+        <p class="yy_admin-login-tip">请使用管理员账号登录，登录后可管理内容与查看数据统计</p>
+      </header>
+
+      <div class="yy_admin-field">
+        <label for="yy_admin-username">管理员账号</label>
+        <input class="yy_admin-input" id="yy_admin-username" type="text" placeholder="请输入管理员账号" maxlength="60">
+      </div>
+
+      <div class="yy_admin-field">
+        <label for="yy_admin-password">登录密码</label>
+        <input class="yy_admin-input" id="yy_admin-password" type="password" placeholder="请输入登录密码" maxlength="32">
+      </div>
+
+      <button class="yy_admin-btn yy_admin-btn--primary" id="yy_admin-login-btn" type="submit" style="width:100%;margin-top:8px;">登录后台</button>
+      <div class="yy_admin-login-error" id="yy_admin-login-error" role="alert"></div>
+
+      <footer class="yy_admin-login-hint">演示管理员账号：admin　密码：admin123</footer>
+    </form>
+  </main>
+
+  <div class="yy_admin-toast" id="yy_admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/yy_admin_common.js"></script>
+  <script src="js/yy_admin_login.js"></script>
+</body>
+</html>

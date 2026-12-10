@@ -1,0 +1,109 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台数据仪表盘（图表数据全部来自 /api/admin/dashboard）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>数据仪表盘 · 潮汐后台</title>
+  <link rel="stylesheet" href="css/yy_admin.css">
+</head>
+<body class="yy_admin-page">
+  <div class="yy_admin-shell">
+    <header class="yy_admin-header">
+      <div class="yy_admin-brand">
+        <span class="yy_admin-brand-mark"></span>
+        <span>潮汐后台</span>
+      </div>
+      <nav class="yy_admin-nav">
+        <a class="is-active" href="admin-dashboard.html">数据仪表盘</a>
+        <a href="admin-manage.html">内容管理</a>
+        <a href="admin-api-test.html">接口测试</a>
+      </nav>
+      <div class="yy_admin-user">
+        <span>管理员：<span class="yy_admin-user-name" id="yy_admin-user-name">加载中</span></span>
+        <button class="yy_admin-btn yy_admin-btn--sm" id="yy_admin-logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main class="yy_admin-main">
+      <div class="yy_admin-titlebar">
+        <div>
+          <h1>数据仪表盘</h1>
+          <p class="yy_admin-subtitle" id="yy_admin-updated">正在读取后端统计数据…</p>
+        </div>
+        <button class="yy_admin-btn yy_admin-btn--primary" id="yy_admin-refresh" type="button">刷新数据</button>
+      </div>
+
+      <section class="yy_admin-stats" aria-label="核心统计">
+        <article class="yy_admin-stat">
+          <p class="yy_admin-stat-label">睡眠故事总数</p>
+          <p class="yy_admin-stat-value"><span id="yy_admin-stat-story">0</span><span class="yy_admin-stat-unit">篇</span></p>
+        </article>
+        <article class="yy_admin-stat">
+          <p class="yy_admin-stat-label">冥想分类数量</p>
+          <p class="yy_admin-stat-value"><span id="yy_admin-stat-med">0</span><span class="yy_admin-stat-unit">类</span></p>
+        </article>
+        <article class="yy_admin-stat">
+          <p class="yy_admin-stat-label">声音场景数量</p>
+          <p class="yy_admin-stat-value"><span id="yy_admin-stat-sound">0</span><span class="yy_admin-stat-unit">个</span></p>
+        </article>
+        <article class="yy_admin-stat">
+          <p class="yy_admin-stat-label">用户访问量</p>
+          <p class="yy_admin-stat-value"><span id="yy_admin-stat-visit">0</span><span class="yy_admin-stat-unit">次</span></p>
+        </article>
+      </section>
+
+      <section class="yy_admin-charts" aria-label="统计图表">
+        <article class="yy_admin-chart-card">
+          <div class="yy_admin-chart-head">
+            <h2>内容与访问量对比</h2>
+            <span>柱状图</span>
+          </div>
+          <canvas class="yy_admin-chart-canvas" id="yy_admin-chart-entities"></canvas>
+        </article>
+
+        <article class="yy_admin-chart-card">
+          <div class="yy_admin-chart-head">
+            <h2>近 7 天访问趋势</h2>
+            <span>折线图</span>
+          </div>
+          <canvas class="yy_admin-chart-canvas" id="yy_admin-chart-visit"></canvas>
+        </article>
+
+        <article class="yy_admin-chart-card">
+          <div class="yy_admin-chart-head">
+            <h2>声音场景分布</h2>
+            <span>环形图</span>
+          </div>
+          <canvas class="yy_admin-chart-canvas" id="yy_admin-chart-sound"></canvas>
+          <div class="yy_admin-legend" id="yy_admin-legend-sound"></div>
+        </article>
+
+        <article class="yy_admin-chart-card">
+          <div class="yy_admin-chart-head">
+            <h2>故事内容状态</h2>
+            <span>环形图</span>
+          </div>
+          <canvas class="yy_admin-chart-canvas" id="yy_admin-chart-story"></canvas>
+          <div class="yy_admin-legend" id="yy_admin-legend-story"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="yy_admin-footer">
+      潮汐后台 · 内容管理系统
+      <span>数据仪表盘 · 内容管理 · 权限校验</span>
+    </footer>
+  </div>
+
+  <div class="yy_admin-toast" id="yy_admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/yy_admin_common.js"></script>
+  <script src="js/yy_admin_dashboard.js"></script>
+</body>
+</html>

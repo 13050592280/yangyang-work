@@ -936,9 +936,59 @@
     yy_init();
   }
 
+  /* ==================== 12. 最近 / 收藏 / 最受欢迎列表接口 ==================== */
+
+  var yy_popularList = null;
+
+  function yy_mapList(yy_list) {
+    return (yy_list || []).map(function (yy_item) {
+      var yy_badge = yy_item.is_free ? '免费' : yy_item.is_vip ? '会员' : '';
+      return {
+        img: String(yy_item.cover_img || '').replace(/^images\//, ''),
+        name: yy_item.title,
+        badge: yy_badge
+      };
+    });
+  }
+
+  /* 将接口返回的「最受欢迎」替换到内容模块对应横滑轨道 */
+  function yy_applyPopular() {
+    if (!yy_popularList || !yy_popularList.length) return;
+    var yy_sections = document.querySelectorAll('#yy_snd-modules .yy_snd-module');
+    for (var yy_i = 0; yy_i < yy_sections.length; yy_i++) {
+      var yy_h2 = yy_sections[yy_i].querySelector('.yy_snd-head h2');
+      if (!yy_h2) continue;
+      if (yy_h2.textContent.replace(/\s/g, '') !== '最受欢迎') continue;
+      var yy_track = yy_sections[yy_i].querySelector('.yy_snd-track');
+      if (!yy_track) return;
+      yy_track.innerHTML = yy_popularList.map(yy_cardHTML).join('');
+      return;
+    }
+  }
+
+  /* 供声音页列表接口渲染完成后调用 */
+  window.yy_sound_applyLists = function (yy_data) {
+    if (!yy_data) return;
+
+    if (Array.isArray(yy_data.recent) && yy_data.recent.length) {
+      yy_tabs['最近'] = yy_mapList(yy_data.recent);
+    }
+    if (Array.isArray(yy_data.fav) && yy_data.fav.length) {
+      yy_tabs['收藏'] = yy_mapList(yy_data.fav);
+    }
+    if (Array.isArray(yy_data.popular) && yy_data.popular.length) {
+      yy_popularList = yy_mapList(yy_data.popular);
+      yy_applyPopular();
+    }
+
+    var yy_activeTab = document.querySelector('.yy_snd-tab.is-active');
+    yy_renderTabCards(yy_activeTab ? yy_activeTab.getAttribute('data-tab') : '最近');
+  };
+
   /* 供内容模块接口渲染完成后重新绑定横向手势与滚动入场 */
   window.yy_sound_rebindModules = function () {
     yy_initScrollers();
     yy_initReveal();
+    yy_applyPopular();
   };
 })();

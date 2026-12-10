@@ -952,3 +952,50 @@ img {
     transition: none;
   }
 }
+
+/* ===== 列表接口：加载提示与淡入 ===== */
+.yy_sleep-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 2px;
+  font-size: 12px;
+  color: #8a8f8c;
+}
+
+.yy_sleep-loading-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(31, 138, 120, 0.25);
+  border-top-color: #1f8a78;
+  animation: yy_sleep-spin 0.8s linear infinite;
+}
+
+@keyframes yy_sleep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yy_sleep-fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.yy_sleep-fade.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yy_sleep-loading-dot {
+    animation: none;
+  }
+  .yy_sleep-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

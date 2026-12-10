@@ -12,6 +12,7 @@
   <link rel="icon" href="data:,">
   <title>冥想 · 潮汐</title>
   <link rel="stylesheet" href="css/yy_med.css">
+  <link rel="stylesheet" href="css/yy_footer.css">
 </head>
 <body class="yy_med-page">
   <div class="yy_med-app" id="yy_med-app">
@@ -25,6 +26,12 @@
       <div class="yy_med-topbar">
         <h1 class="yy_med-title">冥想</h1>
         <div class="yy_med-topbar-right">
+          <a class="yy_med-icon-btn" href="yy_ai_recommend.html" data-yy-route aria-label="AI 睡前推荐" title="AI 睡前推荐">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.2l1.5 4.1 4.1 1.5-4.1 1.5L12 14.4l-1.5-4.1L6.4 8.8l4.1-1.5L12 3.2z"/>
+              <path d="M18.2 14.4l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/>
+            </svg>
+          </a>
           <button class="yy_med-icon-btn" id="yy_med-search" type="button" aria-label="搜索">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="6.4"/>
@@ -53,6 +60,12 @@
 
     <!-- ===== 内容区 ===== -->
     <main class="yy_med-main">
+
+      <!-- 列表加载提示（数据渲染完成后自动移除） -->
+      <div class="yy_med-loading" id="yy_med-loading" role="status" aria-live="polite">
+        <span class="yy_med-loading-dot"></span>
+        <span>正在加载冥想内容…</span>
+      </div>
 
       <!-- 为什么而出发 -->
       <section class="yy_med-sec yy_med-reveal">
@@ -248,6 +261,11 @@
         </div>
       </section>
 
+      <footer class="yy_site-footer">
+        潮汐 · 让身心慢下来
+        <span>冥想练习 · 呼吸放松 · 内在探索</span>
+      </footer>
+
       <div class="yy_med-space"></div>
     </main>
 
@@ -288,5 +306,7 @@
 
   <script src="js/yy_route.js"></script>
   <script src="js/yy_med.js"></script>
+  <script src="js/yy_med_api.js"></script>
+  <script src="js/yy_avatar.js"></script>
 </body>
 </html>

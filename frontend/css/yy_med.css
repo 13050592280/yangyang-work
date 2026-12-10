@@ -1048,6 +1048,12 @@ img {
   height: 100%;
 }
 
+.yy_med-nav-icon .iconfont {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .yy_med-nav-label {
   font-size: 11px;
   letter-spacing: 1.5px;

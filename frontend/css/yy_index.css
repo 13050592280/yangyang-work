@@ -688,6 +688,12 @@ button {
   height: 100%;
 }
 
+.yy_nav-icon .iconfont {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .yy_nav-label {
   font-size: 11px;
   letter-spacing: 1.5px;
@@ -724,6 +730,103 @@ button {
   }
   .yy_sheet {
     transition-duration: 0.01ms;
+  }
+}
+
+/* ===== 宽屏 / 桌面端适配（≥ 900px） ===== */
+@media (min-width: 900px) {
+  /* body 解除 overflow:hidden，允许整页滚动；App 容器居中成手机画布 */
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .yy_app {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    min-height: 100dvh;
+    margin: 0 auto;
+    overflow: visible;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 底层舞台也跟随画布宽度 */
+  .yy_stage,
+  .yy_scenes,
+  .yy_sheet {
+    position: relative;
+  }
+
+  .yy_sheet {
+    height: auto;
+    min-height: 100dvh;
+    transform: none !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .yy_sheet-body {
+    padding-top: 60px;
+    overflow-y: visible;
+  }
+
+  .yy_cards {
+    padding: 0 28px;
+  }
+
+  .yy_card {
+    width: 200px;
+    height: 124px;
+  }
+
+  .yy_row {
+    padding: 0 28px 6px;
+  }
+
+  .yy_media {
+    flex-basis: 196px;
+  }
+
+  .yy_media img {
+    height: 140px;
+  }
+
+  .yy_section-head,
+  .yy_explore-grid,
+  .yy_quote,
+  .yy_plus,
+  .yy_chips,
+  .yy_cards {
+    margin-left: 28px;
+    margin-right: 28px;
+  }
+
+  .yy_explore-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .yy_scene-name {
+    font-size: 40px;
+    letter-spacing: 20px;
+  }
+
+  .yy_greeting {
+    font-size: clamp(40px, 5vw, 56px);
+  }
+
+  /* PC 上底部导航保留，但画布外 body 背景深色 */
+  body {
+    background: #0a0a0a;
+  }
+}
+
+/* ===== 更大桌面（≥ 1200px）进一步展开卡片 ===== */
+@media (min-width: 1200px) {
+  .yy_explore-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

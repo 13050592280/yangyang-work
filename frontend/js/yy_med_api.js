@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var YY_API = '/api/med/list';
+  var YY_API = window.YY_API('/api/med/list');
 
   function yy_hideLoading() {
     var yy_loading = document.getElementById('yy_med-loading');

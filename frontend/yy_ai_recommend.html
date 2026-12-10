@@ -334,6 +334,17 @@
       }
     }
 
+    @media (min-width: 900px) {
+      body.yy_ai-page { background: #e0e3e0; padding: 32px 0; }
+      .yy_ai-app {
+        max-width: 680px;
+        min-height: calc(100dvh - 64px);
+        margin: 0 auto;
+        border-radius: 28px;
+        box-shadow: 0 32px 90px rgba(40, 70, 60, 0.18);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .yy_ai-msg {
         animation: none;
@@ -371,6 +382,7 @@
     </footer>
   </div>
 
+  <script src="js/yy_api_config.js"></script>
   <script>
     /*
       姓名：【杨阳】 | 学号：【24002120323】 |
@@ -385,7 +397,7 @@
       var yy_sendBtn = document.getElementById('yy_ai-send');
       var yy_quick = document.getElementById('yy_ai-quick');
       var yy_loading = false;
-      var yy_api = '/api/llm/recommend';
+      var yy_api = window.YY_API('/api/llm/recommend');
 
       function yy_scrollBottom() {
         yy_chat.scrollTop = yy_chat.scrollHeight;

@@ -780,6 +780,12 @@ img {
   height: 100%;
 }
 
+.yy_sleep-nav-icon .iconfont {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .yy_sleep-nav-label {
   font-size: 11px;
   letter-spacing: 1.5px;

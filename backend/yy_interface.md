@@ -1031,3 +1031,12 @@ GET /api/user/checkin?user_id=9
   "data": { "content": "先告诉我你现在的状态吧……" }
 }
 ```
+
+---
+
+## 前端统一 API 基地址配置（2026-12-10）
+
+- 新增 `frontend/js/yy_api_config.js`，所有前端请求统一通过 `window.YY_API(path)` 拼接。
+- 本地开发默认同源（空基地址），仍请求 `http://localhost:8323/api/...`。
+- GitHub Pages 等静态部署时，修改 `YY_API_PUBLIC_BASE` 为已部署的公网后端地址，或在浏览器执行 `localStorage.setItem('yy_api_base', 'https://你的后端地址')` 后刷新。
+- 后端已使用 `cors()` 开放跨域，公网后端需使用 HTTPS，避免 GitHub Pages 的混合内容拦截。

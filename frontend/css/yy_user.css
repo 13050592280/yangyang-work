@@ -699,6 +699,17 @@ img { -webkit-user-drag: none; user-select: none; }
   }
 }
 
+/* ===== 桌面端：画布加宽 ===== */
+@media (min-width: 900px) {
+  body { background: #dfe3e2; padding: 32px 0; }
+  .yy_user-app {
+    max-width: 560px;
+    min-height: calc(100dvh - 64px);
+    border-radius: 32px;
+    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.14);
+  }
+}
+
 /* ==================== 减弱动态 ==================== */
 @media (prefers-reduced-motion: reduce) {
   .yy_user-icon-btn,

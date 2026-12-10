@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var yy_api = 'http://localhost:8323/api/user/register';
+  var yy_api = window.YY_API('/api/user/register');
 
   var yyForm = document.getElementById('yy_register_form');
   var yySubmit = document.getElementById('yy_register_submit');

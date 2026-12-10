@@ -472,6 +472,24 @@ a { color: inherit; }
   .yy_detail-app { box-shadow: 0 0 60px rgba(0, 0, 0, 0.35); }
 }
 
+/* ===== 桌面端：画布加宽 ===== */
+@media (min-width: 900px) {
+  body { background: #050d11; padding: 28px 0; }
+  .yy_detail-app,
+  .yy_detail-bg,
+  .yy_detail-overlay,
+  .yy_detail-backdrop {
+    max-width: 640px;
+  }
+  .yy_detail-app {
+    min-height: calc(100dvh - 56px);
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
+  }
+}
+
 /* ==================== 减弱动态 ==================== */
 @media (prefers-reduced-motion: reduce) {
   .yy_detail-app.is-ready .yy_detail-bg,

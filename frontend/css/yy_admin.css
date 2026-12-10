@@ -737,6 +737,18 @@ body.yy_admin-page {
   .yy_admin-toolbar .yy_admin-input {
     width: 100%;
   }
+  .yy_admin-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+  }
+  .yy_admin-table {
+    min-width: 640px;
+    font-size: 12px;
+  }
+  .yy_admin-table th,
+  .yy_admin-table td {
+    padding: 10px 10px;
+  }
 }
 
 /* ===== 后台页脚 ===== */

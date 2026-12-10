@@ -337,6 +337,19 @@ h1, h2, p { margin: 0; }
   .yy_search-main { padding-left: 22px; padding-right: 22px; }
 }
 
+/* ===== 桌面端：画布加宽 ===== */
+@media (min-width: 900px) {
+  body { background: #dfe3e2; padding: 32px 0; }
+  .yy_search-app {
+    max-width: 640px;
+    min-height: calc(100dvh - 64px);
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.14);
+  }
+  .yy_search-header,
+  .yy_search-main { padding-left: 28px; padding-right: 28px; }
+}
+
 /* ==================== 减弱动态 ==================== */
 @media (prefers-reduced-motion: reduce) {
   .yy_search-back,

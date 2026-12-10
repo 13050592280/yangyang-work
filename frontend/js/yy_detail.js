@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var yy_api = 'http://localhost:8323/api/story/';
+  var yy_api = window.YY_API('/api/story/');
   var yy_params = new URLSearchParams(location.search);
   var yy_id = (yy_params.get('id') || '').trim();
 

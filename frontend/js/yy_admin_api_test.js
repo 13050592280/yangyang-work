@@ -175,7 +175,7 @@
       }
     }
 
-    var yy_url = yy_path;
+    var yy_url = window.YY_API(yy_path);
     if (yy_query) {
       yy_url += (yy_path.indexOf('?') >= 0 ? '&' : '?') + yy_query;
     }

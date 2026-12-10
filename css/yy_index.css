@@ -688,6 +688,12 @@ button {
   height: 100%;
 }
 
+.yy_nav-icon .iconfont {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .yy_nav-label {
   font-size: 11px;
   letter-spacing: 1.5px;

@@ -899,6 +899,12 @@ img { -webkit-user-drag: none; user-select: none; }
 
 .yy_snd-nav-icon svg { width: 23px; height: 23px; display: block; }
 
+.yy_snd-nav-icon .iconfont {
+  display: block;
+  font-size: 16px;
+  line-height: 1;
+}
+
 .yy_snd-nav-label {
   font-size: 10.5px;
   letter-spacing: 1.4px;

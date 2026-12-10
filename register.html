@@ -1,0 +1,149 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App 注册页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>注册 · 潮汐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/yy_auth.css">
+</head>
+<body class="yy_auth-page">
+  <div class="yy_auth-app">
+
+    <header class="yy_auth-header">
+      <button class="yy_auth-back" id="yy_register_back" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="yy_auth-card">
+      <div class="yy_auth-brand">
+        <span class="yy_auth-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 15c2.4-4 4.8-4 7.2 0s4.8 4 7.2 0"/>
+            <path d="M4 10c2.4-4 4.8-4 7.2 0s4.8 4 7.2 0"/>
+          </svg>
+        </span>
+        <span class="yy_auth-brand-name">潮汐 TIDE</span>
+      </div>
+
+      <h1 class="yy_auth-title">创建账号</h1>
+      <p class="yy_auth-subtitle">从今天开始，和潮汐一起慢下来</p>
+
+      <div class="yy_auth-success" id="yy_register_success" role="status" aria-live="polite">
+        <span class="yy_auth-success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5"/>
+          </svg>
+        </span>
+        <span id="yy_register_success_text">注册成功，正在前往登录</span>
+      </div>
+
+      <form class="yy_auth-form" id="yy_register_form" novalidate>
+        <div class="yy_auth-field" id="yy_register_username_field">
+          <label for="yy_register_username">账号</label>
+          <input
+            class="yy_auth-input"
+            id="yy_register_username"
+            name="username"
+            type="text"
+            placeholder="2-20 个字符"
+            autocomplete="username"
+            maxlength="20"
+          >
+          <p class="yy_auth-error" id="yy_register_username_error"></p>
+        </div>
+
+        <div class="yy_auth-field" id="yy_register_phone_field">
+          <label for="yy_register_phone">手机号</label>
+          <input
+            class="yy_auth-input"
+            id="yy_register_phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            placeholder="请输入 11 位手机号"
+            autocomplete="tel"
+            maxlength="11"
+          >
+          <p class="yy_auth-error" id="yy_register_phone_error"></p>
+        </div>
+
+        <div class="yy_auth-field" id="yy_register_password_field">
+          <label for="yy_register_password">密码</label>
+          <input
+            class="yy_auth-input"
+            id="yy_register_password"
+            name="password"
+            type="password"
+            placeholder="6-32 个字符"
+            autocomplete="new-password"
+            maxlength="32"
+          >
+          <p class="yy_auth-error" id="yy_register_password_error"></p>
+        </div>
+
+        <div class="yy_auth-field" id="yy_register_confirm_field">
+          <label for="yy_register_confirm">确认密码</label>
+          <input
+            class="yy_auth-input"
+            id="yy_register_confirm"
+            name="confirm"
+            type="password"
+            placeholder="请再次输入密码"
+            autocomplete="new-password"
+            maxlength="32"
+          >
+          <p class="yy_auth-error" id="yy_register_confirm_error"></p>
+        </div>
+
+        <div class="yy_auth-field" id="yy_register_captcha_field">
+          <label for="yy_register_captcha">验证码</label>
+          <div class="yy_auth-captcha-row">
+            <input
+              class="yy_auth-input"
+              id="yy_register_captcha"
+              name="captcha"
+              type="text"
+              placeholder="请输入验证码"
+              autocomplete="off"
+              maxlength="4"
+            >
+            <canvas
+              class="yy_auth-captcha"
+              id="yy_register_captcha_canvas"
+              width="120"
+              height="44"
+              role="button"
+              tabindex="0"
+              aria-label="点击刷新验证码"
+              title="点击刷新验证码"
+            >验证码</canvas>
+          </div>
+          <p class="yy_auth-captcha-tip">看不清？点击图片换一张</p>
+          <p class="yy_auth-error" id="yy_register_captcha_error"></p>
+        </div>
+
+        <p class="yy_auth-form-error" id="yy_register_error" role="alert"></p>
+
+        <button class="yy_auth-submit" id="yy_register_submit" type="submit">注册</button>
+      </form>
+
+      <p class="yy_auth-switch">已有账号？<a href="login.html">去登录</a></p>
+    </main>
+
+    <footer class="yy_auth-footer">潮汐 · 让身心慢下来</footer>
+  </div>
+
+  <script src="js/yy_captcha.js"></script>
+  <script src="js/yy_register.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!--
+  姓名：杨阳 | 学号：24002120323
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App「此刻」首页（固定首屏 + transform 上拉面板）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>此刻 · 潮汐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/yy_index.css">
+  <link rel="stylesheet" href="css/yy_footer.css">
+</head>
+<body>
+  <div class="yy_app" id="yy_app">
+
+    <!-- 底层：固定首屏（全屏氛围图，横向滑动切换场景） -->
+    <main class="yy_stage" id="yy_stage" aria-label="氛围背景">
+      <div class="yy_scenes" id="yy_scenes">
+        <div class="yy_scene" data-name="海洋" style="background-image:url('images/scene-ocean.jpg')"></div>
+        <div class="yy_scene" data-name="雨天" style="background-image:url('images/scene-rain.jpg')"></div>
+        <div class="yy_scene" data-name="森林" style="background-image:url('images/scene-forest.jpg')"></div>
+        <div class="yy_scene" data-name="星空" style="background-image:url('images/scene-night.jpg')"></div>
+      </div>
+      <div class="yy_stage-mask"></div>
+    </main>
+
+    <!-- 页头：问候语 / 星期 / 静音 / 四宫格 / 头像 -->
+    <header class="yy_header">
+      <div class="yy_header-left">
+        <h1 class="yy_greeting" id="yy_greeting">下午好</h1>
+        <div class="yy_week" id="yy_week" aria-label="星期"></div>
+      </div>
+      <div class="yy_header-right">
+        <div class="yy_pill">
+          <button class="yy_icon-btn" id="yy_mute" type="button" aria-label="静音">
+            <span class="yy_icon-wrap yy_is-hidden" id="yy_mute-on">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/>
+                <path d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+                <path d="M18.2 6.6a7.8 7.8 0 0 1 0 10.8"/>
+              </svg>
+            </span>
+            <span class="yy_icon-wrap" id="yy_mute-off">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/>
+                <path d="M15.8 9.6l4.4 4.8"/>
+                <path d="M20.2 9.6l-4.4 4.8"/>
+              </svg>
+            </span>
+          </button>
+          <button class="yy_icon-btn" id="yy_grid" type="button" aria-label="四宫格菜单">
+            <span class="yy_icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="4" y="4" width="6.4" height="6.4" rx="1.8"/>
+                <rect x="13.6" y="4" width="6.4" height="6.4" rx="1.8"/>
+                <rect x="4" y="13.6" width="6.4" height="6.4" rx="1.8"/>
+                <rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.8"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <button class="yy_avatar-btn" id="yy_avatar" type="button" aria-label="个人中心占位">
+          <img class="yy_avatar" src="images/yy_avatar.svg" alt="头像占位">
+        </button>
+      </div>
+    </header>
+
+    <!-- 上层：可上拉面板（transform 位移，不使用页面滚动） -->
+    <section class="yy_sheet" id="yy_sheet" aria-label="内容面板">
+      <div class="yy_sheet-body" id="yy_sheet-body">
+
+        <!-- 功能卡片：横向滑动 -->
+        <div class="yy_cards" id="yy_cards">
+          <div class="yy_cards-track" id="yy_cards-track">
+            <button class="yy_card" type="button" data-card="睡眠监测">
+              <span class="yy_icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
+                </svg>
+              </span>
+              <span class="yy_card-label">睡眠监测</span>
+            </button>
+            <button class="yy_card" type="button" data-card="小憩一下">
+              <span class="yy_icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="6.4"/>
+                  <path d="M4 19h16"/>
+                </svg>
+              </span>
+              <span class="yy_card-label">小憩一下</span>
+            </button>
+            <button class="yy_card" type="button" data-card="呼吸法">
+              <span class="yy_icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 19c0-6 4-11 14-14-1 9-5 13-10 13a5 5 0 0 1-4 1z"/>
+                </svg>
+              </span>
+              <span class="yy_card-label">呼吸法</span>
+            </button>
+            <button class="yy_card" type="button" data-card="心流专注">
+              <span class="yy_icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7.6"/>
+                  <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="yy_card-label">心流专注</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 每日一句 -->
+        <section class="yy_quote">
+          <div class="yy_quote-main">
+            <p class="yy_quote-date" id="yy_quote-date">Dec 08</p>
+            <p class="yy_quote-text">你读过的书、淬炼出的心性、解决过的问题，将助你成长为独一无二的自己。</p>
+            <p class="yy_quote-author">李松涛</p>
+          </div>
+          <div class="yy_quote-avatar">
+            <img src="images/yy_quote_flower.jpg" alt="每日一句配图">
+          </div>
+        </section>
+
+        <!-- 场景分类胶囊 -->
+        <section class="yy_chips" aria-label="场景分类">
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-6 4-11 14-14-1 9-5 13-10 13a5 5 0 0 1-4 1z"/></svg>
+            每日冥想
+          </button>
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 14.6A7.7 7.7 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2z"/></svg>
+            睡眠故事
+          </button>
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l2-4 3 8 2-5 2 3h5"/></svg>
+            松心呼吸
+          </button>
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 1 1 8 0c0 3-4 3-4 6"/><path d="M12 19h.01"/></svg>
+            听声音的人
+          </button>
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+            高效休息
+          </button>
+          <button class="yy_chip" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+            情绪急救
+          </button>
+        </section>
+
+        <!-- 列表加载提示（数据渲染完成后自动移除） -->
+        <div class="yy_home-loading" id="yy_home-loading" role="status" aria-live="polite">
+          <span class="yy_home-loading-dot"></span>
+          <span>正在加载内容…</span>
+        </div>
+
+        <!-- 高效休息术 -->
+        <section class="yy_section">
+          <div class="yy_section-head">
+            <h2>高效休息术</h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+          <div class="yy_row" id="yy_home-rest" data-home-type="rest">
+            <article class="yy_media">
+              <img src="images/yy_card_clock.jpg" alt="番茄专注" loading="lazy">
+              <h3>番茄专注</h3>
+              <p>25 分钟 · 轻休息</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/yy_card_letters.jpg" alt="呼吸字母" loading="lazy">
+              <h3>呼吸字母</h3>
+              <p>3 分钟 · 放松</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/yy_card_moon.jpg" alt="月光助眠" loading="lazy">
+              <h3>月光助眠</h3>
+              <p>20 分钟 · 入睡</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 深度修复身心 -->
+        <section class="yy_section">
+          <div class="yy_section-head">
+            <h2>深度修复身心</h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+          <div class="yy_row" id="yy_home-repair" data-home-type="repair">
+            <article class="yy_media">
+              <img src="images/yy_card_pinksea.jpg" alt="消融疲惫" loading="lazy">
+              <h3>消融疲惫</h3>
+              <p>8 分钟 · 舒缓</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/yy_card_boat.jpg" alt="缓解疲劳" loading="lazy">
+              <h3>缓解疲劳</h3>
+              <p>12 分钟 · 漂浮</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/scene-ocean.jpg" alt="松心呼吸" loading="lazy">
+              <h3>松心呼吸</h3>
+              <p>10 分钟 · 平静</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 更专注，更高效 -->
+        <section class="yy_section">
+          <div class="yy_section-head">
+            <h2>更专注，更高效</h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+          <div class="yy_row" id="yy_home-focus" data-home-type="focus">
+            <article class="yy_media">
+              <img src="images/yy_card_cloudring.jpg" alt="5 分钟轻冥想" loading="lazy">
+              <h3>5 分钟轻冥想</h3>
+              <p>快速进入状态</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/yy_card_darkwater.jpg" alt="平复纷乱思绪" loading="lazy">
+              <h3>平复纷乱思绪</h3>
+              <p>深度专注练习</p>
+            </article>
+            <article class="yy_media">
+              <img src="images/scene-ocean.jpg" alt="海边日落" loading="lazy">
+              <h3>海边日落</h3>
+              <p>沉浸式专注</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Plus 横幅 -->
+        <section class="yy_plus">
+          <h2>加入潮汐 Plus</h2>
+          <p>解锁全部冥想、睡眠故事与声音场景</p>
+          <button class="yy_plus-btn" type="button">了解详情</button>
+        </section>
+
+        <!-- 探索更多 -->
+        <section class="yy_section yy_section--explore">
+          <div class="yy_section-head">
+            <h2>探索更多</h2>
+          </div>
+          <div class="yy_explore-grid">
+            <a class="yy_explore-card" href="#" data-name="冥想练习">
+              <img src="images/yy_card_crystal.jpg" alt="冥想练习">
+              <span>冥想练习</span>
+            </a>
+            <a class="yy_explore-card" href="#" data-name="睡眠故事">
+              <img src="images/yy_card_blue.jpg" alt="睡眠故事">
+              <span>睡眠故事</span>
+            </a>
+            <a class="yy_explore-card" href="#" data-name="声音场景">
+              <img src="images/yy_card_greenpink.jpg" alt="声音场景">
+              <span>声音场景</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- AI 推荐与后台管理入口 -->
+        <p class="yy_admin-entry">
+          <a href="yy_ai_recommend.html">AI 睡前推荐</a>
+          <span aria-hidden="true"> · </span>
+          <a href="admin.html">后台管理入口</a>
+        </p>
+
+        <footer class="yy_site-footer">
+          潮汐 · 让身心慢下来
+          <span>此刻 · 睡眠 · 冥想 · 声音</span>
+        </footer>
+
+      </div>
+    </section>
+
+    <!-- 竖排场景名称（浮在面板之上，切换场景时出现） -->
+    <div class="yy_scene-name" id="yy_scene-name">海洋</div>
+
+    <!-- 底部固定导航 -->
+    <nav class="yy_nav" id="yy_nav" aria-label="主导航">
+      <button class="yy_nav-item yy_nav-item--active" type="button" data-nav="此刻">
+        <span class="yy_nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="3.6"/>
+          </svg>
+        </span>
+        <span class="yy_nav-label">此刻</span>
+      </button>
+      <a class="yy_nav-item" href="sleep.html" data-nav="睡眠">
+        <span class="yy_nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
+          </svg>
+        </span>
+        <span class="yy_nav-label">睡眠</span>
+      </a>
+      <a class="yy_nav-item" href="meditation.html" data-nav="冥想">
+        <span class="yy_nav-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 5.2l6.8 12.4H5.2L12 5.2z"/>
+          </svg>
+        </span>
+        <span class="yy_nav-label">冥想</span>
+      </a>
+      <button class="yy_nav-item" type="button" data-nav="声音">
+        <span class="yy_nav-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="6.6"/>
+          </svg>
+        </span>
+        <span class="yy_nav-label">声音</span>
+      </button>
+    </nav>
+
+    <div class="yy_toast" id="yy_toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/yy_route.js"></script>
+  <script src="js/yy_index.js"></script>
+  <script src="js/yy_home_api.js"></script>
+  <script src="js/yy_avatar.js"></script>
+</body>
+</html>

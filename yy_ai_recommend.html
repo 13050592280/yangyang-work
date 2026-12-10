@@ -1,0 +1,530 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：AI 睡眠冥想智能推荐（移动端）
+  说明：输入当前状态，调用 POST /api/llm/recommend 获取温柔简短的冥想、睡眠故事、白噪音推荐
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" href="data:,">
+  <title>AI 睡前推荐 · 潮汐</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --yy_ai-bg: #fbfbf9;
+      --yy_ai-bg-2: #f4f4f0;
+      --yy_ai-card: #f4f4f2;
+      --yy_ai-card-strong: #ffffff;
+      --yy_ai-line: #e9e9e3;
+      --yy_ai-ink: #1d2a28;
+      --yy_ai-muted: #9a9a97;
+      --yy_ai-teal: #1f8a78;
+      --yy_ai-teal-dark: #176c5e;
+      --yy_ai-teal-soft: #e5f4f0;
+      --yy_ai-danger: #b0584d;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body.yy_ai-page {
+      margin: 0;
+      background:
+        radial-gradient(820px 520px at 8% -10%, #e4f1ea 0%, transparent 56%),
+        radial-gradient(720px 460px at 108% 106%, #f7e9dd 0%, transparent 55%),
+        #e9e9e6;
+      color: var(--yy_ai-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .yy_ai-app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #fbfbf9 0%, #f7f7f3 100%);
+    }
+
+    /* ===== 顶部 ===== */
+    .yy_ai-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px 12px;
+      padding-top: calc(16px + env(safe-area-inset-top));
+      border-bottom: 1px solid var(--yy_ai-line);
+      background: rgba(251, 251, 249, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .yy_ai-back {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--yy_ai-line);
+      background: var(--yy_ai-card);
+      color: var(--yy_ai-ink);
+      font-size: 18px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .yy_ai-back:hover {
+      background: var(--yy_ai-card-strong);
+      transform: translateY(-1px);
+    }
+
+    .yy_ai-header h1 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.6px;
+    }
+
+    .yy_ai-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--yy_ai-muted);
+    }
+
+    /* ===== 聊天区 ===== */
+    .yy_ai-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .yy_ai-chat::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .yy_ai-chat::-webkit-scrollbar-thumb {
+      background: rgba(31, 60, 54, 0.14);
+      border-radius: 999px;
+    }
+
+    .yy_ai-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      max-width: 92%;
+      animation: yy_ai-in 0.32s ease both;
+    }
+
+    .yy_ai-msg--user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    @keyframes yy_ai-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .yy_ai-avatar {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #14554a;
+      background: linear-gradient(140deg, #d3eee5, #a8dbc9);
+      box-shadow: 0 5px 12px rgba(52, 120, 100, 0.16);
+    }
+
+    .yy_ai-msg--user .yy_ai-avatar {
+      color: #7a5a42;
+      background: linear-gradient(140deg, #f3e3d5, #e7cbb4);
+      box-shadow: 0 5px 12px rgba(140, 105, 72, 0.14);
+    }
+
+    .yy_ai-bubble {
+      padding: 11px 14px;
+      border-radius: 14px;
+      border-top-left-radius: 4px;
+      background: var(--yy_ai-card);
+      border: 1px solid var(--yy_ai-line);
+      color: var(--yy_ai-ink);
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 5px 16px rgba(40, 70, 60, 0.05);
+    }
+
+    .yy_ai-msg--user .yy_ai-bubble {
+      border-radius: 14px;
+      border-top-right-radius: 4px;
+      background: linear-gradient(140deg, #ddf2eb, #c4e8dc);
+      border-color: #b9e2d6;
+      color: #14554a;
+      font-weight: 500;
+    }
+
+    .yy_ai-msg--error .yy_ai-bubble {
+      background: #fdf2ef;
+      border-color: #f0d6d0;
+      color: var(--yy_ai-danger);
+    }
+
+    /* 输入中动画 */
+    .yy_ai-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 20px;
+    }
+
+    .yy_ai-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yy_ai-teal);
+      opacity: 0.35;
+      animation: yy_ai-blink 1.2s ease-in-out infinite;
+    }
+
+    .yy_ai-typing span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .yy_ai-typing span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes yy_ai-blink {
+      0%, 80%, 100% {
+        opacity: 0.28;
+        transform: translateY(0);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-3px);
+      }
+    }
+
+    /* ===== 快捷状态 ===== */
+    .yy_ai-quick {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 4px;
+      scrollbar-width: none;
+    }
+
+    .yy_ai-quick::-webkit-scrollbar {
+      display: none;
+    }
+
+    .yy_ai-chip {
+      flex: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--yy_ai-line);
+      background: var(--yy_ai-card);
+      color: var(--yy_ai-ink);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .yy_ai-chip:hover {
+      background: var(--yy_ai-card-strong);
+      border-color: rgba(73, 194, 168, 0.6);
+      transform: translateY(-1px);
+    }
+
+    /* ===== 输入区 ===== */
+    .yy_ai-composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--yy_ai-line);
+      background: rgba(251, 251, 249, 0.92);
+      backdrop-filter: blur(16px);
+    }
+
+    .yy_ai-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 110px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--yy_ai-line);
+      background: var(--yy_ai-card);
+      color: var(--yy_ai-ink);
+      font-size: 14px;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yy_ai-input::placeholder {
+      color: #a9a9a3;
+    }
+
+    .yy_ai-input:focus {
+      border-color: rgba(73, 194, 168, 0.72);
+      box-shadow: 0 0 0 3px rgba(73, 194, 168, 0.16);
+    }
+
+    .yy_ai-send {
+      flex: none;
+      height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(140deg, #2aa78f, var(--yy_ai-teal-dark));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      box-shadow: 0 8px 18px rgba(31, 138, 120, 0.24);
+    }
+
+    .yy_ai-send:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .yy_ai-send:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (min-width: 620px) {
+      .yy_ai-app {
+        min-height: calc(100dvh - 40px);
+        margin: 20px auto;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--yy_ai-line);
+        box-shadow: 0 26px 70px rgba(40, 70, 60, 0.14);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .yy_ai-msg {
+        animation: none;
+      }
+      .yy_ai-typing span {
+        animation: none;
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body class="yy_ai-page">
+  <div class="yy_ai-app">
+    <header class="yy_ai-header">
+      <a class="yy_ai-back" href="index.html" aria-label="返回首页">←</a>
+      <div>
+        <h1>AI 睡前推荐</h1>
+        <p>说说此刻的状态，让 AI 陪你慢慢安静下来</p>
+      </div>
+    </header>
+
+    <main class="yy_ai-chat" id="yy_ai-chat" aria-live="polite"></main>
+
+    <div class="yy_ai-quick" id="yy_ai-quick">
+      <button class="yy_ai-chip" type="button" data-text="我有点焦虑，心里总是静不下来">焦虑</button>
+      <button class="yy_ai-chip" type="button" data-text="我失眠了，躺在床上很久都睡不着">失眠</button>
+      <button class="yy_ai-chip" type="button" data-text="今天很疲惫，感觉身体被掏空了">疲惫</button>
+      <button class="yy_ai-chip" type="button" data-text="最近压力很大，脑子停不下来">压力大</button>
+    </div>
+
+    <footer class="yy_ai-composer">
+      <textarea class="yy_ai-input" id="yy_ai-input" rows="1" maxlength="300"
+        placeholder="说说你现在的状态，比如：我有点焦虑，睡不着…"></textarea>
+      <button class="yy_ai-send" id="yy_ai-send" type="button">发送</button>
+    </footer>
+  </div>
+
+  <script>
+    /*
+      姓名：【杨阳】 | 学号：【24002120323】 |
+      时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+      AI 睡前推荐页面交互：发送消息、loading、回车发送、接口渲染
+    */
+    (function () {
+      'use strict';
+
+      var yy_chat = document.getElementById('yy_ai-chat');
+      var yy_input = document.getElementById('yy_ai-input');
+      var yy_sendBtn = document.getElementById('yy_ai-send');
+      var yy_quick = document.getElementById('yy_ai-quick');
+      var yy_loading = false;
+      var yy_api = '/api/llm/recommend';
+
+      function yy_scrollBottom() {
+        yy_chat.scrollTop = yy_chat.scrollHeight;
+      }
+
+      function yy_makeMsg(yy_role, yy_text) {
+        var yy_msg = document.createElement('div');
+        yy_msg.className = 'yy_ai-msg yy_ai-msg--' + yy_role;
+
+        var yy_avatar = document.createElement('div');
+        yy_avatar.className = 'yy_ai-avatar';
+        yy_avatar.textContent = yy_role === 'user' ? '我' : 'AI';
+
+        var yy_bubble = document.createElement('div');
+        yy_bubble.className = 'yy_ai-bubble';
+        yy_bubble.textContent = yy_text;
+
+        yy_msg.appendChild(yy_avatar);
+        yy_msg.appendChild(yy_bubble);
+        yy_chat.appendChild(yy_msg);
+        yy_scrollBottom();
+        return yy_msg;
+      }
+
+      function yy_makeTyping() {
+        var yy_msg = document.createElement('div');
+        yy_msg.className = 'yy_ai-msg yy_ai-msg--bot';
+
+        var yy_avatar = document.createElement('div');
+        yy_avatar.className = 'yy_ai-avatar';
+        yy_avatar.textContent = 'AI';
+
+        var yy_bubble = document.createElement('div');
+        yy_bubble.className = 'yy_ai-bubble';
+        var yy_typing = document.createElement('span');
+        yy_typing.className = 'yy_ai-typing';
+        yy_typing.innerHTML = '<span></span><span></span><span></span>';
+        yy_bubble.appendChild(yy_typing);
+
+        yy_msg.appendChild(yy_avatar);
+        yy_msg.appendChild(yy_bubble);
+        yy_chat.appendChild(yy_msg);
+        yy_scrollBottom();
+        return yy_msg;
+      }
+
+      function yy_setLoading(yy_on) {
+        yy_loading = yy_on;
+        yy_sendBtn.disabled = yy_on;
+        yy_input.disabled = yy_on;
+        yy_sendBtn.textContent = yy_on ? '思考中…' : '发送';
+      }
+
+      async function yy_send(yy_text) {
+        var yy_content = String(yy_text || '').trim();
+        if (!yy_content || yy_loading) {
+          if (!yy_content) yy_input.focus();
+          return;
+        }
+
+        yy_makeMsg('user', yy_content);
+        yy_input.value = '';
+        yy_input.style.height = 'auto';
+        yy_setLoading(true);
+        var yy_typing = yy_makeTyping();
+
+        var yy_ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var yy_timer = window.setTimeout(function () {
+          if (yy_ctrl) yy_ctrl.abort();
+        }, 25000);
+
+        try {
+          var yy_res = await fetch(yy_api, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ user_input: yy_content }),
+            signal: yy_ctrl ? yy_ctrl.signal : undefined
+          });
+
+          var yy_json = null;
+          try {
+            yy_json = await yy_res.json();
+          } catch (yy_parseErr) {
+            yy_json = null;
+          }
+
+          if (yy_typing.parentNode) yy_typing.parentNode.removeChild(yy_typing);
+
+          if (yy_json && yy_json.code === 0 && yy_json.data && yy_json.data.content) {
+            yy_makeMsg('bot', yy_json.data.content);
+            console.log('[AI推荐] 接口返回成功：', yy_json.data.content);
+          } else {
+            var yy_msg = (yy_json && (yy_json.msg || (yy_json.data && yy_json.data.content))) ||
+              '抱歉，推荐服务暂时不可用，请稍后再试。';
+            var yy_errorMsg = yy_makeMsg('bot', yy_msg);
+            yy_errorMsg.classList.add('yy_ai-msg--error');
+            console.error('[AI推荐] 接口返回异常：', yy_json);
+          }
+        } catch (yy_err) {
+          if (yy_typing.parentNode) yy_typing.parentNode.removeChild(yy_typing);
+          var yy_netMsg = yy_err && yy_err.name === 'AbortError'
+            ? '等待有点久了，请稍后再试一次。'
+            : '网络连接失败，请检查网络后再试一次。';
+          var yy_errorEl = yy_makeMsg('bot', yy_netMsg);
+          yy_errorEl.classList.add('yy_ai-msg--error');
+          console.error('[AI推荐] 请求失败：', yy_err);
+        } finally {
+          window.clearTimeout(yy_timer);
+          yy_setLoading(false);
+          yy_scrollBottom();
+          yy_input.focus();
+        }
+      }
+
+      yy_sendBtn.addEventListener('click', function () {
+        yy_send(yy_input.value);
+      });
+
+      yy_input.addEventListener('keydown', function (yy_event) {
+        if (yy_event.key === 'Enter' && !yy_event.shiftKey) {
+          yy_event.preventDefault();
+          yy_send(yy_input.value);
+        }
+      });
+
+      yy_input.addEventListener('input', function () {
+        yy_input.style.height = 'auto';
+        yy_input.style.height = Math.min(yy_input.scrollHeight, 110) + 'px';
+      });
+
+      yy_quick.addEventListener('click', function (yy_event) {
+        var yy_chip = yy_event.target.closest ? yy_event.target.closest('.yy_ai-chip') : null;
+        if (!yy_chip || yy_loading) return;
+        yy_send(yy_chip.getAttribute('data-text'));
+      });
+
+      yy_makeMsg('bot', '晚上好，我是潮汐的睡眠助手。\n可以告诉我你现在是焦虑、失眠、疲惫，还是压力大吗？我会为你推荐适合睡前的冥想、故事和白噪音。');
+      yy_input.focus();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：潮汐 App「睡眠」标签页（移动端单页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>睡眠 · 潮汐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/yy_sleep.css">
+  <link rel="stylesheet" href="css/yy_footer.css">
+</head>
+<body class="yy_sleep-page">
+  <div class="yy_sleep-app" id="yy_sleep-app">
+
+    <!-- ===== 顶部轮播头图 ===== -->
+    <header class="yy_sleep-hero" id="yy_sleep-hero">
+      <div class="yy_sleep-hero-media" id="yy_sleep-hero-media">
+        <div class="yy_sleep-slide is-active" data-index="0">
+          <div class="yy_sleep-slide-bg" style="background-image:url('images/scene-forest.jpg')"></div>
+        </div>
+        <div class="yy_sleep-slide" data-index="1">
+          <div class="yy_sleep-slide-bg" style="background-image:url('images/scene-ocean.jpg')"></div>
+        </div>
+        <div class="yy_sleep-slide" data-index="2">
+          <div class="yy_sleep-slide-bg" style="background-image:url('images/scene-rain.jpg')"></div>
+        </div>
+        <div class="yy_sleep-slide" data-index="3">
+          <div class="yy_sleep-slide-bg" style="background-image:url('images/scene-night.jpg')"></div>
+        </div>
+      </div>
+      <div class="yy_sleep-hero-shade"></div>
+
+      <div class="yy_sleep-topbar">
+        <h1 class="yy_sleep-page-title">睡眠</h1>
+        <div class="yy_sleep-topbar-right">
+          <a class="yy_sleep-icon-btn" href="yy_ai_recommend.html" data-yy-route aria-label="AI 睡前推荐" title="AI 睡前推荐">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.2l1.5 4.1 4.1 1.5-4.1 1.5L12 14.4l-1.5-4.1L6.4 8.8l4.1-1.5L12 3.2z"/>
+              <path d="M18.2 14.4l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/>
+            </svg>
+          </a>
+          <button class="yy_sleep-icon-btn" id="yy_sleep-search" type="button" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.4"/>
+              <path d="M16 16l4 4"/>
+            </svg>
+          </button>
+          <button class="yy_sleep-avatar-btn" id="yy_sleep-avatar" type="button" aria-label="个人中心占位">
+            <img class="yy_sleep-avatar" src="images/yy_avatar.svg" alt="头像占位">
+          </button>
+        </div>
+      </div>
+
+      <div class="yy_sleep-hero-text" id="yy_sleep-hero-text">
+        <h2 class="yy_sleep-slide-title" id="yy_sleep-slide-title">一棵杉树</h2>
+        <p class="yy_sleep-slide-sub" id="yy_sleep-slide-sub">在山谷里，一棵杉树站了很多年。</p>
+        <div class="yy_sleep-dots" id="yy_sleep-dots" role="tablist" aria-label="头图轮播"></div>
+      </div>
+    </header>
+
+    <!-- ===== 内容区 ===== -->
+    <main class="yy_sleep-main">
+
+      <!-- 分类标签 -->
+      <div class="yy_sleep-tabs" id="yy_sleep-tabs">
+        <div class="yy_sleep-tabs-track">
+          <span class="yy_sleep-tab-pill" id="yy_sleep-tab-pill" aria-hidden="true"></span>
+          <button class="yy_sleep-tab is-active" type="button">推荐</button>
+          <button class="yy_sleep-tab" type="button">助眠冥想</button>
+          <button class="yy_sleep-tab" type="button">睡眠故事</button>
+          <button class="yy_sleep-tab" type="button">睡眠声</button>
+          <button class="yy_sleep-tab" type="button">白噪音</button>
+        </div>
+      </div>
+
+      <!-- 列表加载提示（数据渲染完成后自动移除） -->
+      <div class="yy_sleep-loading" id="yy_sleep-loading" role="status" aria-live="polite">
+        <span class="yy_sleep-loading-dot"></span>
+        <span>正在加载睡眠内容…</span>
+      </div>
+
+      <!-- 睡眠工具 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>睡眠工具</h2>
+        </div>
+        <div class="yy_sleep-scroller" data-yy-scroll>
+          <div class="yy_sleep-track yy_sleep-tools" id="yy_sleep-tools">
+            <button class="yy_sleep-tool yy_sleep-tool--blue" type="button">
+              <span class="yy_sleep-tool-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="6.4"/>
+                  <path d="M4 19h16"/>
+                </svg>
+              </span>
+              <span class="yy_sleep-tool-label">小憩一下</span>
+            </button>
+            <button class="yy_sleep-tool yy_sleep-tool--deep" type="button">
+              <span class="yy_sleep-tool-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
+                </svg>
+              </span>
+              <span class="yy_sleep-tool-label">睡眠监测</span>
+            </button>
+            <button class="yy_sleep-tool yy_sleep-tool--violet" type="button">
+              <span class="yy_sleep-tool-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 12h4l2-4 3 8 2-5 2 3h5"/>
+                </svg>
+              </span>
+              <span class="yy_sleep-tool-label">呼吸练习</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 最近 / 收藏 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-subtabs" id="yy_sleep-subtabs">
+          <button class="yy_sleep-subtab is-active" type="button" data-list="recent">最近</button>
+          <button class="yy_sleep-subtab" type="button" data-list="fav">收藏</button>
+          <span class="yy_sleep-subtabs-line" id="yy_sleep-subtabs-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="yy_sleep-list-wrap">
+          <div class="yy_sleep-scroller yy_sleep-list is-active" data-yy-scroll data-list-panel="recent">
+            <div class="yy_sleep-track" id="yy_sleep-recent">
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-rain.jpg" alt="雨天声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>雨天</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-ocean.jpg" alt="海洋声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>海洋</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-forest.jpg" alt="森林声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>森林</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/yy_card_blue.jpg" alt="风铃声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>风铃</h3>
+                <p>声音场景</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="yy_sleep-scroller yy_sleep-list" data-yy-scroll data-list-panel="fav">
+            <div class="yy_sleep-track" id="yy_sleep-fav">
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-night.jpg" alt="星空声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>星空</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/yy_card_moon.jpg" alt="月光声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>月光</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-ocean.jpg" alt="海浪声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>海浪</h3>
+                <p>声音场景</p>
+              </article>
+              <article class="yy_sleep-sound">
+                <div class="yy_sleep-cover">
+                  <img src="images/scene-forest.jpg" alt="林间声音场景">
+                  <span class="yy_sleep-free">免费</span>
+                </div>
+                <h3>林间</h3>
+                <p>声音场景</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 小憩一下 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>小憩一下</h2>
+          <button class="yy_sleep-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_sleep-scroller" data-yy-scroll>
+          <div class="yy_sleep-track" id="yy_sleep-nap">
+            <article class="yy_sleep-media">
+              <img src="images/yy_card_clock.jpg" alt="十分钟小憩">
+              <h3>十分钟小憩</h3>
+              <p>10 分钟 · 恢复精力</p>
+            </article>
+            <article class="yy_sleep-media">
+              <img src="images/yy_card_letters.jpg" alt="午后放松">
+              <h3>午后放松</h3>
+              <p>15 分钟 · 舒缓</p>
+            </article>
+            <article class="yy_sleep-media">
+              <img src="images/scene-ocean.jpg" alt="海边小憩">
+              <h3>海边小憩</h3>
+              <p>20 分钟 · 潮声</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 快速入睡 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>快速入睡</h2>
+          <button class="yy_sleep-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_sleep-grid" id="yy_sleep-quick">
+          <article class="yy_sleep-grid-card">
+            <img src="images/yy_card_darkwater.jpg" alt="YogaNidra 快速深睡">
+            <h3>YogaNidra 快速深睡</h3>
+            <p>20 分钟 · 冥想练习</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/yy_card_moon.jpg" alt="睡前安定身心">
+            <h3>睡前安定身心</h3>
+            <p>12 分钟 · 冥想练习</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/yy_card_cloudring.jpg" alt="安睡呼吸法">
+            <h3>安睡呼吸法</h3>
+            <p>8 分钟 · 冥想练习</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/scene-night.jpg" alt="快速入眠">
+            <h3>快速入眠</h3>
+            <p>15 分钟 · 冥想练习</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 放松身心 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>放松身心，自然深睡</h2>
+          <button class="yy_sleep-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_sleep-scroller" data-yy-scroll>
+          <div class="yy_sleep-track">
+            <article class="yy_sleep-media">
+              <img src="images/yy_card_pinksea.jpg" alt="消融疲惫">
+              <h3>消融疲惫</h3>
+              <p>18 分钟 · 舒缓</p>
+            </article>
+            <article class="yy_sleep-media">
+              <img src="images/yy_card_boat.jpg" alt="漂浮放松">
+              <h3>漂浮放松</h3>
+              <p>15 分钟 · 漂浮</p>
+            </article>
+            <article class="yy_sleep-media">
+              <img src="images/yy_card_greenpink.jpg" alt="日落冥想">
+              <h3>日落冥想</h3>
+              <p>20 分钟 · 平静</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 在大自然中入眠 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>在大自然中入眠</h2>
+          <button class="yy_sleep-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_sleep-grid">
+          <article class="yy_sleep-grid-card">
+            <img src="images/scene-forest.jpg" alt="森林">
+            <h3>森林</h3>
+            <p>声音场景</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/yy_card_letters.jpg" alt="林风">
+            <h3>林风</h3>
+            <p>声音场景</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/yy_card_greenpink.jpg" alt="竹林">
+            <h3>竹林</h3>
+            <p>声音场景</p>
+          </article>
+          <article class="yy_sleep-grid-card">
+            <img src="images/scene-ocean.jpg" alt="夏威夷海滩">
+            <h3>夏威夷海滩</h3>
+            <p>声音场景</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 舒眠旋律 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>舒眠旋律</h2>
+          <button class="yy_sleep-more" type="button" aria-label="查看更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="yy_sleep-scroller" data-yy-scroll>
+          <div class="yy_sleep-track">
+            <article class="yy_sleep-media">
+              <div class="yy_sleep-media-cover">
+                <img src="images/yy_card_blue.jpg" alt="深蓝夜曲">
+                <span class="yy_sleep-limited">限时体验</span>
+              </div>
+              <h3>深蓝夜曲</h3>
+              <p>30 分钟 · 助眠旋律</p>
+            </article>
+            <article class="yy_sleep-media">
+              <div class="yy_sleep-media-cover">
+                <img src="images/yy_card_crystal.jpg" alt="水晶八音盒">
+                <span class="yy_sleep-limited">限时体验</span>
+              </div>
+              <h3>水晶八音盒</h3>
+              <p>24 分钟 · 助眠旋律</p>
+            </article>
+            <article class="yy_sleep-media">
+              <div class="yy_sleep-media-cover">
+                <img src="images/yy_card_pinksea.jpg" alt="晚风钢琴">
+                <span class="yy_sleep-limited">限时体验</span>
+              </div>
+              <h3>晚风钢琴</h3>
+              <p>28 分钟 · 助眠旋律</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于睡眠的科学 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <article class="yy_sleep-science">
+          <h2>我们为什么要睡觉</h2>
+          <div class="yy_sleep-science-foot">
+            <span>睡觉，是为了清醒地活</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- 潮汐 Plus -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <article class="yy_sleep-plus">
+          <h2>加入潮汐 Plus</h2>
+          <p>开启身心探索之旅，解锁全部睡眠内容</p>
+          <button class="yy_sleep-plus-btn" type="button">了解详情</button>
+        </article>
+      </section>
+
+      <!-- 探索更多 -->
+      <section class="yy_sleep-section yy_sleep-reveal">
+        <div class="yy_sleep-section-head">
+          <h2>探索更多</h2>
+        </div>
+        <div class="yy_sleep-links">
+          <button class="yy_sleep-link" type="button">
+            <span>睡眠故事</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button class="yy_sleep-link" type="button">
+            <span>全部声音</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button class="yy_sleep-link" type="button">
+            <span>全部冥想</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button class="yy_sleep-link" type="button">
+            <span>全部图文</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <footer class="yy_site-footer">
+        潮汐 · 让身心慢下来
+        <span>睡眠故事 · 助眠冥想 · 白噪音</span>
+      </footer>
+
+      <div class="yy_sleep-bottom-space"></div>
+    </main>
+
+    <!-- ===== 底部导航 ===== -->
+    <nav class="yy_sleep-nav" aria-label="主导航">
+      <div class="yy_sleep-nav-inner">
+        <a class="yy_sleep-nav-item" href="index.html" data-nav="此刻">
+          <span class="yy_sleep-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="3.6"/>
+            </svg>
+          </span>
+          <span class="yy_sleep-nav-label">此刻</span>
+        </a>
+        <button class="yy_sleep-nav-item is-active" type="button" data-nav="睡眠">
+          <span class="yy_sleep-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.4A8.3 8.3 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/>
+            </svg>
+          </span>
+          <span class="yy_sleep-nav-label">睡眠</span>
+        </button>
+        <a class="yy_sleep-nav-item" href="meditation.html" data-nav="冥想">
+          <span class="yy_sleep-nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5.2l6.8 12.4H5.2L12 5.2z"/></svg>
+          </span>
+          <span class="yy_sleep-nav-label">冥想</span>
+        </a>
+        <button class="yy_sleep-nav-item" type="button" data-nav="声音">
+          <span class="yy_sleep-nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6.6"/></svg>
+          </span>
+          <span class="yy_sleep-nav-label">声音</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="yy_sleep-toast" id="yy_sleep-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/yy_route.js"></script>
+  <script src="js/yy_sleep.js"></script>
+  <script src="js/yy_sleep_api.js"></script>
+  <script src="js/yy_avatar.js"></script>
+</body>
+</html>

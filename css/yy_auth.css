@@ -1,0 +1,383 @@
+/*
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  页面：登录 / 注册页共用样式
+  说明：手机竖屏优先，电脑端居中；包含页面淡入、输入框聚焦、按钮 hover、
+        错误抖动、成功弹出等 transition / animation 动效。
+*/
+
+:root {
+  --yy_auth-bg: #fbfbf9;
+  --yy_auth-ink: #1d2224;
+  --yy_auth-ink-2: #5b6164;
+  --yy_auth-ink-3: #9aa0a4;
+  --yy_auth-green: #3f7d62;
+  --yy_auth-green-deep: #1d3f35;
+  --yy_auth-line: #e7eae6;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #e6e8ea;
+  color: var(--yy_auth-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input { font-family: inherit; }
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1, p { margin: 0; }
+
+a { color: inherit; }
+
+/* ==================== 页面容器 ==================== */
+.yy_auth-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  background:
+    radial-gradient(110% 44% at 50% -10%, rgba(166, 204, 186, 0.34) 0%, rgba(251, 251, 249, 0) 64%),
+    linear-gradient(180deg, #f2f7f3 0%, #fbfbf9 46%, #fbfbf9 100%);
+  box-shadow: 0 0 48px rgba(20, 30, 38, 0.07);
+}
+
+/* ==================== 返回按钮 ==================== */
+.yy_auth-back {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #4d5a55;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+}
+
+.yy_auth-back svg { width: 20px; height: 20px; }
+
+.yy_auth-back:active {
+  transform: scale(0.93);
+  background: #fff;
+}
+
+/* ==================== 表单卡片 ==================== */
+.yy_auth-card {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: 28px 22px 24px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(28, 48, 38, 0.1);
+  animation: yy_authIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yy_auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.yy_auth-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #eaf4ee;
+  color: var(--yy_auth-green);
+}
+
+.yy_auth-brand-icon svg { width: 22px; height: 22px; }
+
+.yy_auth-brand-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  color: #6f7a75;
+}
+
+.yy_auth-title {
+  margin-top: 18px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+.yy_auth-subtitle {
+  margin-top: 7px;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+  color: var(--yy_auth-ink-3);
+  text-align: center;
+}
+
+/* ==================== 成功提示 ==================== */
+.yy_auth-success {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #eaf5ee;
+  color: var(--yy_auth-green);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.yy_auth-success.is-show {
+  display: flex;
+  animation: yy_authPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yy_auth-success-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--yy_auth-green);
+  color: #fff;
+}
+
+.yy_auth-success-icon svg { width: 12px; height: 12px; }
+
+/* ==================== 表单 ==================== */
+.yy_auth-form { margin-top: 18px; }
+
+/* 图形验证码 */
+.yy_auth-captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yy_auth-captcha-row .yy_auth-input {
+  flex: 1 1 0%;
+  width: 0;
+  min-width: 0;
+}
+
+.yy_auth-captcha {
+  flex: 0 0 auto;
+  display: block;
+  width: 120px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--yy_auth-line);
+  background: #f2f6f2;
+  cursor: pointer;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.yy_auth-captcha:focus-visible {
+  outline: none;
+  border-color: #4f9a72;
+  box-shadow: 0 0 0 3px rgba(79, 154, 114, 0.09);
+}
+
+.yy_auth-captcha-tip {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #b0b5b8;
+}
+
+.yy_auth-field { margin-bottom: 14px; }
+
+.yy_auth-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  color: #7d8487;
+}
+
+.yy_auth-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--yy_auth-line);
+  border-radius: 14px;
+  background: #f7f8f5;
+  color: var(--yy_auth-ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.yy_auth-input::placeholder { color: #b0b5b8; }
+
+/* 输入框聚焦过渡 */
+.yy_auth-field.is-focus .yy_auth-input {
+  border-color: #4f9a72;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(79, 154, 114, 0.09);
+}
+
+/* 校验错误抖动 */
+.yy_auth-field.is-error .yy_auth-input {
+  border-color: #c87a6b;
+  background: #fff8f6;
+}
+
+.yy_auth-field.is-error {
+  animation: yy_authShake 0.35s ease;
+}
+
+.yy_auth-error {
+  display: none;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #c0675a;
+}
+
+.yy_auth-error.is-show { display: block; }
+
+.yy_auth-form-error {
+  display: none;
+  margin: 2px 0 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fdf1ee;
+  color: #b96758;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.yy_auth-form-error.is-show {
+  display: block;
+  animation: yy_authShake 0.35s ease;
+}
+
+/* 按钮 hover 过渡 */
+.yy_auth-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--yy_auth-green-deep);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease, background 0.22s ease, opacity 0.22s ease;
+}
+
+.yy_auth-submit:hover {
+  transform: translateY(-1px);
+  background: #245246;
+  box-shadow: 0 10px 22px rgba(29, 63, 53, 0.18);
+}
+
+.yy_auth-submit:active { transform: scale(0.98); }
+
+.yy_auth-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.yy_auth-demo {
+  margin-top: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+  color: #a5abae;
+  text-align: center;
+}
+
+.yy_auth-switch {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--yy_auth-ink-3);
+  text-align: center;
+}
+
+.yy_auth-switch a {
+  margin-left: 3px;
+  color: var(--yy_auth-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.yy_auth-footer {
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b0b6b8;
+  text-align: center;
+}
+
+/* ==================== 动画 ==================== */
+@keyframes yy_authIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes yy_authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes yy_authPop {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==================== 响应式 ==================== */
+@media (min-width: 560px) {
+  body { padding: 24px 0; }
+  .yy_auth-app {
+    min-height: calc(100vh - 48px);
+    border-radius: 28px;
+  }
+}
+
+/* ==================== 减弱动态 ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .yy_auth-card,
+  .yy_auth-field.is-error,
+  .yy_auth-form-error.is-show,
+  .yy_auth-success.is-show {
+    animation: none;
+  }
+
+  .yy_auth-back,
+  .yy_auth-input,
+  .yy_auth-submit {
+    transition: none;
+  }
+}

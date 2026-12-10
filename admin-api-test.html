@@ -1,0 +1,116 @@
+<!--
+  姓名：【杨阳】 | 学号：【24002120323】 |
+  时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  页面：后台接口测试（选择预设接口，发送请求并查看 JSON 响应）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>接口测试 · 潮汐后台</title>
+  <link rel="stylesheet" href="css/yy_admin.css">
+</head>
+<body class="yy_admin-page">
+  <div class="yy_admin-shell">
+    <header class="yy_admin-header">
+      <div class="yy_admin-brand">
+        <span class="yy_admin-brand-mark"></span>
+        <span>潮汐后台</span>
+      </div>
+      <nav class="yy_admin-nav">
+        <a href="admin-dashboard.html">数据仪表盘</a>
+        <a href="admin-manage.html">内容管理</a>
+        <a class="is-active" href="admin-api-test.html">接口测试</a>
+      </nav>
+      <div class="yy_admin-user">
+        <span>管理员：<span class="yy_admin-user-name" id="yy_admin-user-name">加载中</span></span>
+        <button class="yy_admin-btn yy_admin-btn--sm" id="yy_admin-logout" type="button">退出登录</button>
+      </div>
+    </header>
+
+    <main class="yy_admin-main">
+      <div class="yy_admin-titlebar">
+        <div>
+          <h1>接口测试</h1>
+          <p class="yy_admin-subtitle">选择预设接口或手动填写路径，实时查看后端返回的 JSON 与耗时</p>
+        </div>
+      </div>
+
+      <p class="yy_admin-test-note">
+        提示：修改、删除类接口会真实操作数据库，请谨慎发送；管理员登录预设使用 editor 账号，避免使当前登录失效。
+      </p>
+
+      <section class="yy_admin-test-grid">
+        <article class="yy_admin-test-card">
+          <div class="yy_admin-chart-head">
+            <h2>请求配置</h2>
+            <span>API Request</span>
+          </div>
+
+          <div class="yy_admin-field yy_admin-test-block">
+            <label for="yy_admin-test-preset">接口预设</label>
+            <select class="yy_admin-select" id="yy_admin-test-preset"></select>
+          </div>
+
+          <div class="yy_admin-test-row yy_admin-test-block">
+            <select class="yy_admin-select" id="yy_admin-test-method" aria-label="请求方法">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <input class="yy_admin-input" id="yy_admin-test-path" type="text" placeholder="/api/home/list" aria-label="请求路径">
+          </div>
+
+          <div class="yy_admin-field yy_admin-test-block">
+            <label for="yy_admin-test-query">Query 参数</label>
+            <input class="yy_admin-input" id="yy_admin-test-query" type="text" placeholder="page=1&page_size=8&keyword=">
+          </div>
+
+          <div class="yy_admin-field yy_admin-test-block" id="yy_admin-test-body-wrap">
+            <label for="yy_admin-test-body">请求体 JSON</label>
+            <textarea class="yy_admin-textarea" id="yy_admin-test-body" placeholder='{"user_input":"我有点焦虑，睡不着"}'></textarea>
+          </div>
+
+          <label class="yy_admin-checkbox">
+            <input type="checkbox" id="yy_admin-test-token" checked>
+            携带管理员 Token（Authorization: Bearer）
+          </label>
+
+          <div class="yy_admin-test-actions">
+            <button class="yy_admin-btn yy_admin-btn--primary" id="yy_admin-test-send" type="button">发送请求</button>
+            <button class="yy_admin-btn" id="yy_admin-test-reset" type="button">填充示例</button>
+            <button class="yy_admin-btn" id="yy_admin-test-clear" type="button">清空响应</button>
+          </div>
+        </article>
+
+        <article class="yy_admin-test-card">
+          <div class="yy_admin-chart-head">
+            <h2>响应结果</h2>
+            <span id="yy_admin-test-time">等待发送</span>
+          </div>
+
+          <div class="yy_admin-test-meta">
+            <span class="yy_admin-status" id="yy_admin-test-status">未请求</span>
+            <span id="yy_admin-test-size"></span>
+          </div>
+
+          <pre class="yy_admin-response" id="yy_admin-test-response">点击「发送请求」查看接口返回。</pre>
+        </article>
+      </section>
+    </main>
+
+    <footer class="yy_admin-footer">
+      潮汐后台 · 内容管理系统
+      <span>数据仪表盘 · 内容管理 · 接口测试</span>
+    </footer>
+  </div>
+
+  <div class="yy_admin-toast" id="yy_admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/yy_admin_common.js"></script>
+  <script src="js/yy_admin_api_test.js"></script>
+</body>
+</html>

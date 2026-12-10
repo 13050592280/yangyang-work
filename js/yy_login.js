@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var yy_api = 'http://localhost:8323/api/user/login';
+  var yy_api = window.YY_API('/api/user/login');
   var yy_loginKey = 'yy_user_login';
 
   var yyForm = document.getElementById('yy_login_form');

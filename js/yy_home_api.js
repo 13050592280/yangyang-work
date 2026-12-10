@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var YY_API = '/api/home/list';
+  var YY_API = window.YY_API('/api/home/list');
 
   function yy_esc(yy_text) {
     return String(yy_text == null ? '' : yy_text)

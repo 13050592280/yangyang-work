@@ -25,7 +25,7 @@
   );
 
   /* ==================== 1. 头图轮播 ==================== */
-  var yy_carouselApi = '/api/sleep/list';
+  var yy_carouselApi = window.YY_API('/api/sleep/list');
 
   // 接口 title 与原有副标题的对应关系；新标题使用默认副标题
   var yy_slideSubMap = {

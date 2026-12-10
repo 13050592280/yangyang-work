@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var YY_API_URL = 'http://localhost:8323/api/sound/modules';
+  var YY_API_URL = window.YY_API('/api/sound/modules');
   var YY_MORE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   /* ==================== 通用工具 ==================== */

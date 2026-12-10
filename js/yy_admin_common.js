@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var YY_API = '/api/admin';
+  var YY_API = window.YY_API('/api/admin');
   var YY_KEY = 'yy_admin_login';
 
   function yy_getLogin() {

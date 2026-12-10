@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var YY_API = '/api/sound/list';
+  var YY_API = window.YY_API('/api/sound/list');
 
   function yy_hideLoading() {
     var yy_loading = document.getElementById('yy_snd-loading');

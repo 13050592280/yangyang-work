@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var yy_searchApi = 'http://localhost:8323/api/sounds/search';
+  var yy_searchApi = window.YY_API('/api/sounds/search');
   var yy_resultsEl = document.getElementById('yy_search-results');
   var yy_metaEl = document.getElementById('yy_search-meta');
   var yy_emptyEl = document.getElementById('yy_search-empty');

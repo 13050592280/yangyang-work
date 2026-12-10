@@ -62,7 +62,7 @@
     return;
   }
 
-  var yy_apiBase = 'http://localhost:8323/api/user';
+  var yy_apiBase = window.YY_API('/api/user');
   var yy_userQuery = '?user_id=' + encodeURIComponent(yy_userId);
   var yy_cacheTtl = 6 * 60 * 60 * 1000;
   var yy_cacheKeys = {

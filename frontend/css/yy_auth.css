@@ -358,6 +358,7 @@ a { color: inherit; }
 }
 
 /* ==================== 响应式 ==================== */
+/* 平板 ≥560px：画布居中 + 圆角 */
 @media (min-width: 560px) {
   body { padding: 24px 0; }
   .yy_auth-app {
@@ -366,14 +367,24 @@ a { color: inherit; }
   }
 }
 
-/* ===== 桌面端：画布加宽 ===== */
-@media (min-width: 900px) {
-  body { background: #dfe3e2; padding: 32px 0; }
+/* 平板 ≥600px：容器从手机宽度放宽到平板宽度 */
+@media (min-width: 600px) {
+  body { background: #dfe3e2; padding: 28px 0; }
   .yy_auth-app {
     max-width: 520px;
-    min-height: calc(100dvh - 64px);
+    min-height: calc(100dvh - 56px);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(31, 60, 54, 0.14);
+  }
+}
+
+/* 桌面 ≥900px：再宽松一点 */
+@media (min-width: 900px) {
+  body { padding: 32px 0; }
+  .yy_auth-app {
+    max-width: 560px;
     border-radius: 32px;
-    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.14);
+    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.18);
   }
 }
 

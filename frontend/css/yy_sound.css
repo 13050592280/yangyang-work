@@ -54,6 +54,8 @@ img { -webkit-user-drag: none; user-select: none; }
 /* ==================== 路由根节点（手机宽度居中） ==================== */
 .yy_snd-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -1006,28 +1008,63 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 
 /* ==================== 响应式 ==================== */
-@media (min-width: 700px) {
-  .yy_snd-hero { height: clamp(480px, 62vh, 620px); }
-  .yy_snd-title { font-size: 34px; }
-  .yy_snd-card { width: 152px; }
-  .yy_snd-limit-card { width: min(60vw, 340px); }
-}
-
-/* ===== 桌面端：画布加宽并居中 ===== */
-@media (min-width: 900px) {
-  body { background: #e0e3e4; }
+/* 平板（≥600px）起：画布放宽居中，适配平板宽屏 */
+@media (min-width: 600px) {
+  body { background: #e3e6e7; }
   .yy_snd-app {
     max-width: 720px;
-    min-height: calc(100dvh - 48px);
-    margin: 24px auto;
+    min-height: calc(100dvh - 32px);
+    margin: 16px auto;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(20, 30, 38, 0.18);
+    box-shadow: 0 24px 60px rgba(20, 30, 38, 0.18);
   }
+  .yy_snd-hero { height: clamp(460px, 60vh, 620px); }
+  .yy_snd-title { font-size: 34px; }
+  .yy_snd-card { width: 156px; }
+  .yy_snd-limit-card { width: min(56vw, 340px); }
+}
+
+/* 桌面（≥900px）：进一步放大卡片字号 */
+@media (min-width: 900px) {
   .yy_snd-hero { height: clamp(520px, 58vh, 640px); }
   .yy_snd-title { font-size: 36px; }
   .yy_snd-card { width: 168px; }
   .yy_snd-limit-card { width: min(56vw, 360px); }
+}
+
+/* ===== 桌面（≥1024px）：画布加宽，横滑轨道改为自适应网格 ===== */
+@media (min-width: 1024px) {
+  .yy_snd-app { max-width: 980px; }
+
+  .yy_snd-nav {
+    left: 0;
+    right: 0;
+    max-width: 980px;
+    margin: 0 auto;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .yy_snd-scroller { overflow: visible; }
+
+  .yy_snd-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px 14px;
+    width: 100%;
+  }
+
+  .yy_snd-card,
+  .yy_snd-explore-card {
+    width: auto;
+  }
+
+  /* 限免大卡保持较宽的两列 */
+  #yy_snd-limit {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .yy_snd-limit-card { width: auto; }
 }
 
 @media (max-width: 360px) {

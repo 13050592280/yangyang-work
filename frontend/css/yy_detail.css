@@ -41,6 +41,8 @@ a { color: inherit; }
 /* ==================== 页面容器 ==================== */
 .yy_detail-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 520px;
   min-height: 100vh;
@@ -467,14 +469,33 @@ a { color: inherit; }
 }
 
 /* ==================== 响应式 ==================== */
+/* 平板 ≥560px：画布加阴影 */
 @media (min-width: 560px) {
   body { background: #071116; }
   .yy_detail-app { box-shadow: 0 0 60px rgba(0, 0, 0, 0.35); }
 }
 
-/* ===== 桌面端：画布加宽 ===== */
+/* 平板 ≥600px：容器从 520px 放宽到 600px 居中 */
+@media (min-width: 600px) {
+  body { background: #050d11; padding: 24px 0; }
+  .yy_detail-app,
+  .yy_detail-bg,
+  .yy_detail-overlay,
+  .yy_detail-backdrop {
+    max-width: 600px;
+  }
+  .yy_detail-app {
+    min-height: calc(100dvh - 48px);
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 桌面 ≥900px：再宽一点 */
 @media (min-width: 900px) {
-  body { background: #050d11; padding: 28px 0; }
+  body { padding: 28px 0; }
   .yy_detail-app,
   .yy_detail-bg,
   .yy_detail-overlay,
@@ -483,9 +504,7 @@ a { color: inherit; }
   }
   .yy_detail-app {
     min-height: calc(100dvh - 56px);
-    margin: 0 auto;
     border-radius: 20px;
-    overflow: hidden;
     box-shadow: 0 40px 100px rgba(0, 0, 0, 0.45);
   }
 }

@@ -51,6 +51,8 @@ img {
 
 .yy_med-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
@@ -1175,6 +1177,62 @@ img {
 
   .yy_med-head h2 {
     font-size: 24px;
+  }
+}
+
+/* ===== 桌面端（≥ 1024px）：横滑轨道改为自适应网格 ===== */
+@media (min-width: 1024px) {
+  .yy_med-nav {
+    left: 0;
+    right: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .yy_med-nav-inner {
+    max-width: 1080px;
+  }
+
+  .yy_med-scroller {
+    overflow: visible;
+  }
+
+  .yy_med-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px 14px;
+    width: 100%;
+  }
+
+  .yy_med-track--big {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .yy_med-card,
+  .yy_med-rowcard,
+  .yy_med-tile,
+  .yy_med-album,
+  .yy_med-big {
+    width: auto;
+  }
+
+  .yy_med-big {
+    height: 220px;
+  }
+
+  .yy_med-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .yy_med-tool {
+    width: auto;
+  }
+
+  .yy_med-why {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   }
 }
 

@@ -48,6 +48,8 @@ img { -webkit-user-drag: none; user-select: none; }
 /* ==================== 页面容器 ==================== */
 .yy_user-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 480px;
   min-height: 100vh;
@@ -691,6 +693,7 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 
 /* ==================== 响应式 ==================== */
+/* 平板 ≥560px：画布居中 + 圆角 */
 @media (min-width: 560px) {
   body { padding: 24px 0; }
   .yy_user-app {
@@ -699,14 +702,27 @@ img { -webkit-user-drag: none; user-select: none; }
   }
 }
 
-/* ===== 桌面端：画布加宽 ===== */
-@media (min-width: 900px) {
-  body { background: #dfe3e2; padding: 32px 0; }
+/* 平板 ≥600px：容器从手机宽度放宽 */
+@media (min-width: 600px) {
+  body { background: #dfe3e2; padding: 28px 0; }
   .yy_user-app {
     max-width: 560px;
-    min-height: calc(100dvh - 64px);
+    min-height: calc(100dvh - 56px);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(31, 60, 54, 0.14);
+  }
+}
+
+/* 桌面 ≥900px：再宽松一点 */
+@media (min-width: 900px) {
+  body { padding: 32px 0; }
+  .yy_user-app {
+    max-width: 600px;
     border-radius: 32px;
-    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.14);
+    box-shadow: 0 30px 80px rgba(31, 60, 54, 0.18);
+  }
+  .yy_user-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

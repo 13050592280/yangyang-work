@@ -398,6 +398,9 @@
   }
 
   function yy_beginGesture(yy_event) {
+    /* 平板 / 桌面宽屏下页面改为正常文档流，停用首屏上拉与场景横滑手势 */
+    if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) return;
+
     var yy_target = yy_event.target;
     if (yy_target.closest('.yy_nav') || yy_target.closest('.yy_header-right')) return;
 

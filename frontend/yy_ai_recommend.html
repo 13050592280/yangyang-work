@@ -323,10 +323,12 @@
       cursor: not-allowed;
     }
 
-    @media (min-width: 620px) {
+    @media (min-width: 600px) {
+      body.yy_ai-page { background: #e0e3e0; padding: 24px 0; }
       .yy_ai-app {
-        min-height: calc(100dvh - 40px);
-        margin: 20px auto;
+        max-width: 640px;
+        min-height: calc(100dvh - 48px);
+        margin: 0 auto;
         border-radius: 22px;
         overflow: hidden;
         border: 1px solid var(--yy_ai-line);
@@ -335,11 +337,10 @@
     }
 
     @media (min-width: 900px) {
-      body.yy_ai-page { background: #e0e3e0; padding: 32px 0; }
+      body.yy_ai-page { padding: 32px 0; }
       .yy_ai-app {
         max-width: 680px;
         min-height: calc(100dvh - 64px);
-        margin: 0 auto;
         border-radius: 28px;
         box-shadow: 0 32px 90px rgba(40, 70, 60, 0.18);
       }

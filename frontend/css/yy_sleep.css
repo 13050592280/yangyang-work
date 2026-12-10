@@ -53,6 +53,8 @@ img {
 /* ===== 手机画布 ===== */
 .yy_sleep-app {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   margin: 0 auto;
   min-height: 100vh;
@@ -940,6 +942,55 @@ img {
   .yy_sleep-science h2,
   .yy_sleep-plus h2 {
     font-size: 24px;
+  }
+}
+
+/* ===== 桌面端（≥ 1024px）：横滑轨道改为自适应网格 ===== */
+@media (min-width: 1024px) {
+  .yy_sleep-nav {
+    left: 0;
+    right: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .yy_sleep-nav-inner {
+    max-width: 1080px;
+  }
+
+  .yy_sleep-scroller {
+    overflow: visible;
+  }
+
+  .yy_sleep-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px 14px;
+    width: 100%;
+  }
+
+  .yy_sleep-tools {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .yy_sleep-tool,
+  .yy_sleep-sound,
+  .yy_sleep-media {
+    width: auto;
+  }
+
+  .yy_sleep-tool {
+    height: 118px;
+  }
+
+  .yy_sleep-cover {
+    height: 180px;
+  }
+
+  .yy_sleep-media img,
+  .yy_sleep-media-cover {
+    height: 140px;
   }
 }
 

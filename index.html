@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#1a1a1a">
   <title>此刻 · 潮汐</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/yy_index.css">
-  <link rel="stylesheet" href="fonts/font_4xqhwsm764i/iconfont.css">
-  <link rel="stylesheet" href="css/yy_footer.css">
+  <link rel="stylesheet" href="frontend/css/yy_index.css">
+  <link rel="stylesheet" href="frontend/fonts/font_4xqhwsm764i/iconfont.css">
+  <link rel="stylesheet" href="frontend/css/yy_footer.css">
 </head>
 <body>
   <div class="yy_app" id="yy_app">
@@ -21,10 +21,10 @@
     <!-- 底层：固定首屏（全屏氛围图，横向滑动切换场景） -->
     <main class="yy_stage" id="yy_stage" aria-label="氛围背景">
       <div class="yy_scenes" id="yy_scenes">
-        <div class="yy_scene" data-name="海洋" style="background-image:url('images/scene-ocean.jpg')"></div>
-        <div class="yy_scene" data-name="雨天" style="background-image:url('images/scene-rain.jpg')"></div>
-        <div class="yy_scene" data-name="森林" style="background-image:url('images/scene-forest.jpg')"></div>
-        <div class="yy_scene" data-name="星空" style="background-image:url('images/scene-night.jpg')"></div>
+        <div class="yy_scene" data-name="海洋" style="background-image:url('frontend/images/scene-ocean.jpg')"></div>
+        <div class="yy_scene" data-name="雨天" style="background-image:url('frontend/images/scene-rain.jpg')"></div>
+        <div class="yy_scene" data-name="森林" style="background-image:url('frontend/images/scene-forest.jpg')"></div>
+        <div class="yy_scene" data-name="星空" style="background-image:url('frontend/images/scene-night.jpg')"></div>
       </div>
       <div class="yy_stage-mask"></div>
     </main>
@@ -65,7 +65,7 @@
           </button>
         </div>
         <button class="yy_avatar-btn" id="yy_avatar" type="button" aria-label="个人中心占位">
-          <img class="yy_avatar" src="images/yy_avatar.svg" alt="头像占位">
+          <img class="yy_avatar" src="frontend/images/yy_avatar.svg" alt="头像占位">
         </button>
       </div>
     </header>
@@ -122,7 +122,7 @@
             <p class="yy_quote-author">李松涛</p>
           </div>
           <div class="yy_quote-avatar">
-            <img src="images/yy_quote_flower.jpg" alt="每日一句配图">
+            <img src="frontend/images/yy_quote_flower.jpg" alt="每日一句配图">
           </div>
         </section>
 
@@ -168,17 +168,17 @@
           </div>
           <div class="yy_row" id="yy_home-rest" data-home-type="rest">
             <article class="yy_media">
-              <img src="images/yy_card_clock.jpg" alt="番茄专注" loading="lazy">
+              <img src="frontend/images/yy_card_clock.jpg" alt="番茄专注" loading="lazy">
               <h3>番茄专注</h3>
               <p>25 分钟 · 轻休息</p>
             </article>
             <article class="yy_media">
-              <img src="images/yy_card_letters.jpg" alt="呼吸字母" loading="lazy">
+              <img src="frontend/images/yy_card_letters.jpg" alt="呼吸字母" loading="lazy">
               <h3>呼吸字母</h3>
               <p>3 分钟 · 放松</p>
             </article>
             <article class="yy_media">
-              <img src="images/yy_card_moon.jpg" alt="月光助眠" loading="lazy">
+              <img src="frontend/images/yy_card_moon.jpg" alt="月光助眠" loading="lazy">
               <h3>月光助眠</h3>
               <p>20 分钟 · 入睡</p>
             </article>
@@ -193,17 +193,17 @@
           </div>
           <div class="yy_row" id="yy_home-repair" data-home-type="repair">
             <article class="yy_media">
-              <img src="images/yy_card_pinksea.jpg" alt="消融疲惫" loading="lazy">
+              <img src="frontend/images/yy_card_pinksea.jpg" alt="消融疲惫" loading="lazy">
               <h3>消融疲惫</h3>
               <p>8 分钟 · 舒缓</p>
             </article>
             <article class="yy_media">
-              <img src="images/yy_card_boat.jpg" alt="缓解疲劳" loading="lazy">
+              <img src="frontend/images/yy_card_boat.jpg" alt="缓解疲劳" loading="lazy">
               <h3>缓解疲劳</h3>
               <p>12 分钟 · 漂浮</p>
             </article>
             <article class="yy_media">
-              <img src="images/scene-ocean.jpg" alt="松心呼吸" loading="lazy">
+              <img src="frontend/images/scene-ocean.jpg" alt="松心呼吸" loading="lazy">
               <h3>松心呼吸</h3>
               <p>10 分钟 · 平静</p>
             </article>
@@ -218,17 +218,17 @@
           </div>
           <div class="yy_row" id="yy_home-focus" data-home-type="focus">
             <article class="yy_media">
-              <img src="images/yy_card_cloudring.jpg" alt="5 分钟轻冥想" loading="lazy">
+              <img src="frontend/images/yy_card_cloudring.jpg" alt="5 分钟轻冥想" loading="lazy">
               <h3>5 分钟轻冥想</h3>
               <p>快速进入状态</p>
             </article>
             <article class="yy_media">
-              <img src="images/yy_card_darkwater.jpg" alt="平复纷乱思绪" loading="lazy">
+              <img src="frontend/images/yy_card_darkwater.jpg" alt="平复纷乱思绪" loading="lazy">
               <h3>平复纷乱思绪</h3>
               <p>深度专注练习</p>
             </article>
             <article class="yy_media">
-              <img src="images/scene-ocean.jpg" alt="海边日落" loading="lazy">
+              <img src="frontend/images/scene-ocean.jpg" alt="海边日落" loading="lazy">
               <h3>海边日落</h3>
               <p>沉浸式专注</p>
             </article>
@@ -249,15 +249,15 @@
           </div>
           <div class="yy_explore-grid">
             <a class="yy_explore-card" href="#" data-name="冥想练习">
-              <img src="images/yy_card_crystal.jpg" alt="冥想练习">
+              <img src="frontend/images/yy_card_crystal.jpg" alt="冥想练习">
               <span>冥想练习</span>
             </a>
             <a class="yy_explore-card" href="#" data-name="睡眠故事">
-              <img src="images/yy_card_blue.jpg" alt="睡眠故事">
+              <img src="frontend/images/yy_card_blue.jpg" alt="睡眠故事">
               <span>睡眠故事</span>
             </a>
             <a class="yy_explore-card" href="#" data-name="声音场景">
-              <img src="images/yy_card_greenpink.jpg" alt="声音场景">
+              <img src="frontend/images/yy_card_greenpink.jpg" alt="声音场景">
               <span>声音场景</span>
             </a>
           </div>
@@ -265,9 +265,9 @@
 
         <!-- AI 推荐与后台管理入口 -->
         <p class="yy_admin-entry">
-          <a href="yy_ai_recommend.html">AI 睡前推荐</a>
+          <a href="frontend/yy_ai_recommend.html">AI 睡前推荐</a>
           <span aria-hidden="true"> · </span>
-          <a href="admin.html">后台管理入口</a>
+          <a href="frontend/admin.html">后台管理入口</a>
         </p>
 
         <footer class="yy_site-footer">
@@ -291,13 +291,13 @@
         </span>
         <span class="yy_nav-label">此刻</span>
       </button>
-      <a class="yy_nav-item" href="sleep.html" data-nav="睡眠">
+      <a class="yy_nav-item" href="frontend/sleep.html" data-nav="睡眠">
         <span class="yy_nav-icon">
           <i class="iconfont icon-moonyueliang" aria-hidden="true"></i>
         </span>
         <span class="yy_nav-label">睡眠</span>
       </a>
-      <a class="yy_nav-item" href="meditation.html" data-nav="冥想">
+      <a class="yy_nav-item" href="frontend/meditation.html" data-nav="冥想">
         <span class="yy_nav-icon">
           <i class="iconfont icon-sanjiaoxing" aria-hidden="true"></i>
         </span>
@@ -314,10 +314,10 @@
     <div class="yy_toast" id="yy_toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="js/yy_route.js"></script>
-  <script src="js/yy_api_config.js"></script>
-  <script src="js/yy_index.js"></script>
-  <script src="js/yy_home_api.js"></script>
-  <script src="js/yy_avatar.js"></script>
+  <script src="frontend/js/yy_route.js"></script>
+  <script src="frontend/js/yy_api_config.js"></script>
+  <script src="frontend/js/yy_index.js"></script>
+  <script src="frontend/js/yy_home_api.js"></script>
+  <script src="frontend/js/yy_avatar.js"></script>
 </body>
 </html>

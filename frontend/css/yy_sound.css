@@ -1136,3 +1136,39 @@ img { -webkit-user-drag: none; user-select: none; }
     animation: none;
   }
 }
+
+/* ==================== PC 大屏统一适配（≥1024px） ====================
+   参照 sleep.html / meditation.html 的大屏展示效果：
+   主体内容区限宽 1080px 并水平居中，两侧以同色系背景填充，
+   避免页面被横向拉伸；<1024px 的移动端 / 平板布局完全不变。 */
+@media (min-width: 1024px) {
+  body {
+    background: #fbfbf9;
+  }
+
+  .yy_snd-app {
+    max-width: 1080px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* 底部导航与内容区同宽居中 */
+  .yy_snd-nav {
+    left: 0;
+    right: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+    border-radius: 18px 18px 0 0;
+  }
+
+  /* 迷你播放条跟随内容区宽度，两侧内收，避免贴边 */
+  .yy_snd-mini {
+    left: 0;
+    right: 0;
+    max-width: 1048px;
+    margin: 0 auto;
+  }
+}

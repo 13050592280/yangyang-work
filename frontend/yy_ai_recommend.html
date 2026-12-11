@@ -355,6 +355,25 @@
         opacity: 0.7;
       }
     }
+
+    /* ============ PC 大屏统一适配（≥1024px） ============
+       参照 sleep.html / meditation.html：主体内容区限宽 1080px 水平居中，
+       两侧以同色系背景填充，避免页面被横向拉伸；移动端布局不变。 */
+    @media (min-width: 1024px) {
+      body.yy_ai-page {
+        background: #f7f7f3;
+        padding: 0;
+      }
+
+      .yy_ai-app {
+        max-width: 1080px;
+        min-height: 100dvh;
+        margin: 0 auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
   </style>
 </head>
 <body class="yy_ai-page">

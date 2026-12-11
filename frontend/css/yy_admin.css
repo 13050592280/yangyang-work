@@ -898,3 +898,24 @@ body.yy_admin-page {
     min-height: 280px;
   }
 }
+
+/* ==================== PC 大屏统一适配（≥1024px） ====================
+   参照 sleep.html / meditation.html 的大屏展示效果：
+   主体内容区限宽 1080px 并水平居中，两侧以同色系背景填充，
+   避免页面被横向拉伸；<1024px 的移动端 / 平板布局完全不变。
+   顶栏为 sticky 全宽，用内边距与 1080px 内容区左对齐。 */
+@media (min-width: 1024px) {
+  .yy_admin-main {
+    max-width: 1080px;
+  }
+
+  .yy_admin-header {
+    padding-left: max(28px, calc((100% - 1080px) / 2 + 28px));
+    padding-right: max(28px, calc((100% - 1080px) / 2 + 28px));
+  }
+
+  .yy_admin-footer {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+}

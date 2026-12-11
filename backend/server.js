@@ -49,6 +49,19 @@ yy_app.use(function (yy_req, yy_res, yy_next) {
   yy_next();
 });
 
+/* 首页 index.html 位于项目根目录：/ 与 /index.html 返回根目录首页；
+   /frontend/index.html 重定向回 /，避免页面内相对路径被解析成 /frontend/frontend/... */
+yy_app.get(['/', '/index.html'], function (yy_req, yy_res) {
+  yy_res.sendFile(path.join(__dirname, '..', 'index.html'));
+});
+
+yy_app.get('/frontend/index.html', function (yy_req, yy_res) {
+  yy_res.redirect('/');
+});
+
+/* 根目录首页以 frontend/ 前缀引用静态资源，挂载同名前缀；其余页面仍按原相对路径访问 */
+yy_app.use('/frontend', express.static(path.join(__dirname, '..', 'frontend')));
+
 yy_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 /* ==================== mock 数据构造 ==================== */

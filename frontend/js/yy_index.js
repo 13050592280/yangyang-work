@@ -397,9 +397,15 @@
     console.log('[此刻] 面板状态：' + (yy_expanded ? '展开，覆盖首屏' : '收起，露出首屏'));
   }
 
+  function yy_isWideLayout() {
+    /* 与 CSS 布局断点保持一致：宽屏或鼠标设备都使用可滚动的文档流布局 */
+    return (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) ||
+      (window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+  }
+
   function yy_beginGesture(yy_event) {
     /* 平板 / 桌面宽屏下页面改为正常文档流，停用首屏上拉与场景横滑手势 */
-    if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) return;
+    if (yy_isWideLayout()) return;
 
     var yy_target = yy_event.target;
     if (yy_target.closest('.yy_nav') || yy_target.closest('.yy_header-right')) return;

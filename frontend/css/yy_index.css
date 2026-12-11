@@ -733,12 +733,16 @@ button {
   }
 }
 
-/* ===== 平板 / 桌面端适配（≥ 768px） =====
+/* ===== 平板 / 桌面端适配（≥ 768px 或鼠标设备） =====
    布局方式：.yy_app 改为 flex 纵向流；首屏氛围图作为 68vh 封面；
-   内容面板进入正常文档流；卡片行由横滑改为自适应 Grid。 */
-@media (min-width: 768px) {
+   内容面板进入正常文档流；卡片行由横滑改为自适应 Grid。
+   加入 (pointer: fine)：桌面窄窗口 / 页面缩放时同样走可滚动布局，
+   避免固定首屏 + 上拉面板在鼠标环境下无法滚动。 */
+@media (min-width: 768px), (pointer: fine) {
   html,
   body {
+    height: auto;
+    min-height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
     background: #0a0a0a;
@@ -984,5 +988,65 @@ button {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ==================== PC 大屏统一适配（≥1024px） ====================
+   参照 sleep.html / meditation.html 的大屏展示效果：
+   画布与首屏氛围图铺满整个视口（两侧不再出现黑边），
+   仅把主体内容区限宽 1080px 并水平居中，两侧与内容同色；
+   <1024px 的移动端 / 平板布局完全不变。 */
+@media (min-width: 1024px) {
+  /* 页面底色与画布统一，任何缝隙都不会露出更黑的边 */
+  html,
+  body {
+    background: #111;
+  }
+
+  /* 画布铺满视口，去掉居中的窄卡片与投影 */
+  .yy_app {
+    max-width: none;
+    box-shadow: none;
+    background: #111;
+  }
+
+  /* 页头限宽居中，问候语与右侧按钮对齐 1080px 内容区 */
+  .yy_header {
+    box-sizing: border-box;
+    left: 0;
+    right: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* 内容面板内部限宽居中，背景仍由面板铺满 */
+  .yy_sheet-body {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* 限宽后内部各区块改用 border-box，避免 padding 撑破 1080px */
+  .yy_cards,
+  .yy_row,
+  .yy_chips,
+  .yy_section-head,
+  .yy_quote,
+  .yy_plus,
+  .yy_explore-grid {
+    box-sizing: border-box;
+  }
+
+  /* 底部导航背景铺满，四个入口在 1080px 内均分 */
+  .yy_nav {
+    box-sizing: border-box;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: max(0px, calc((100% - 1080px) / 2));
+    padding-right: max(0px, calc((100% - 1080px) / 2));
   }
 }

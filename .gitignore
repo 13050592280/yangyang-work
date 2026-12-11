@@ -2,3 +2,4 @@ node_modules/
 backend/.env
 .screenshots/
 .trae-html-share-packages/
+backend/*.log
